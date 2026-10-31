@@ -153,6 +153,11 @@ sudo_student_worker.py
 *.pid
 *.pid.lock
 *.lock.pid
+.job.lock
+# Machine-specific Gemini scheduler definitions and local pilot output.
+/distillation/tools/gemini_job.crontab
+/distillation/tools/local.sudo.gemini.plist
+/distillation/results/teacher/gemini*-pilot*/
 /tmp/
 /temp/
 /.tmp/
@@ -160,9 +165,8 @@ sudo_student_worker.py
 # Local credentials and machine-specific settings
 .env
 .env.*
-!.env.example
-!.env.sample
-!.env.template
+*.env
+*.env.*
 .envrc
 kaggle.json
 credentials.json

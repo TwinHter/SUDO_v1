@@ -7,7 +7,7 @@ description: Clean, rename, and reorganize files for the SUDO experiment workspa
 
 Inventory the actual tree, file sizes, references, and Git state before changing anything. Prefer a shallow structure centered on:
 
-- `distillation/experiments/` for active and Legacy notebooks;
+- `distillation/experiments/training/` for active/Legacy notebooks, training guides and the HTML/JSON status tracker;
 - `distillation/experiments/resources/` for notebook support tools and run guides;
 - `distillation/results/teacher/`, `student/`, `metric_recovery/`, and `reports/` for curated outputs;
 - `distillation/tools/` for reusable command-line utilities;

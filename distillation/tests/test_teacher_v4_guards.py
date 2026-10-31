@@ -20,7 +20,7 @@ from unittest.mock import patch
 import numpy as np
 
 
-EXPERIMENTS = Path(__file__).resolve().parents[1] / "experiments"
+EXPERIMENTS = Path(__file__).resolve().parents[1] / "experiments" / 'training'
 TEACHER = "SUDO_Teacher_Supervision_V4.ipynb"
 STUDENT = "SUDO_Student_Rationale_V4.ipynb"
 

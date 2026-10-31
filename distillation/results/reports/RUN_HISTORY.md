@@ -84,7 +84,7 @@ Code cũ đã ghi breakdown vào `/kaggle/working/sudo_student/semantic/rational
 
 ### Notebook gốc đã được sửa để kết quả dễ tìm
 
-`distillation/experiments/SUDO_Student_Legacy.ipynb` hiện:
+`distillation/experiments/training/SUDO_Student_Legacy.ipynb` hiện:
 
 - Hiển thị progress tổng optimizer steps ở notebook; log worker chi tiết vào `train.log` thay vì tràn màn hình.
 - Hiển thị bảng overall và từng aspect sau mỗi validation epoch và test: accuracy, micro/macro-class precision/recall/F1, support, invalid labels; thêm pair exact match và weighted PRF tổng.

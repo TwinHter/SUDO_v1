@@ -17,8 +17,8 @@ from distillation.tests.test_student_v31 import (
     ROOT, TEACHER, CharTokenizer, load_namespace, synthetic_rows,
 )
 
-NOTEBOOK = ROOT/'experiments'/'SUDO_Student_Rationale_V3_1.ipynb'
-PARENT = ROOT/'experiments'/'SUDO_Student_Distillation_V3.ipynb'
+NOTEBOOK = ROOT/'experiments'/'training' / 'SUDO_Student_Rationale_V3_1.ipynb'
+PARENT = ROOT/'experiments'/'training' / 'SUDO_Student_Distillation_V3.ipynb'
 
 
 def load():

@@ -49,7 +49,7 @@ class SeedBalanceTests(unittest.TestCase):
         import ast
         import re
         count = 0
-        for path in (ROOT/'experiments').glob('*.ipynb'):
+        for path in (ROOT/'experiments/training').glob('*.ipynb'):
             if 'Legacy' in path.name:
                 continue
             nb = json.loads(path.read_text())

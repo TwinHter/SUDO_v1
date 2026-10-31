@@ -2,7 +2,7 @@
 
 Gom tài liệu ngày **22/10/2026** để giảm số file Markdown. Các phần dưới giữ nguyên nội dung và mốc thời gian của tài liệu nguồn; thông tin trạng thái/config lịch sử không tự trở thành trạng thái hiện tại.
 
-- Luồng input/output chung cho reviewer: [báo cáo tổng quan](../results/reports/DISTILLATION_FLOW_OVERVIEW.md). Đối chiếu mọi Teacher/Student version, loss và giới hạn: [báo cáo chi tiết](../results/reports/DISTILLATION_FLOW_DETAILED.md). Hai báo cáo được kiểm tra theo code ngày 23/10/2026, thay cho bản DATA_FLOW chỉ bao quát V4/P6 và Student V3.1 trước đây.
+- Luồng input/output chung cho reviewer: [báo cáo tổng quan](../../results/reports/DISTILLATION_FLOW_OVERVIEW.md). Đối chiếu mọi Teacher/Student version, loss và giới hạn: [báo cáo chi tiết](../../results/reports/DISTILLATION_FLOW_DETAILED.md). Hai báo cáo được kiểm tra theo code ngày 23/10/2026, thay cho bản DATA_FLOW chỉ bao quát V4/P6 và Student V3.1 trước đây.
 - Cách chạy và settings: [TRAINING_GUIDE.md](TRAINING_GUIDE.md).
 - Phần Teacher: [flow và prompts](#flow-and-prompts), [priority](#validity-priority).
 - Phần Student: [implementation V4–V6.1](#implementation), [review decisions](#review-decisions), [thiết kế H1–H6](#design-notes).
@@ -858,7 +858,7 @@ Ngày16/10/2026. Đã đọc `distillation/results/reviewer-package-2026-10-13/R
 | Best adapter thiếu provenance/strategy bị mặc định là khớp | **FIXED** | `ValidationCallback` trước đây chỉ save adapter weights; tokenizer được save cuối run, không ghi best metadata. Giờ best adapter save tokenizer+metadata ngay khi được chọn; lưu model/strategy/semantic, dataset/Teacher hash, initialization, seed, epoch/step, experiment signature và validation selection. Epoch checkpoint dùng cùng helper. Reference scoring yêu cầu metadata xác nhận model/strategy/format hoặc parent run manifest, không lấy strategy hiện tại làm default. |
 | Loss diagnostics chỉ là một microbatch local | **FIXED** | Trước sửa, `compute_loss` lấy một microbatch quanh mốc logging; đây không phải mean của toàn khoảng logging. Giờ cộng numerator/count từ mọi microbatches, all-reduce sums trên ranks ở `Trainer.log`, rồi chia global counts. Bridge/replay có diagnostics riêng. Flush cả tail window cuối run; không cộng evaluation vào train diagnostics. Loss backward giữ nguyên. |
 
-Các sửa này được nhúng vào **cả sáu notebooks** qua `resources/build_student_versions.py`; không cần upload runtime riêng lên Kaggle. Settings model/epochs/LR/fraction/caps không đổi.
+Các sửa này được nhúng vào **cả sáu notebooks** qua `../resources/build_student_versions.py`; không cần upload runtime riêng lên Kaggle. Settings model/epochs/LR/fraction/caps không đổi.
 
 Best metadata luôn thuộc epoch thật sự được chọn. Ví dụ synthetic regression: epoch1 F1=0.7, epoch2 F1=0.6 → metadata best vẫn epoch1/step10, không biến thành epoch2/step20.
 

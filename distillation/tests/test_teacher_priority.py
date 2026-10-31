@@ -10,7 +10,7 @@ import unicodedata
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPERIMENTS = ROOT / "experiments"
+EXPERIMENTS = ROOT / "experiments" / 'training'
 
 
 def notebook_function(notebook_name, function_name):

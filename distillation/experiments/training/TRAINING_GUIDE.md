@@ -1,10 +1,16 @@
 # Hướng dẫn train SUDO
 
+## Gemini API Teacher — 31/10/2026
+
+Xem `../GEMINI_API_GUIDE.md`. Script `../../tools/generate_gemini_teacher.py` sinh gold+evidence+semantic bằng API, một request/pair, mặc định pilot50pairs; promptcap12vàhai few-shot. Keyđặt ởfilelocal `.env.gemini` đãignore; xác nhận Free tier trước khi chạy.
+
+Theo yêu cầu mới, **không kiểm/lọc output hoặc retry nội dung**. Script lưu `raw_responses.jsonl`, `teacher_generated.jsonl`, `summary.json`; STOP/MAX_TOKENS chỉ là metadata. Có resume và quota-stop, không accepted/rejected/high/low. Filegenerated chưa phải contract acceptedcủaStudent; không sửa các notebookStudent để coi output chưa kiểm là hợp lệ. Chưa gọi APIthật.
+
 ## Hai lượt tăng evidence coverage — chỉ dùng output inference, 29/10/2026
 
 **Ràng buộc của người dùng:** không dùng Teacher data có evidence được sửa tay, repaired/recovered theo cách thay nội dung. Các lượt mới chỉ dùng output inference có provenance. Cho phép merge/dedup các shards hoặc resumed runs tương thích; không viết lại evidence để làm hợp lệ. Các chỉ dẫn recovered/revalidated ở phần lịch sử phía dưới không được dùng làm mặc định cho run mới.
 
-**Dọn dữ liệu ngày 30/10/2026:** đã xoá các export recovered, expanded, priority-mix và hai export 14B V2 chứa records phục hồi. Chỉ dùng output inference; merge/dedup tương thích và chọn quota trong Student vẫn được phép. Các số liệu trên corpus đã xoá chỉ còn ý nghĩa lịch sử, không phải hướng dẫn upload lại. Giữ kết quả Student, checkpoint và provenance lịch sử. Nhật ký xoá nằm trong `../results/reports/WORKSPACE_CLEANUP_2026-10-23.json`, mục `subsequent_cleanups`.
+**Dọn dữ liệu ngày 30/10/2026:** đã xoá các export recovered, expanded, priority-mix và hai export 14B V2 chứa records phục hồi. Chỉ dùng output inference; merge/dedup tương thích và chọn quota trong Student vẫn được phép. Các số liệu trên corpus đã xoá chỉ còn ý nghĩa lịch sử, không phải hướng dẫn upload lại. Giữ kết quả Student, checkpoint và provenance lịch sử. Nhật ký xoá nằm trong `../../results/reports/WORKSPACE_CLEANUP_2026-10-23.json`, mục `subsequent_cleanups`.
 
 Teacher dùng chung là Qwen3-8B V4/P6 sinh từ run `nguyentwinhter/teacher-v4`, không phải V3 converted:
 
@@ -12,7 +18,7 @@ Teacher dùng chung là Qwen3-8B V4/P6 sinh từ run `nguyentwinhter/teacher-v4`
 TEACHER_FULL_PATH = "/kaggle/input/datasets/nguyentwinhter/teacher-evd-8b-v4-1710/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl"
 ```
 
-File local: `../results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl`; SHA256 `2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1`. Merge report ghi nguồn partial và continuation từ2956; 1.802accepted =1.153high+649low. Đối chiếu parsed evidence với từng record raw_output:1.786khớp nguyên trường,16chỉ khác khoảng trắng quanh dấu`;`,0thay đổi nội dung. Không sửa JSONL khi kiểm tra này. High/low là validator status, chưa bảo đảm đúng hoặc đủ ngữ nghĩa.
+File local: `../../results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl`; SHA256 `2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1`. Merge report ghi nguồn partial và continuation từ2956; 1.802accepted =1.153high+649low. Đối chiếu parsed evidence với từng record raw_output:1.786khớp nguyên trường,16chỉ khác khoảng trắng quanh dấu`;`,0thay đổi nội dung. Không sửa JSONL khi kiểm tra này. High/low là validator status, chưa bảo đảm đúng hoặc đủ ngữ nghĩa.
 
 | Run | Notebook | Settings | Coverage / budget |
 |---|---|---|---|
@@ -23,7 +29,7 @@ Giữ StudentQwen3-1.7B, NF4,2×T4,3epochs,seed42,LR2e-4,batch/GPU1,accum4,LoRAr
 
 V6.1 giữ bridge512×0.1 để tham chiếu run cùngP6 `361206648`; chỉ đổi fraction từ0.7→0.65. BridgeIDs có thể đổi do auxiliary pool mở rộng. Compute và low-priority share tăng; không khẳng định giữ nguyên chất lượng chỉ vì số samples tăng. RationaleV3.1 giữ balanced selection; runtime solver có thể chọn IDs khác nên kiểm manifest.
 
-Cell1 đầy đủ ở HTML `resources/SUDO_V2_TRAINING_PLAN.html`, section **Kế hoạch tăng evidence coverage ·29/10/2026**. Outputs: `rat_v31_s17_t8p6_k1328_w10`, `rat_v61_s17_t8p6_f65_b512_s01`. Chưa sửa source/defaults notebooks hoặc bật utility selection. RationaleV3.1K1200/P6 là đối chiếu tùy chọn vớiV7.1K1200, không phải thiếu Teacher data.
+Cell1 đầy đủ ở HTML `SUDO_V2_TRAINING_PLAN.html`, section **Kế hoạch tăng evidence coverage ·29/10/2026**. Outputs: `rat_v31_s17_t8p6_k1328_w10`, `rat_v61_s17_t8p6_f65_b512_s01`. Chưa sửa source/defaults notebooks hoặc bật utility selection. RationaleV3.1K1200/P6 là đối chiếu tùy chọn vớiV7.1K1200, không phải thiếu Teacher data.
 
 Gom tài liệu ngày 16/10/2026; cập nhật V7/V7.1 ngày26/10/2026.
 
@@ -101,7 +107,7 @@ Sau train test best validation adapter. Kết quả ở `OUTPUT_DIR/semantic/evi
 
 Giữ defaults chung: `NUM_GPUS=2`, `QUANT_4BIT=True`, LR2e-4, batch/GPU1, gradient accumulation4, LoRA r16/alpha32/dropout0.05 và đủ7projection targets, weight decay0.01, gradient checkpointing bật, logging20steps, seed42. Caps input2048/tổng train2560; review đầy đủ. `EVAL` batch1, generation384, diagnostic loss128samples, print2samples. Toàn bộ train/val/test, semantic, gold/evidence, Teacher data version4, word caps high12/max14; dependencies tự cài khi cần.
 
-**Toàn bộ cell1 của từng run đã được copy nguyên từ notebook vào hai box đầu của [HTML kế hoạch](resources/SUDO_V2_TRAINING_PLAN.html)**; mở mũi tên và dùng **Copy cell1**. Không dùng cell V7 cho V7.1 vì sampling/loss knobs khác nhau. Chưa cần đổi model0.6B, quét hyperparameters hoặc chạy các nhánh V5/V6 để bắt đầu hai lượt này.
+**Toàn bộ cell1 của từng run đã được copy nguyên từ notebook vào hai box đầu của [HTML kế hoạch](SUDO_V2_TRAINING_PLAN.html)**; mở mũi tên và dùng **Copy cell1**. Không dùng cell V7 cho V7.1 vì sampling/loss knobs khác nhau. Chưa cần đổi model0.6B, quét hyperparameters hoặc chạy các nhánh V5/V6 để bắt đầu hai lượt này.
 
 HTML và state JSON đã tick15artifact V3.1/V4/V6.1 hoàn tất cùng Teacher8B P6; giữ các lượt V2/V3 đã tick. Hai run V7/V7.1 để chưa hoàn tất, vì chưa có artifact GPU training. Run kernel mang tên `student-v5-2210` được tính đúng là V6.1 theo metadata; V5 thật chưa được tick.
 
@@ -131,7 +137,7 @@ Với dữ liệu này và seed42/SciPy1.13.1: chọn **1.115 evidence pairs = 1
 
 Nếu pool không đủ, code giảm quota có log; `allow_smaller_quota=False` sẽ báo lỗi thay vì giảm. Sau khi gặp constraint joint bất khả thi, có bước giảm5%: không tuyên bố quota cuối là tối đa toán học. Không repeat evidence hoặc bỏ Gold pairs. Hệ số loss0.4 giữ nguyên nên giảm coverage cũng giảm tổng ảnh hưởng auxiliary; phải đọc audit, không coi đây chỉ là thay đổi shuffle.
 
-Native V3 vẫn dùng được: đặt `TEACHER_DATA_VERSION=3`, `MAX_EVIDENCE_WORDS=12` và path native V3; giữ validator strict và low policy V3. Với Teacher V4/P6 hoặc V3 revalidated, đặt version4/max14. Không tự trộn 8B/14B hay các source contract/prompt revision; import dừng nếu phát hiện pool trộn. Một file V4 đã có thể dùng là `../results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl`; chọn lại quota theo pool đó, không dùng số1.115 của14B mặc định.
+Native V3 vẫn dùng được: đặt `TEACHER_DATA_VERSION=3`, `MAX_EVIDENCE_WORDS=12` và path native V3; giữ validator strict và low policy V3. Với Teacher V4/P6 hoặc V3 revalidated, đặt version4/max14. Không tự trộn 8B/14B hay các source contract/prompt revision; import dừng nếu phát hiện pool trộn. Một file V4 đã có thể dùng là `../../results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl`; chọn lại quota theo pool đó, không dùng số1.115 của14B mặc định.
 
 Audit lưu đủ16 aspect/label cells: counts và tỷ lệ hai nhóm, max gap trước/sau, selected high/low IDs, quota, seed, Teacher SHA256/source model/contract/revision và solver version. Chọn bằng [MILP deterministic của SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) trên CPU, chỉ trước train; không thêm model inference hay GPU pass. Manifest của dataset mở rộng nằm cạnh JSONL, ghi nguồn và SHA256.
 
@@ -256,7 +262,7 @@ Sau hai run trên, nếu đánh giá thêm Rationale thì chạy `SUDO_Student_R
 
 ## Chạy Student V4–V6
 
-Cập nhật 16/10/2026. Chỉ **gold + evidence + semantic**. Mỗi notebook độc lập: upload đúng một `.ipynb` lên Kaggle, bật **2×T4 + Internet**, sửa settings rồi Run All. Không cần upload `resources/`.
+Cập nhật 16/10/2026. Chỉ **gold + evidence + semantic**. Mỗi notebook độc lập: upload đúng một `.ipynb` lên Kaggle, bật **2×T4 + Internet**, sửa settings rồi Run All. Không cần upload `../resources/`.
 
 ### 1. Notebook và thứ tự chạy
 

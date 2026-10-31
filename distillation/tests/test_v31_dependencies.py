@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 
-EXPERIMENTS = Path(__file__).resolve().parents[1] / 'experiments'
+EXPERIMENTS = Path(__file__).resolve().parents[1] / 'experiments' / 'training'
 NOTEBOOKS = tuple(EXPERIMENTS / f'SUDO_Student_{name}_V3_1.ipynb'
                   for name in ('Rationale', 'LabelFirst'))
 ROOTS = ('transformers', 'tokenizers', 'huggingface_hub', 'accelerate',

@@ -5,7 +5,7 @@ description: Propose and verify settings for SUDO Teacher generation, ordinary S
 
 # SUDO training settings
 
-Inspect the notebook/version requested by the user and `distillation/experiments/TRAINING_GUIDE.md` before recommending values. For current implementation details, use `STUDENT_REFERENCE.md` and `TEACHER_REFERENCE.md` alongside that guide. Do not edit or recommend Legacy notebooks.
+Inspect the notebook/version requested by the user and `distillation/experiments/training/TRAINING_GUIDE.md` before recommending values. For current implementation details, use `distillation/experiments/training/IMPLEMENTATION_REFERENCE.md` alongside that guide. Do not edit or recommend Legacy notebooks.
 
 ## Select the run
 

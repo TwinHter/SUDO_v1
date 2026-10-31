@@ -16,7 +16,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-NOTEBOOK = Path(__file__).resolve().parents[1]/'experiments'/'SUDO_Student_Legacy.ipynb'
+NOTEBOOK = Path(__file__).resolve().parents[1]/'experiments'/'training' / 'SUDO_Student_Legacy.ipynb'
 
 
 def load_reporting():

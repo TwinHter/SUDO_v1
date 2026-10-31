@@ -19,7 +19,7 @@ SUDO/
 | Aspect-wise | [README](aspect-wise/README.md), [multi-task](aspect-wise/notebooks/llm-sudo-aspect-wise-multi-task.ipynb) |
 | WUP/WordNet | [README](wup-wordnet/README.md), [28-06-full](wup-wordnet/notebooks/phuoc/28-06-full.ipynb) |
 | Baseline | [README](baseline/README.md), [no-enrichment](baseline/notebooks/phuoc/25-06-no-enrichment.ipynb) |
-| Distillation | [Danh sách notebook](distillation/experiments/README.md), [hướng dẫn train](distillation/experiments/TRAINING_GUIDE.md) |
+| Distillation | [Danh sách notebook](distillation/experiments/README.md), [hướng dẫn train](distillation/experiments/training/TRAINING_GUIDE.md) |
 
 Teacher JSONL và kết quả Student được quản lý tại `distillation/results/`; tra [danh mục kết quả](distillation/results/README.md) để chọn đúng version/contract.
 

@@ -11,7 +11,7 @@ import unittest
 import numpy as np
 
 
-NOTEBOOK = Path(__file__).resolve().parents[1] / "experiments" / "SUDO_Student_Hard_Legacy.ipynb"
+NOTEBOOK = Path(__file__).resolve().parents[1] / "experiments" / 'training' / "SUDO_Student_Hard_Legacy.ipynb"
 ASPECTS = ["appearance", "aroma", "palate", "taste"]
 
 

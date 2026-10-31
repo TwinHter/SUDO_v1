@@ -19,8 +19,8 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-EXPERIMENTS=Path(__file__).resolve().parents[1]/'experiments'
-RUNTIME=EXPERIMENTS/'resources'/'student_enhancements.py'
+EXPERIMENTS=Path(__file__).resolve().parents[1]/'experiments' / 'training'
+RUNTIME=EXPERIMENTS.parent/'resources'/'student_enhancements.py'
 
 
 class CharTokenizer:
@@ -301,7 +301,7 @@ class EnhancementsTests(unittest.TestCase):
 
     def test_full_target_alignment_with_local_qwen_bpe(self):
         from tokenizers import Tokenizer
-        path=next((EXPERIMENTS.parent/'results'/'student').glob('*/checkpoint-best-*/tokenizer.json'),None)
+        path=next((EXPERIMENTS.parents[1]/'results'/'student').glob('*/checkpoint-best-*/tokenizer.json'),None)
         if path is None:self.skipTest('No local Qwen tokenizer artifact.')
         try:backend=Tokenizer.from_file(str(path))
         except Exception as exc:self.skipTest(f'Local tokenizer requires compatible tokenizers library: {exc}')

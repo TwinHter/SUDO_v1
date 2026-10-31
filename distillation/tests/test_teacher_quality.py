@@ -30,7 +30,7 @@ def notebook_functions(filename, names, namespace):
 
 class TeacherTests(unittest.TestCase):
     def setUp(self):
-        self.ns = notebook_functions('experiments/SUDO_Teacher_Legacy.ipynb',
+        self.ns = notebook_functions('experiments/training/SUDO_Teacher_Legacy.ipynb',
             ['numeric_gold', 'shorten_review', 'gold_label_map',
              'inferred_rationale_conclusion', 'rationale_problem', 'parse_rationales',
              'read_jsonl', 'teacher_worker_main'],
@@ -148,7 +148,7 @@ class TeacherTests(unittest.TestCase):
         self.assertIn('did not reach EOS', self.calls[1][0][3])
 
     def test_teacher_input_overflow_is_rejected_without_truncation(self):
-        ns = notebook_functions('experiments/SUDO_Teacher_Legacy.ipynb', ['tokenize_teacher_prompt'],
+        ns = notebook_functions('experiments/training/SUDO_Teacher_Legacy.ipynb', ['tokenize_teacher_prompt'],
              {'MAX_INPUT_TOKENS': 4096, 'full_chat_prompt': lambda *args: 'full prompt'})
         class Tokenizer:
             size = 2400
@@ -162,7 +162,7 @@ class TeacherTests(unittest.TestCase):
 
     def test_student_imports_valid_output_without_audit(self):
         accepted, _ = self.run_worker([self.generation(self.raw)])
-        ns = notebook_functions('experiments/SUDO_Student_Legacy.ipynb',
+        ns = notebook_functions('experiments/training/SUDO_Student_Legacy.ipynb',
             ['gold_label_map', 'inferred_rationale_conclusion', 'rationale_problem',
              'teacher_record_problem', 'accepted_teacher_record'],
             {'re': re, 'RATIONALE_CONTRACT': 'aspect_specific_v4',
@@ -178,7 +178,7 @@ class TeacherTests(unittest.TestCase):
         self.assertFalse(ns['accepted_teacher_record'](bad, self.row, self.aspects))
 
     def test_no_audit_call_or_config_remains_in_teacher_code(self):
-        n = json.loads((DISTILL/'experiments/SUDO_Teacher_Legacy.ipynb').read_text())
+        n = json.loads((DISTILL/'experiments/training/SUDO_Teacher_Legacy.ipynb').read_text())
         code = '\n'.join(''.join(c['source']) for c in n['cells'] if c['cell_type'] == 'code')
         for token in ['TEACHER_VERIFY_SYSTEM', 'VERIFY_MAX_NEW_TOKENS', 'verification_user', 'validate_verification']:
             self.assertNotIn(token, code)

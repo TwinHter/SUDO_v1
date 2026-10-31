@@ -17,8 +17,8 @@ import torch
 from distillation.tests.test_student_v31 import CharTokenizer, load_namespace, synthetic_rows
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT/'experiments/SUDO_Student_EvidenceFirst_V7_1.ipynb'
-PARENT = ROOT/'experiments/SUDO_Student_LabelFirst_V3_1.ipynb'
+NOTEBOOK = ROOT/'experiments/training/SUDO_Student_EvidenceFirst_V7_1.ipynb'
+PARENT = ROOT/'experiments/training/SUDO_Student_LabelFirst_V3_1.ipynb'
 TEACHER = ROOT/'results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl'
 
 

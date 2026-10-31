@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parents[1]
+BASE = Path(__file__).resolve().parents[1] / 'training'
 RUNTIME = Path(__file__).with_name('student_enhancements.py')
 
 
