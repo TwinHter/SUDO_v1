@@ -30,3 +30,9 @@ Teacher notebooks run inference to generate supervision; they do not fine-tune T
 - For comparisons, keep seed, Stage-1 checkpoint, data IDs, optimizer settings, and effective update budget aligned unless the experiment intentionally changes them.
 
 Before declaring a configuration ready, check that its notebook functions and worker-cell capture match the supplied settings syntax, especially quote-tolerant `remember_worker_cell` markers.
+
+## Git authorization
+
+- Chỉ tạo commit khi người dùng yêu cầu rõ ràng commit; chỉ push khi người dùng yêu cầu rõ ràng push. Yêu cầu push cho các thay đổi hiện tại có thể bao gồm tạo commit cần thiết để push.
+- Không tự động commit/push sau khi sửa code, cập nhật skill, chỉnh .gitignore, download, dọn hoặc bỏ tracking file. Được phép commit/push ở một lượt trước không đồng nghĩa được phép cho các thay đổi sau đó.
+- Khi chưa có yêu cầu tương ứng, giữ thay đổi ở local và báo trạng thái; không tự stage thay đổi để chuẩn bị commit. Read-only git status/diff/log vẫn được phép.

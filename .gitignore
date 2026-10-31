@@ -6,6 +6,9 @@
 !/data/**/*.md
 datasets/
 *.jsonl
+# Explicitly shared input batches for manual ChatGPT/DeepSeek/Gemini Teacher generation.
+!/distillation/experiments/chatgpt_teacher_batch1/batch*_input.jsonl
+!/distillation/experiments/deepseek_batches_30/batch*_input.jsonl
 # Raw Teacher responses from manual chat batches remain local.
 **/chatgpt_teacher_batch*/batch*_input_evidence.txt
 *.parquet

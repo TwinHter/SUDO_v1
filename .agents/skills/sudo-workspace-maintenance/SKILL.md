@@ -24,3 +24,9 @@ Inventory the actual tree, file sizes, references, and Git state before changing
 - Track temporary scripts, staging downloads, recovery checks, generated worker files, and scratch directories created during the task. After final artifacts pass validation, remove those task-created intermediates before reporting completion. Never remove a raw source that is the only recoverable copy.
 - Limit automatic cleanup to files created by the current task or unambiguous disposable caches. Historical archives and pre-existing logs require the normal inventory and confirmation flow.
 - After changes, verify links, scripts, notebook JSON validity, and `git status`. Report only the new structure, removed groups, renamed paths, and unresolved items.
+
+## Git authorization
+
+- Chỉ tạo commit khi người dùng yêu cầu rõ ràng commit; chỉ push khi người dùng yêu cầu rõ ràng push. Yêu cầu push cho các thay đổi hiện tại có thể bao gồm tạo commit cần thiết để push.
+- Không tự động commit/push sau khi sửa code, cập nhật skill, chỉnh .gitignore, download, dọn hoặc bỏ tracking file. Được phép commit/push ở một lượt trước không đồng nghĩa được phép cho các thay đổi sau đó.
+- Khi chưa có yêu cầu tương ứng, giữ thay đổi ở local và báo trạng thái; không tự stage thay đổi để chuẩn bị commit. Read-only git status/diff/log vẫn được phép.
