@@ -1,0 +1,193 @@
+{
+  "source_kernel": "twinhter/v7-1-2710",
+  "requested_url": "https://www.kaggle.com/code/twinhter/v7-1-2710",
+  "script_version_id": 363219602,
+  "kaggle_version_number": 2,
+  "identity_verification": "Explicit version_number=2; bundle /v1/kernels/output/download_zip/363219602 resolves scriptVersionId363219602.",
+  "downloaded_at": "2026-10-29T15:19:26.404832+00:00",
+  "selection_metric": "Highest validation macro-class F1; earliest epoch on tie",
+  "selected_checkpoint_original_path": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z",
+  "best_checkpoint_matches_exported_adapter": true,
+  "source_file_count": 113,
+  "source_files_preserved_unchanged": true,
+  "audit": {
+    "test_hash_count": 410,
+    "raw_parse_count": 410,
+    "invalid_count": 0,
+    "overall_and_aspect_metrics_match": true,
+    "training_epoch_budget_checks_pass": 3,
+    "actual_optimizer_steps": 1245,
+    "validation_selected_epoch": 3
+  },
+  "retained_files": [
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/README.md",
+      "destination": "checkpoint-best-e3/README.md",
+      "bytes": 5184,
+      "sha256": "9c16b7d5cbcd4e4f5060780db5dd68a18c3a3668fabcd564cf3fe34286d3310e"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/adapter_config.json",
+      "destination": "checkpoint-best-e3/adapter_config.json",
+      "bytes": 1148,
+      "sha256": "1d5c28d4b91672f81449054f7035bf7c6c0dedb33f3a6a17d8ef8bc3cd40b25e"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/adapter_model.safetensors",
+      "destination": "checkpoint-best-e3/adapter_model.safetensors",
+      "bytes": 69782384,
+      "sha256": "727a4b0a2b2566571a3f0679b064255a10645af1bc93c6abc9fe344d88c4a204"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/added_tokens.json",
+      "destination": "checkpoint-best-e3/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/chat_template.jinja",
+      "destination": "checkpoint-best-e3/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/checkpoint_metadata.json",
+      "destination": "checkpoint-best-e3/checkpoint_metadata.json",
+      "bytes": 69654,
+      "sha256": "95c79a73af0b9eff721bd3c0fd7ebbd5cb518390253cf29b5be999a48b2042ba"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/merges.txt",
+      "destination": "checkpoint-best-e3/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/special_tokens_map.json",
+      "destination": "checkpoint-best-e3/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/tokenizer.json",
+      "destination": "checkpoint-best-e3/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/tokenizer_config.json",
+      "destination": "checkpoint-best-e3/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/trainer_state.json",
+      "destination": "checkpoint-best-e3/trainer_state.json",
+      "bytes": 75465,
+      "sha256": "2024fc6676f80c0086385a0af19c9f9e779a8f2cc65bc56b09075f6ddd3f5bf7"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/checkpoints/Qwen3-1.7B_sem_v71_ef_e3_261029-004937Z/vocab.json",
+      "destination": "checkpoint-best-e3/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/epoch_checkpoints.csv",
+      "destination": "epoch_checkpoints.csv",
+      "bytes": 432,
+      "sha256": "cc75f7d8ec46ed4f9ebd5fae7f8cbd000cd47d4c4f4ab02a6d3b5783711dcecf"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/manifest.json",
+      "destination": "manifest.json",
+      "bytes": 402714,
+      "sha256": "3114ac8286053fc6bb6f7787739336a2704bde742bff8424c4cd33708d9f67a2"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/metrics.json",
+      "destination": "metrics.json",
+      "bytes": 12076,
+      "sha256": "041793a00f00cc0c609a5193865cce3c85f27d09f1163b1e99182c96dd828e66"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/test_predictions.json",
+      "destination": "test_predictions.json",
+      "bytes": 249973,
+      "sha256": "c368dd34feded73c2ba0e311d648ba940f80227d638522d5d0eb4e69fb936499"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/test_report.html",
+      "destination": "test_report.html",
+      "bytes": 16612,
+      "sha256": "89d8389a1e711930cb40afd2ef6040c67dfeed9d94fb0a8e961d09056c6291fc"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/test_report_averages.csv",
+      "destination": "test_report_averages.csv",
+      "bytes": 296,
+      "sha256": "92d93340a65e377b9b89c24b4d3d4de5d3e54653f379e39af3473a5d77bf868f"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/test_report_class_counts.csv",
+      "destination": "test_report_class_counts.csv",
+      "bytes": 1602,
+      "sha256": "5d3e7f654ba87cca2a057096423576546cb6552e339f809b5ae96c5c23d8d83f"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/test_report_runtime.csv",
+      "destination": "test_report_runtime.csv",
+      "bytes": 608,
+      "sha256": "12e6e92328ba975fd62cd33a4412d0698122240c2605f03b82b610bcbf34a0ea"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/test_report_scores.csv",
+      "destination": "test_report_scores.csv",
+      "bytes": 1104,
+      "sha256": "21a9249a6c75425c26affb36f45894bdb6c81a400d38efd523c252c53a87615d"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/train_gpu0_metrics.json",
+      "destination": "train_gpu0_metrics.json",
+      "bytes": 146,
+      "sha256": "88ce1124678abf16676b0973b21cfad1aaa7eb9acb4e5e3dd3f9b3b6294239ce"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/train_gpu1_metrics.json",
+      "destination": "train_gpu1_metrics.json",
+      "bytes": 147,
+      "sha256": "4446dd1ab32ce312e8402dc9787274fd495e92dbbf40d98a31497341c627dab3"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/train_metrics.jsonl",
+      "destination": "train_metrics.jsonl",
+      "bytes": 72734,
+      "sha256": "3f6049d5a25c836e1592950e982d49e7a11e34815ddcafbcb0cab2ff9a0ac524"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/training_audit.json",
+      "destination": "training_audit.json",
+      "bytes": 21048,
+      "sha256": "f786950be0073bb07adc59069ca0033773750aaaa1039caa5055244ef493e234"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/evidence_first/validation_history.csv",
+      "destination": "validation_history.csv",
+      "bytes": 402,
+      "sha256": "c184d7770e648950b016ca5f1b29199a969b0e8c25f0d2c08676dffab63ad4dc"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/reproducibility.json",
+      "destination": "reproducibility.json",
+      "bytes": 616,
+      "sha256": "4ba92c1c889a3c1954c1907ea726909463e4fe33f11f99f09cc1dff1e4192763"
+    },
+    {
+      "source": "ef_v71_s17_t8_k1200_w10/semantic/teacher_priority_selection.json",
+      "destination": "teacher_priority_selection.json",
+      "bytes": 57899,
+      "sha256": "4a4fcda380302664c30e42cbc32e818d8425a0eeb27b3968b2310f477ce6bcd5"
+    }
+  ],
+  "excluded": "Other epoch checkpoints, duplicate exported adapter, optimizer/scheduler/RNG/training_args, workers/status/logs, training payload, per-epoch duplicate reports and archive."
+}

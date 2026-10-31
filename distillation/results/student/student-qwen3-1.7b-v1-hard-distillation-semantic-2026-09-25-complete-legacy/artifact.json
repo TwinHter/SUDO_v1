@@ -1,0 +1,18 @@
+{
+  "artifact_id": "student-qwen3-1.7b-v1-hard-distillation-semantic-2026-09-25-complete-legacy",
+  "role": "student",
+  "model": "Qwen/Qwen3-1.7B",
+  "version": "V1",
+  "date": "2026-09-25",
+  "progress": "complete-legacy",
+  "type": "hard-distillation",
+  "teacher_model": null,
+  "teacher_supervision": null,
+  "label_format": "semantic",
+  "result_path": "student/student-qwen3-1.7b-v1-hard-distillation-semantic-2026-09-25-complete-legacy",
+  "best_checkpoint": null,
+  "test_macro_class_f1": 0.4353971404733267,
+  "test_micro_f1": 0.45149077141504973,
+  "metric_status": "current evaluator",
+  "recommended_for_new_work": false
+}

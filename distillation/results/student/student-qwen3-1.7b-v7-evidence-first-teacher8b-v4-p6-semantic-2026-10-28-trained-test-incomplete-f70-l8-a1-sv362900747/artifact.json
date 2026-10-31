@@ -1,0 +1,63 @@
+{
+  "artifact_id": "student-qwen3-1.7b-v7-evidence-first-teacher8b-v4-p6-semantic-2026-10-28-trained-test-incomplete-f70-l8-a1-sv362900747",
+  "role": "student",
+  "model": "Qwen/Qwen3-1.7B",
+  "version": "V7",
+  "type": "evidence-first",
+  "date": "2026-10-28",
+  "date_timezone": "Asia/Ho_Chi_Minh",
+  "date_basis": "best checkpoint saved_at converted from UTC",
+  "progress": "trained-test-incomplete",
+  "training_complete": true,
+  "test_complete": false,
+  "source_kernel": "twinhter/v7-27-10-1-7b",
+  "script_version_id": 362900747,
+  "kaggle_version_number": 2,
+  "teacher_model": "Qwen/Qwen3-8B",
+  "teacher_version": "V4/P6",
+  "teacher_sha256": "2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1",
+  "teacher_supervision": "evidence",
+  "label_format": "semantic",
+  "label_only_fraction": 0.7,
+  "label_token_weight": 8.0,
+  "aux_token_weight": 1.0,
+  "seed": 42,
+  "gold_label_examples": 3320,
+  "auxiliary_pair_count": 1423,
+  "auxiliary_priority_counts": {
+    "high": 1153,
+    "low": 270
+  },
+  "completed_epochs": 3,
+  "best_epoch": 3,
+  "best_validation_macro_class_f1": 0.6530542398857194,
+  "test_macro_class_f1": null,
+  "actual_optimizer_steps": 1779,
+  "train_runtime_seconds": 39599.5759,
+  "train_gpu_per_device": [
+    {
+      "gpu_id": 0,
+      "gpu_peak_allocated_gb": 5.493,
+      "gpu_peak_reserved_gb": 13.812,
+      "cpu_rss_gb": 2.928,
+      "train_runtime_seconds": 39599.5759
+    },
+    {
+      "gpu_id": 1,
+      "gpu_peak_allocated_gb": 5.493,
+      "gpu_peak_reserved_gb": 14.262,
+      "cpu_rss_gb": 3.047,
+      "train_runtime_seconds": 39599.5766
+    }
+  ],
+  "inference_worker_last_status": {
+    "67d7e6ed0e8d1533_gpu0_status.txt": "199",
+    "67d7e6ed0e8d1533_gpu1_status.txt": "199"
+  },
+  "best_checkpoint": "student/student-qwen3-1.7b-v7-evidence-first-teacher8b-v4-p6-semantic-2026-10-28-trained-test-incomplete-f70-l8-a1-sv362900747/checkpoint-best-e3",
+  "checkpoint_sha256": "2ecc1cf73bbc384a5e0d0c5e723dafe0b87f9705ac75e614ee58517cedba685b",
+  "result_path": "student/student-qwen3-1.7b-v7-evidence-first-teacher8b-v4-p6-semantic-2026-10-28-trained-test-incomplete-f70-l8-a1-sv362900747",
+  "checkpoint_kind": "Best LoRA adapter + tokenizer; no optimizer/scheduler/RNG.",
+  "completion_note": "3 epochs/1779 updates verified; test metrics and predictions absent from downloaded ZIP. Status 199 on both workers is progress only, not verified saved predictions or an identified failure cause.",
+  "audit_note": "All 3 runtime epoch budget/token checks pass, both GPU ranks present; source manifest completed_epochs=null preserved."
+}

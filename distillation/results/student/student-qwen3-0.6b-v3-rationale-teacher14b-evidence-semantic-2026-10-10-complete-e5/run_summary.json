@@ -1,0 +1,59 @@
+{
+  "artifact_type": "student_result",
+  "status": "complete",
+  "source_kernel": "nguyentwinhter/student-qwen0-6b-v3-0910-rat",
+  "run_date": "2026-10-10",
+  "notebook": "SUDO_Student_Distillation_V3.ipynb",
+  "strategy": "rationale",
+  "student_model": "Qwen/Qwen3-0.6B",
+  "teacher_model": "Qwen/Qwen3-14B",
+  "teacher_contract": "sudo_gold_evidence_v3",
+  "training_mix": {
+    "label_only": 3320,
+    "auxiliary_evidence": 1423,
+    "selected_high": 1313,
+    "selected_low": 110,
+    "total": 4743,
+    "actual_label_only_fraction": 0.6999789162977019
+  },
+  "training": {
+    "epochs": 5,
+    "learning_rate": 0.0002,
+    "batch_size_per_gpu": 1,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 8,
+    "num_gpus": 2,
+    "quant_4bit": true,
+    "runtime_seconds": 18066.4088,
+    "train_loss": 0.43009412646494666
+  },
+  "best_validation": {
+    "epoch": 5,
+    "macro_class_f1": 0.6648812247595804,
+    "gold_label_ce": 0.42623942017087224
+  },
+  "test_checkpoint": "checkpoint-best-e5",
+  "test": {
+    "accuracy": 0.6619585687382298,
+    "micro_f1": 0.6533457249070632,
+    "macro_class_f1": 0.658757983650157,
+    "macro_aspect_f1": 0.6591449700521257,
+    "pair_exact_match_accuracy": 0.3097560975609756,
+    "invalid_count": 0,
+    "gold_label_ce": 0.3423263530515237
+  },
+  "test_per_aspect": {
+    "appearance": {
+      "macro_f1": 0.6874600406858472
+    },
+    "aroma": {
+      "macro_f1": 0.7048854530612739
+    },
+    "palate": {
+      "macro_f1": 0.6160653575110376
+    },
+    "taste": {
+      "macro_f1": 0.6281690289503439
+    }
+  }
+}

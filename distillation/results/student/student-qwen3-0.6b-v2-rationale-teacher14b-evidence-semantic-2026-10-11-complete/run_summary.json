@@ -1,0 +1,25 @@
+{
+  "selected_epoch": 5,
+  "selection_metric": "validation_macro_class_f1",
+  "validation_macro_class_f1": 0.666586437941379,
+  "test": {
+    "accuracy": 0.6468926553672316,
+    "micro_f1": 0.647197362223269,
+    "macro_class_f1": 0.6536020123532459,
+    "macro_aspect_f1": 0.648441272159315,
+    "pair_exact_match_accuracy": 0.3195121951219512,
+    "invalid_count": 0
+  },
+  "per_aspect_macro_class_f1": {
+    "appearance": 0.6489712913198687,
+    "aroma": 0.7165410389854209,
+    "palate": 0.5730874898362367,
+    "taste": 0.6551652684957338
+  },
+  "training": {
+    "epochs": 5,
+    "effective_batch_size": 8,
+    "runtime_seconds": 17492.5484,
+    "train_loss": 0.3939693562452801
+  }
+}

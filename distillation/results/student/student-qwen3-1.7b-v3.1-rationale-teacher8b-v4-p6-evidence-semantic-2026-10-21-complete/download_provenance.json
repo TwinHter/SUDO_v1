@@ -1,0 +1,219 @@
+{
+  "source_kernel": "nguyentwinhter/rationale-v3-1-8b-2110",
+  "requested_version": "latest available output (no version specified)",
+  "downloaded_at_utc": "2026-10-21T16:09:54.799857+00:00",
+  "staging_source": "/tmp/sudo-rationale-2110-rbsqDt",
+  "source_file_count": 113,
+  "selection_metric": "validation macro-class F1; earliest epoch on exact tie",
+  "selected_checkpoint_original_path": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z",
+  "best_epoch": 3,
+  "best_checkpoint_matches_exported_adapter": true,
+  "source_files_preserved_unchanged": true,
+  "copied_files": [
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/adapter_model.safetensors",
+      "destination": "checkpoint-best-e3/adapter_model.safetensors",
+      "bytes": 69782384,
+      "sha256": "ad045afef49a9d3d1bbc67896e8e74d4050dc0e80344fe511e33e2c54983615e"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/checkpoint_metadata.json",
+      "destination": "checkpoint-best-e3/checkpoint_metadata.json",
+      "bytes": 65812,
+      "sha256": "7a1f2ffa71623a3c27e0de62cb35941ccfb9c562fcccd8d3984770369dbd78df"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/added_tokens.json",
+      "destination": "checkpoint-best-e3/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/tokenizer_config.json",
+      "destination": "checkpoint-best-e3/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/special_tokens_map.json",
+      "destination": "checkpoint-best-e3/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/optimizer.pt",
+      "destination": "checkpoint-best-e3/optimizer.pt",
+      "bytes": 35873413,
+      "sha256": "0663deabf05d8c237de79d51371ae3963c39467226cc9ab0cbdf9cf4dfc30f8c"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/scheduler.pt",
+      "destination": "checkpoint-best-e3/scheduler.pt",
+      "bytes": 1465,
+      "sha256": "3ae9e6e7ff7f6361dee09265c85f20ed8e490c1975707a4db2394551b135ae03"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/tokenizer.json",
+      "destination": "checkpoint-best-e3/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/README.md",
+      "destination": "checkpoint-best-e3/README.md",
+      "bytes": 5184,
+      "sha256": "9c16b7d5cbcd4e4f5060780db5dd68a18c3a3668fabcd564cf3fe34286d3310e"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/merges.txt",
+      "destination": "checkpoint-best-e3/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/training_args.bin",
+      "destination": "checkpoint-best-e3/training_args.bin",
+      "bytes": 5905,
+      "sha256": "c018825684de8fe953a384d365ccaf20ff1266f527800f90886f1c06313ac61c"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/adapter_config.json",
+      "destination": "checkpoint-best-e3/adapter_config.json",
+      "bytes": 1148,
+      "sha256": "1d5c28d4b91672f81449054f7035bf7c6c0dedb33f3a6a17d8ef8bc3cd40b25e"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/chat_template.jinja",
+      "destination": "checkpoint-best-e3/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/rng_state_0.pth",
+      "destination": "checkpoint-best-e3/rng_state_0.pth",
+      "bytes": 14917,
+      "sha256": "4688db8cfe4fac0bce68128eb48f5b828b9b127b19dc135d17ab80dfc21c7d3a"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/rng_state_1.pth",
+      "destination": "checkpoint-best-e3/rng_state_1.pth",
+      "bytes": 14917,
+      "sha256": "3f5f82cfa8203185a9c7a8303a7598faffdb5603715a1b821acaaabb5b261374"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/vocab.json",
+      "destination": "checkpoint-best-e3/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/checkpoints/Qwen3-1.7B_sem_v31_rat_e3_261021-013405Z/trainer_state.json",
+      "destination": "checkpoint-best-e3/trainer_state.json",
+      "bytes": 79104,
+      "sha256": "be7a4ec99d54f6c8dd5a99f9be9f411f7630f0c1ee3e1fb78ff7fc5de80bd7c3"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/metrics.json",
+      "destination": "metrics.json",
+      "bytes": 11586,
+      "sha256": "61a0c0a71f708a21fe7fd29b3c11d16fe676865e1681034b0061e0f250e03cd0"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/test_report_class_counts.csv",
+      "destination": "test_report_class_counts.csv",
+      "bytes": 1601,
+      "sha256": "1f50e3e8ea1c8693d3e8b14b57e3cf6bb0787af32d559af541793fcb304b8384"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/validation_epoch_3.json",
+      "destination": "validation_epoch_3.json",
+      "bytes": 15302,
+      "sha256": "4a5f0809ad6df2cc6f0d6f9a644c13b9150e0af1cc7701d3fe8309195653dfae"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/validation_epoch_2.json",
+      "destination": "validation_epoch_2.json",
+      "bytes": 15302,
+      "sha256": "986e21ed020202babf62a76a454f776eadf1ecb366e6208264244fff2b38d789"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/train_metrics.jsonl",
+      "destination": "train_metrics.jsonl",
+      "bytes": 76483,
+      "sha256": "74f8171a6afdabf7493ac93f402c8729164603d3110fd4ddf11626d6f2796312"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/training_audit.json",
+      "destination": "training_audit.json",
+      "bytes": 22692,
+      "sha256": "2b49d6d42833cd2057c9cd504a32cac32fe0d542d27374e6fb8d37ee6d641d19"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/test_report.html",
+      "destination": "test_report.html",
+      "bytes": 13847,
+      "sha256": "2d1f7a0d940e33fdfa30044d32a63a7c7d07cea00783cb6eb5af9e80ec123d8a"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/epoch_checkpoints.csv",
+      "destination": "epoch_checkpoints.csv",
+      "bytes": 456,
+      "sha256": "8473431771180483f08a38e1b87503a1835bc99d8b6199631ee66b5762c1e862"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/manifest.json",
+      "destination": "manifest.json",
+      "bytes": 382700,
+      "sha256": "f58809b744a45d6e545501be126c586a3a9abada607e3405b80673b0d4dd96c6"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/validation_history.csv",
+      "destination": "validation_history.csv",
+      "bytes": 405,
+      "sha256": "7b29a323484609f1185e1e1489eeedf5b21fc97c7d0368bd12d864d56051266e"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/test_report_averages.csv",
+      "destination": "test_report_averages.csv",
+      "bytes": 295,
+      "sha256": "843fee61151dd7af6aea20b88e025256e7132810fdf7889acd8c5010d4e32522"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/test_report_scores.csv",
+      "destination": "test_report_scores.csv",
+      "bytes": 1074,
+      "sha256": "0b3e123e1a1e0b5ef9cb159258d254819b5b802525ef8ff76bb10502f99773ea"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/validation_epoch_1.json",
+      "destination": "validation_epoch_1.json",
+      "bytes": 15296,
+      "sha256": "b53510e51d04d76fa896f9a31f80d9aa8a7fb0fecd0f98f8856ac097c9087841"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/test_report_runtime.csv",
+      "destination": "test_report_runtime.csv",
+      "bytes": 609,
+      "sha256": "73d3a4ff5e485529e34402075348934c5355e40eaba9d074c200e7dd9d3be838"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/rationale/test_predictions.json",
+      "destination": "test_predictions.json",
+      "bytes": 33996,
+      "sha256": "410f51768add3aa32eb8796cdd81850d66ed50d9ba865dd6f1a3fe7fddf52bd8"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/teacher_priority_selection.json",
+      "destination": "teacher_priority_selection.json",
+      "bytes": 55009,
+      "sha256": "f427bea7201a04a835e422ef61ee2b7546062a7e5b8feec3408d74b94422b641"
+    },
+    {
+      "source": "rat_v31_s17_t8_k1000_gap05_w04/semantic/reproducibility.json",
+      "destination": "reproducibility.json",
+      "bytes": 616,
+      "sha256": "4ba92c1c889a3c1954c1907ea726909463e4fe33f11f99f09cc1dff1e4192763"
+    }
+  ],
+  "curation": "Only one best epoch checkpoint, final reports/predictions, validation JSON/history, audit, seed and data-selection metadata retained. Other checkpoints, duplicate adapter, logs, workers, specs and train examples removed with staging."
+}

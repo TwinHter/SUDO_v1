@@ -1,0 +1,39 @@
+{
+  "artifact_type": "teacher_training_data",
+  "status": "complete_generation_strict_filtered_train_ready",
+  "model": "Qwen/Qwen3-14B",
+  "source_kernel": "nguynnguynhung/teacher-14b-env-v3",
+  "run_date": "300926",
+  "label_format": "semantic",
+  "teacher_condition": "gold",
+  "teacher_supervision": "evidence",
+  "rationale_contract": "sudo_gold_evidence_v3",
+  "quality_check": "format_eos_multispan_grounded_v4",
+  "strict_export_policy": "v3_contiguous_grounded_max12_v1",
+  "max_evidence_words": 12,
+  "priority_policy": "v3_strict_first_v1",
+  "priority_counts": {
+    "high": 1313,
+    "low": 0
+  },
+  "coverage": {
+    "expected_requests": 3320,
+    "processed_requests": 3320,
+    "accepted_strict": 1313,
+    "quality_review_count": 2007,
+    "unprocessed_count": 0,
+    "accepted_rate": 0.395482
+  },
+  "accepted_by_run_segment": {
+    "initial_and_previous_continuations": 1214,
+    "final_from_3123": 99
+  },
+  "data_file": "teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.jsonl",
+  "quality_review_file": "teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.quality-review.jsonl",
+  "retry_file": "teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.retry-ids.json",
+  "sha256": {
+    "data": "5b70fc327478c617fa14372cbcb33e258e3e1fad5997dd1c49c84b24edfefe5e",
+    "quality_review": "2f6c1ffa1171c15a4d563c3eaa42ccbe0158af265bbeae8ecf54c768b9441d8a",
+    "retry_ids": "7ff9b2b4eda3383fcb84d280065148346384d495c7924ae81979d59013f36638"
+  }
+}

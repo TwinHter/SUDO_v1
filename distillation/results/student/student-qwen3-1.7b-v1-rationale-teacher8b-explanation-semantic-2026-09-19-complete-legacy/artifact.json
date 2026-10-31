@@ -1,0 +1,18 @@
+{
+  "artifact_id": "student-qwen3-1.7b-v1-rationale-teacher8b-explanation-semantic-2026-09-19-complete-legacy",
+  "role": "student",
+  "model": "Qwen/Qwen3-1.7B",
+  "version": "V1",
+  "date": "2026-09-19",
+  "progress": "complete-legacy",
+  "type": "rationale",
+  "teacher_model": "Qwen/Qwen3-8B",
+  "teacher_supervision": "explanation",
+  "label_format": "semantic",
+  "result_path": "student/student-qwen3-1.7b-v1-rationale-teacher8b-explanation-semantic-2026-09-19-complete-legacy",
+  "best_checkpoint": null,
+  "test_macro_class_f1": 0.6183,
+  "test_micro_f1": 0.6149,
+  "metric_status": "corrected evaluator",
+  "recommended_for_new_work": false
+}

@@ -1,0 +1,32 @@
+---
+name: sudo-training-settings
+description: Propose and verify settings for SUDO Teacher generation, ordinary Student distillation, Label-First, Soft-Label KD, Hard Stage 2, and checkpoint continuation. Use when preparing a Kaggle run or checking whether a configuration matches an existing artifact.
+---
+
+# SUDO training settings
+
+Inspect the notebook/version requested by the user and `distillation/experiments/TRAINING_GUIDE.md` before recommending values. For current implementation details, use `STUDENT_REFERENCE.md` and `TEACHER_REFERENCE.md` alongside that guide. Do not edit or recommend Legacy notebooks.
+
+## Select the run
+
+Distinguish these cases explicitly:
+
+- Teacher full generation with `gold` or `no_gold`, and `explanation` or grounded `evidence` supervision.
+- Ordinary Student distillation from a complete Teacher JSONL.
+- Label-First or Soft-Label auxiliary experiments.
+- Hard Stage 2 from a Stage-1 Student checkpoint, a fixed hard manifest, and Teacher data.
+- Resume Teacher generation by stable output date, start anchor, and explicit retry IDs.
+- Continue Student training from a compatible full checkpoint or LoRA adapter.
+
+Teacher notebooks run inference to generate supervision; they do not fine-tune Teacher weights.
+
+## Build the recommendation
+
+- Verify every input path, model identity, label format, supervision contract, and checkpoint type against actual files.
+- Use both Kaggle T4 GPUs when the notebook supports them. Explain whether this means inference sharding or DDP training.
+- Base token limits on measured full-prompt and target distributions. Leave safe headroom and state whether overflow errors or truncation occur.
+- Keep the top settings cell easy to copy. Include only fields used by that notebook, then explain the few consequential choices.
+- For resume runs, keep the original date and experiment signature. Do not reuse cached output after changing prompts, contracts, model, label format, or relevant validators.
+- For comparisons, keep seed, Stage-1 checkpoint, data IDs, optimizer settings, and effective update budget aligned unless the experiment intentionally changes them.
+
+Before declaring a configuration ready, check that its notebook functions and worker-cell capture match the supplied settings syntax, especially quote-tolerant `remember_worker_cell` markers.

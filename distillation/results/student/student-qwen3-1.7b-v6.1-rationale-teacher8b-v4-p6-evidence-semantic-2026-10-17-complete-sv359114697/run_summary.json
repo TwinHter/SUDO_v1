@@ -1,0 +1,151 @@
+{
+  "source_kernel": "nguynnguynhung/student-1-7-env-v6-1-1710",
+  "kaggle_version": 2,
+  "script_version_id": 359114697,
+  "student_model": "Qwen/Qwen3-1.7B",
+  "student_version": "6.1",
+  "strategy": "rationale",
+  "teacher_source_version": "V4-P6",
+  "teacher_local_file": "distillation/results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
+  "teacher_sha256": "2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1",
+  "date": "2026-10-17",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "date_basis": "Date of first saved epoch checkpoint in Asia/Ho_Chi_Minh; original UTC timestamps are retained.",
+  "max_epoch": 3,
+  "best_epoch": 3,
+  "best_checkpoint": "checkpoint-best-e3",
+  "best_validation_macro_class_f1": 0.6833029038493573,
+  "test_macro_class_f1": 0.6809529007132079,
+  "test_micro_f1": 0.6745061147695203,
+  "test_accuracy": 0.6751412429378532,
+  "test_pair_exact_match": 0.35121951219512193,
+  "test_pair_count": 410,
+  "invalid_pairs": 0,
+  "teacher_high_used": 1153,
+  "teacher_low_used": 270,
+  "teacher_high_available": 1153,
+  "teacher_low_available": 649,
+  "label_fraction": 0.7,
+  "train_gold_pairs": 3320,
+  "training_examples": 4999,
+  "actual_optimizer_steps": 1875,
+  "train_settings": {
+    "epochs": {
+      "rationale": 3
+    },
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "weight_decay": 0.01,
+    "max_input_tokens": 2048,
+    "max_train_tokens": 2560,
+    "max_review_chars": null,
+    "gradient_checkpointing": true,
+    "logging_steps": 20
+  },
+  "eval_settings": {
+    "batch_size": 1,
+    "max_new_tokens": 40,
+    "loss_samples": 128,
+    "print_samples": 2
+  },
+  "enhancements": {
+    "version": "6.1",
+    "strategy": "rationale",
+    "curriculum": {
+      "enabled": true,
+      "start_strength": 0.6
+    },
+    "cleaning": {
+      "mode": "off",
+      "retain_fraction": 1.0
+    },
+    "bridge": {
+      "mode": "evidence",
+      "pairs": 256,
+      "task_scale": 0.1
+    },
+    "swap_fraction": 0.0
+  },
+  "gpu_count": 2,
+  "runtime": {
+    "training_seconds": 27149.377,
+    "scoring_seconds": 1144.287,
+    "inference": {
+      "prediction_seconds": 470.796,
+      "pairs_per_second": 0.87,
+      "gold_ce_seconds": 67.409,
+      "prediction_count": 410,
+      "total_wall_seconds": 558.305,
+      "model_load_seconds": 4.986,
+      "gpu_peak_allocated_gb": 2.415,
+      "gpu_peak_reserved_gb": 3.906,
+      "cpu_rss_gb": 4.367,
+      "gpu_per_device": {
+        "0": {
+          "gpu_peak_allocated_gb": 2.372,
+          "gpu_peak_reserved_gb": 3.162,
+          "cpu_rss_gb": 2.184,
+          "model_load_seconds": 4.964
+        },
+        "1": {
+          "gpu_peak_allocated_gb": 2.415,
+          "gpu_peak_reserved_gb": 3.906,
+          "cpu_rss_gb": 2.183,
+          "model_load_seconds": 4.986
+        }
+      }
+    }
+  },
+  "audit": {
+    "test_sample_hashes_verified": 410,
+    "test_metrics_recomputed_and_match": true,
+    "all_per_aspect_and_class_counts_match": true,
+    "teacher_hash_and_selected_ids_verified": true,
+    "worker_metric_functions_match_local": true,
+    "checkpoint_matches_validation_selection": true,
+    "safetensors_header_and_optimizer_budget_verified": true
+  },
+  "per_aspect": {
+    "appearance": {
+      "accuracy": 0.6877323420074349,
+      "precision_micro": 0.6801470588235294,
+      "recall_micro": 0.6877323420074349,
+      "f1_micro": 0.6839186691312384,
+      "f1_macro_class": 0.68966165105113
+    },
+    "aroma": {
+      "accuracy": 0.7046413502109705,
+      "precision_micro": 0.7198275862068966,
+      "recall_micro": 0.7046413502109705,
+      "f1_micro": 0.7121535181236673,
+      "f1_macro_class": 0.7153776915869879
+    },
+    "palate": {
+      "accuracy": 0.6298342541436464,
+      "precision_micro": 0.6129032258064516,
+      "recall_micro": 0.6298342541436464,
+      "f1_micro": 0.6212534059945505,
+      "f1_macro_class": 0.6276347146197119
+    },
+    "taste": {
+      "accuracy": 0.6693333333333333,
+      "precision_micro": 0.6711229946524064,
+      "recall_micro": 0.6693333333333333,
+      "f1_micro": 0.6702269692923898,
+      "f1_macro_class": 0.67790458312446
+    }
+  }
+}

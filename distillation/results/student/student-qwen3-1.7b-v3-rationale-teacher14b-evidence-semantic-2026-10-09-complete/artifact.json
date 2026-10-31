@@ -1,0 +1,19 @@
+{
+  "artifact_id": "student-qwen3-1.7b-v3-rationale-teacher14b-evidence-semantic-2026-10-09-complete",
+  "role": "student",
+  "model": "Qwen/Qwen3-1.7B",
+  "version": "V3",
+  "date": "2026-10-09",
+  "progress": "complete",
+  "type": "rationale",
+  "teacher_model": "Qwen/Qwen3-14B",
+  "teacher_supervision": "evidence",
+  "label_format": "semantic",
+  "result_path": "student/student-qwen3-1.7b-v3-rationale-teacher14b-evidence-semantic-2026-10-09-complete",
+  "best_checkpoint": "student/student-qwen3-1.7b-v3-rationale-teacher14b-evidence-semantic-2026-10-09-complete/checkpoint-best-e3",
+  "best_validation_macro_class_f1": 0.6807657101183583,
+  "test_macro_class_f1": 0.7053290809741312,
+  "test_micro_f1": 0.6986940298507462,
+  "metric_status": "current evaluator",
+  "recommended_for_new_work": true
+}

@@ -1,0 +1,132 @@
+{
+  "artifact_type": "teacher_generation_output",
+  "source_kernel": "nguyentwinhter/teacher-v4",
+  "downloaded_at_utc": "2026-10-16T16:20:17.467960+00:00",
+  "run_date": "2026-10-16",
+  "model": "Qwen/Qwen3-8B",
+  "version": "V4",
+  "prompt_revision": "p6-evaluative-context",
+  "rationale_contract": "sudo_gold_evidence_v4",
+  "quality_check": "format_eos_multispan_token_grounded_v5",
+  "generation_complete": false,
+  "coverage": {
+    "expected_requests": 3320,
+    "processed_requests": 2934,
+    "accepted": 1578,
+    "rejected": 1356,
+    "unprocessed": 386,
+    "accepted_rate_of_processed": 0.5378323108384458
+  },
+  "priority_counts": {
+    "low": 567,
+    "high": 1011
+  },
+  "priority_reason_counts": {
+    "token_grounded_noncontiguous": 456,
+    "passes_v3_strict": 1011,
+    "evidence_words_over_v3_limit": 179
+  },
+  "source_settings": {
+    "MODE": "full",
+    "TEACHER_CONDITION": "gold",
+    "TEACHER_SUPERVISION": "evidence",
+    "LABEL_FORMAT": [
+      "semantic"
+    ],
+    "TEACHER_MODEL": "Qwen/Qwen3-8B",
+    "NUM_GPUS": 2,
+    "QUANT_4BIT": true,
+    "MAX_INPUT_TOKENS": 2560,
+    "MAX_NEW_TOKENS": 384,
+    "MAX_EVIDENCE_WORDS": 14,
+    "HIGH_PRIORITY_MAX_EVIDENCE_WORDS": 12,
+    "MAX_REVIEW_CHARS": null,
+    "RETRIES": 2,
+    "SEED": 42
+  },
+  "source_files": [
+    {
+      "path": "sudo_teacher_v4/sudo_gold_evidence_v4/quality_review_teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_gpu0.jsonl",
+      "records": 706,
+      "sha256": "dced6549b66aedddf646ea21a5e659d55f8b273e8d49ea6f33487af453a7e161"
+    },
+    {
+      "path": "sudo_teacher_v4/sudo_gold_evidence_v4/quality_review_teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_gpu1.jsonl",
+      "records": 650,
+      "sha256": "4027af4ba2783f8e0b015d4af98a9e0eb1420d4a283a727c71faf182200fde68"
+    },
+    {
+      "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_gpu0.jsonl",
+      "records": 772,
+      "sha256": "daff2c263cc188bd62c6367c9600a13103cd475c6a46bf80284fb05a0604d139"
+    },
+    {
+      "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_gpu0_requests.jsonl",
+      "records": 1660,
+      "sha256": "ef7ae834bd1b908400ebc5a09ac2e6f91c2cfce797135e933f9fd410521c13ff"
+    },
+    {
+      "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_gpu1.jsonl",
+      "records": 806,
+      "sha256": "b9e8f78d80bdcf91138208dc85c727a5569788a180538037c62977f8d81fc684"
+    },
+    {
+      "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_gpu1_requests.jsonl",
+      "records": 1660,
+      "sha256": "25338d21bffe66a91c9996b9105ba01469f6f842088dffc19a0debd1e1c2eb80"
+    }
+  ],
+  "worker_sha256": "35e8f61243fd031c7e0efd48806d7be6650033bbee2e1d133ae17b8d37d3bb50",
+  "accepted_student_v4_revalidation": {
+    "passed": 1578,
+    "failed": 0,
+    "scope": "ID/hash/gold/contract/quality/EOS/structure/word-grounding/length/NONE consistency; no semantic correctness audit."
+  },
+  "resume_unprocessed_only": {
+    "OUTPUT_DATE": "161026",
+    "START_FROM": 2956,
+    "EXTRA_IDS": [
+      2913,
+      2915,
+      2917,
+      2919,
+      2921,
+      2923,
+      2925,
+      2927,
+      2929,
+      2931,
+      2933,
+      2935,
+      2937,
+      2939,
+      2941,
+      2943,
+      2945,
+      2947,
+      2949,
+      2951,
+      2953,
+      2955
+    ],
+    "MAX_SAMPLES": null,
+    "note": "Keep the exact P6 prompt and generation settings. This selection finishes unprocessed IDs without retrying rejected IDs."
+  },
+  "artifacts": {
+    "accepted": {
+      "file": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.jsonl",
+      "records": 1578,
+      "sha256": "b206f6fc2ebf5b5affcc43842610e910b919888a3321b0fc84488677fcf81dee"
+    },
+    "quality_review": {
+      "file": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.quality-review.jsonl",
+      "records": 1356,
+      "sha256": "4084c14ef8445a169dc7a065ff0c0c7c1631248b58bb0f4e588c681bc8d0de69"
+    },
+    "retry_ids": {
+      "file": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.retry-ids.json",
+      "records": 1742,
+      "sha256": "978de82dfb1894754cf7d9e53f5ab521ff8affdbc5b51d80feb00fd2dbf3d5ba"
+    }
+  }
+}

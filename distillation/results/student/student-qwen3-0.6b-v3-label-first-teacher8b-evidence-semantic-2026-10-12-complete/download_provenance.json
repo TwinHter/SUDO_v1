@@ -1,0 +1,11 @@
+{
+  "source_kernel": "twinhter/labelfirst-v3-1310",
+  "version_number": 2,
+  "script_version_id": 357738313,
+  "best_epoch": 3,
+  "missing_optional_files": [
+    "run_summary.json",
+    "teacher_selection.json",
+    "teacher_selection_report.json"
+  ]
+}

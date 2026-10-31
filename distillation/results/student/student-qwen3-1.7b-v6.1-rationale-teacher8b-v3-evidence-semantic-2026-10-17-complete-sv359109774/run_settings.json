@@ -1,0 +1,70 @@
+{
+  "STUDENT_VERSION": "6.1",
+  "STRATEGY": "rationale",
+  "STUDENT_MODEL": "Qwen/Qwen3-1.7B",
+  "DATASET_PATH": "/kaggle/input/datasets/nhphuoc/data-training",
+  "TEACHER_FULL_PATH": "/kaggle/input/datasets/nguyentwinhter/teacher-v4-8b-fixed-1610-env/teacher-qwen3-8b-v4-evidence-semantic-2026-09-30-complete-recovered.jsonl",
+  "OUTPUT_DIR": "/kaggle/working/student_v6_1_rationale_teacher8b_v3",
+  "NUM_GPUS": 2,
+  "QUANT_4BIT": true,
+  "LABEL_FRACTION": 0.7,
+  "SWAP_FRACTION": 0.0,
+  "CURRICULUM": {
+    "enabled": true,
+    "start_strength": 0.6
+  },
+  "REFERENCE_CHECKPOINT_PATH": null,
+  "SCORING_CACHE_PATH": null,
+  "BRIDGE": {
+    "mode": "evidence",
+    "pairs": 256,
+    "task_scale": 0.1
+  },
+  "TRAIN": {
+    "epochs": {
+      "rationale": 3
+    },
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "weight_decay": 0.01,
+    "max_input_tokens": 2048,
+    "max_train_tokens": 2560,
+    "max_review_chars": null,
+    "gradient_checkpointing": true,
+    "logging_steps": 20
+  },
+  "EVAL": {
+    "batch_size": 1,
+    "max_new_tokens": 40,
+    "loss_samples": 128,
+    "print_samples": 2
+  },
+  "DATA_LIMITS": {
+    "train": null,
+    "val": null,
+    "test": null
+  },
+  "SEED": 42,
+  "INSTALL_DEPS": true,
+  "LABEL_FORMAT": [
+    "semantic"
+  ],
+  "TEACHER_CONDITION": "gold",
+  "TEACHER_SUPERVISION": "evidence",
+  "MAX_EVIDENCE_WORDS": 14,
+  "HIGH_PRIORITY_MAX_EVIDENCE_WORDS": 12,
+  "TEACHER_PRIORITY_POLICY": "high_then_low_v1"
+}

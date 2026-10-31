@@ -1,0 +1,27 @@
+{
+  "artifact_id": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete",
+  "role": "teacher",
+  "model": "Qwen/Qwen3-8B",
+  "version": "V4",
+  "prompt_revision": "p6-evaluative-context",
+  "date": "2026-10-16",
+  "progress": "complete",
+  "type": "evidence",
+  "label_format": "semantic",
+  "record_count": 1802,
+  "generation_complete": true,
+  "train_ready": true,
+  "accepted_subset_validated": true,
+  "primary_path": "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
+  "related_files": [
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.quality-review.jsonl",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.retry-ids.json",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.meta.json",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.merge_report.json"
+  ],
+  "sha256": "2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1",
+  "source_kernel": "nguyentwinhter/teacher-v4",
+  "supersedes_artifact": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial",
+  "note": "P6: 3320/3320 processed; 1802 accepted (1153 high + 649 low), 1518 rejected, 0 unprocessed. Includes the 386-request continuation from 2956 + odd extra IDs."
+}

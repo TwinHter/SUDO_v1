@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUDO Training Settings"
+  short_description: "Configure SUDO Teacher and Student runs"
+  default_prompt: "Use $sudo-training-settings to propose settings for this SUDO training run."

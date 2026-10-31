@@ -1,0 +1,128 @@
+{
+  "artifact_type": "student_result",
+  "status": "complete",
+  "source_kernel": "nguyentwinhter/student-0310",
+  "downloaded_at": "2026-10-03",
+  "notebook": "SUDO_Student_Distillation_V3.ipynb",
+  "strategy": "rationale",
+  "student_model": "Qwen/Qwen3-0.6B",
+  "label_format": "semantic",
+  "teacher_source": "/kaggle/input/datasets/nguyentwinhter/teacher-v3-span-evd-0110/qwen3-8b-evidence-v3-strict-semantic-3009.jsonl",
+  "teacher_contract": "sudo_gold_evidence_v3",
+  "teacher_quality_policy": "format_eos_multispan_grounded_v4",
+  "teacher_available_high": 1683,
+  "teacher_available_low": 0,
+  "training_mix": {
+    "label_only": 3320,
+    "auxiliary_evidence": 1423,
+    "selected_high": 1423,
+    "selected_low": 0,
+    "total": 4743,
+    "actual_label_only_fraction": 0.6999789162977019
+  },
+  "training": {
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "batch_size_per_gpu": 2,
+    "gradient_accumulation": 2,
+    "effective_batch_size": 8,
+    "num_gpus": 2,
+    "quant_4bit": true,
+    "max_input_tokens": 1792,
+    "max_train_tokens": 2048,
+    "runtime_seconds": 11491.1036,
+    "train_loss": 0.2931536699426918
+  },
+  "best_validation": {
+    "epoch": 3,
+    "macro_class_f1": 0.6433817470815908,
+    "gold_label_ce": 0.27944271894136447
+  },
+  "test_checkpoint": "checkpoint-best-e3",
+  "test": {
+    "accuracy": 0.6337099811676082,
+    "accuracy_including_missing": 0.7359756097560975,
+    "pair_exact_match_accuracy": 0.3048780487804878,
+    "precision_micro": 0.6373106060606061,
+    "recall_micro": 0.6337099811676082,
+    "f1_micro": 0.6355051935788479,
+    "precision_macro_class": 0.6484261709020642,
+    "recall_macro_class": 0.634614361404611,
+    "f1_macro_class": 0.6406361781198099,
+    "precision_macro_aspect": 0.6555729640775787,
+    "recall_macro_aspect": 0.6372435010802057,
+    "f1_macro_aspect": 0.6444326804628772,
+    "invalid_count": 0,
+    "gold_label_ce": 0.18929228832971573
+  },
+  "test_per_aspect": {
+    "appearance": {
+      "accuracy": 0.6431226765799256,
+      "micro_precision": 0.6479400749063671,
+      "micro_recall": 0.6431226765799256,
+      "micro_f1": 0.6455223880597014,
+      "macro_precision": 0.6771367521367523,
+      "macro_recall": 0.6397183071910283,
+      "macro_f1": 0.6522992662600157
+    },
+    "aroma": {
+      "accuracy": 0.7172995780590717,
+      "micro_precision": 0.7296137339055794,
+      "micro_recall": 0.7172995780590717,
+      "micro_f1": 0.723404255319149,
+      "macro_precision": 0.745289796139666,
+      "macro_recall": 0.7150747238466537,
+      "macro_f1": 0.7287019353195824
+    },
+    "palate": {
+      "accuracy": 0.5911602209944752,
+      "micro_precision": 0.5977653631284916,
+      "micro_recall": 0.5911602209944752,
+      "micro_f1": 0.5944444444444446,
+      "macro_precision": 0.6017659390800345,
+      "macro_recall": 0.5949145740167413,
+      "macro_f1": 0.5980872328554449
+    },
+    "taste": {
+      "accuracy": 0.5946666666666667,
+      "micro_precision": 0.5915119363395226,
+      "micro_recall": 0.5946666666666667,
+      "micro_f1": 0.5930851063829786,
+      "macro_precision": 0.598099368953862,
+      "macro_recall": 0.5992663992663992,
+      "macro_f1": 0.5986422874164657
+    }
+  },
+  "inference": {
+    "prediction_seconds": 213.928,
+    "pairs_per_second": 1.92,
+    "gold_ce_seconds": 24.707,
+    "prediction_count": 410,
+    "total_wall_seconds": 256.896,
+    "model_load_seconds": 4.522,
+    "gpu_peak_allocated_gb": 2.641,
+    "gpu_peak_reserved_gb": 7.459,
+    "cpu_rss_gb": 4.367,
+    "gpu_per_device": {
+      "0": {
+        "gpu_peak_allocated_gb": 2.562,
+        "gpu_peak_reserved_gb": 4.57,
+        "cpu_rss_gb": 2.178,
+        "model_load_seconds": 4.522
+      },
+      "1": {
+        "gpu_peak_allocated_gb": 2.641,
+        "gpu_peak_reserved_gb": 7.459,
+        "cpu_rss_gb": 2.189,
+        "model_load_seconds": 3.43
+      }
+    }
+  },
+  "sha256": {
+    "metrics": "233d179a850d10774db90647c881b4ec6d5c6b87b42e6f9e1a87e55da72e9fc6",
+    "predictions": "10affe3400e566fe02adff7979e8145dfcb242555ff6fd1f76b8347f3faf1cbb",
+    "best_adapter": "9e168aaa76e009f6919594c6f92abe709eecbe33b8e9393b530ad61c0ef7ef28"
+  },
+  "source_script_version_id": 354830782,
+  "source_version_label": "v3"
+}

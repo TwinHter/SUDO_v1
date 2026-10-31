@@ -1,0 +1,262 @@
+{
+  "source_kernel": "nguynnguynhung/student-1-7-env-v6-1-1710",
+  "source_url": "https://www.kaggle.com/code/nguynnguynhung/student-1-7-env-v6-1-1710?scriptVersionId=359114697",
+  "version_number": 2,
+  "script_version_id": 359114697,
+  "downloaded_at_utc": "2026-10-17T04:24:20.676381+00:00",
+  "verification": "Numeric notebook version resolved to requested scriptVersionId; each downloaded file URL verified against that ID.",
+  "best_epoch": 3,
+  "selection_metric": "validation_macro_class_f1",
+  "selection_direction": "max",
+  "source_checkpoint_path": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z",
+  "worker_sha256": "f96c0d1ac87cc3fcc4078eff0b75bf7a47d0a6f691bcd4c8b09ef9a50ed15e81",
+  "excluded": "Other epoch checkpoints; duplicate adapter weights/tokenizer; training inputs, payload/cache, worker/spec/status/log files; redundant per-epoch CSV tables (retained JSON/HTML).",
+  "original_files": [
+    {
+      "file": "curriculum_epoch_1.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/curriculum_epoch_1.json",
+      "bytes": 210768,
+      "sha256": "558c66960467926e9e237d255e9a07174eae7ff047c7b01f9f810e5a3c66e4ec"
+    },
+    {
+      "file": "curriculum_epoch_2.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/curriculum_epoch_2.json",
+      "bytes": 210768,
+      "sha256": "0a1617decb798c47b86c3190864a2e428c8b51e52a6a1d617404855a5d1e6f54"
+    },
+    {
+      "file": "curriculum_epoch_3.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/curriculum_epoch_3.json",
+      "bytes": 210768,
+      "sha256": "782d5c6ce6efe37d6dc65e8d4f77ef19e77bfc6ec73360e697164a27b78f3e6a"
+    },
+    {
+      "file": "epoch_checkpoints.csv",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/epoch_checkpoints.csv",
+      "bytes": 460,
+      "sha256": "c2cfeb4cc00d1d1f5ecde3f67452542346ba01b204d08b5f8a95098731c586e9"
+    },
+    {
+      "file": "manifest.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/manifest.json",
+      "bytes": 381894,
+      "sha256": "06ca746e1df1f79731c461b8c0e18fc2ed1da43411a36c518c4208c9018a0cec"
+    },
+    {
+      "file": "metrics.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/metrics.json",
+      "bytes": 11447,
+      "sha256": "c11c559fb5b208e1a7288ed5bb09fe0460e0c14b97a1b3691dc5ee3c4c41ca87"
+    },
+    {
+      "file": "test_predictions.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/test_predictions.json",
+      "bytes": 33874,
+      "sha256": "0184a7c1ce730d76aaca651d01877ade25ea3e7d785661316bf117c31f19b610"
+    },
+    {
+      "file": "test_report.html",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/test_report.html",
+      "bytes": 14112,
+      "sha256": "0cd7e280944babce1c8e327a99e264cb9be60966698d6634f171593e85a17e4f"
+    },
+    {
+      "file": "test_report_averages.csv",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/test_report_averages.csv",
+      "bytes": 296,
+      "sha256": "a52d2082097450a3843d013142f6fa71edee429bce5327b71de0e6394e57f3cf"
+    },
+    {
+      "file": "test_report_class_counts.csv",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/test_report_class_counts.csv",
+      "bytes": 1545,
+      "sha256": "4f7d405b32aed0678d17dac88c556b5f4a32562ada1bdba40d7f7ac7d786ecfb"
+    },
+    {
+      "file": "test_report_runtime.csv",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/test_report_runtime.csv",
+      "bytes": 612,
+      "sha256": "ef592913271864892b169f33f2a9cdbd9606469aa6a9b544b5d202d389d102bb"
+    },
+    {
+      "file": "test_report_scores.csv",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/test_report_scores.csv",
+      "bytes": 1102,
+      "sha256": "d949b20ed32d952f40936919b21cbb699d8e6200477a8fd018169623b13d6599"
+    },
+    {
+      "file": "train_gpu0_metrics.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/train_gpu0_metrics.json",
+      "bytes": 146,
+      "sha256": "bbfcddfc8c610e4be0a40e7a7ffba677c89bf902bd94c946a70cdd05d8851861"
+    },
+    {
+      "file": "train_gpu1_metrics.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/train_gpu1_metrics.json",
+      "bytes": 145,
+      "sha256": "893f5aa6c178348dea0b5b89e56c7fc3aee19356f3c478e586ae3a18deb6470b"
+    },
+    {
+      "file": "train_metrics.jsonl",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/train_metrics.jsonl",
+      "bytes": 112935,
+      "sha256": "da4ca291332f62cfbac8a5bc15d04d4e274887c252d642936684496feca24abd"
+    },
+    {
+      "file": "validation_epoch_1.html",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_epoch_1.html",
+      "bytes": 14443,
+      "sha256": "94cbcbee317276e2f7ecc3cde6bc69a693244690fb604d95a3f57aa0318ce523"
+    },
+    {
+      "file": "validation_epoch_1.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_epoch_1.json",
+      "bytes": 15582,
+      "sha256": "639b243b7420f69c8cb65b448418b512a6d22b77ae256702087780f9df033880"
+    },
+    {
+      "file": "validation_epoch_2.html",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_epoch_2.html",
+      "bytes": 14444,
+      "sha256": "f53723061ba45c41a594e9a2addc4b6bc9cb2646932281d207b7132a59f75675"
+    },
+    {
+      "file": "validation_epoch_2.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_epoch_2.json",
+      "bytes": 15570,
+      "sha256": "7abe3deb5886c9efeb4952ebab1e996789d4234ee2f1209a2b82086709071b3d"
+    },
+    {
+      "file": "validation_epoch_3.html",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_epoch_3.html",
+      "bytes": 14443,
+      "sha256": "4b2943fa2ca77f93825f63879e0c4487f171966bbf9389691db4c6f1689f81f4"
+    },
+    {
+      "file": "validation_epoch_3.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_epoch_3.json",
+      "bytes": 15576,
+      "sha256": "fc37fbb102abe8b4cefc89a424696e0823dd55afcb561d62a0535ec6194556d4"
+    },
+    {
+      "file": "validation_history.csv",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/rationale/validation_history.csv",
+      "bytes": 364,
+      "sha256": "b0d4b0568b676bd4d7e39cf64459f6acab6b10b3b4b07c9b0939ef23cc142958"
+    },
+    {
+      "file": "enhancement_manifest.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/enhancement_manifest.json",
+      "bytes": 66310,
+      "sha256": "dc71cf25565b70aa52992c4560c0149b38a10cae6df3ca0607ec7b04b95c472a"
+    },
+    {
+      "file": "teacher_priority_selection.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/semantic/teacher_priority_selection.json",
+      "bytes": 17719,
+      "sha256": "89d6d2b186147be517b50eed686ffe2970a5ec6a300822b04e42931f0fd9561e"
+    },
+    {
+      "file": "checkpoint-best-e3/adapter_model.safetensors",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/adapter_model.safetensors",
+      "bytes": 69782384,
+      "sha256": "bc83d3a739444302130f7a486424fd8dd6c5aa85fde691309ea76b6d79084b56"
+    },
+    {
+      "file": "checkpoint-best-e3/checkpoint_metadata.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/checkpoint_metadata.json",
+      "bytes": 75273,
+      "sha256": "0daa7df5078293b6898dbe2e4db7af666dea9d92ec0dea0a45f70e4bd086bc47"
+    },
+    {
+      "file": "checkpoint-best-e3/added_tokens.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    {
+      "file": "checkpoint-best-e3/tokenizer_config.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    {
+      "file": "checkpoint-best-e3/special_tokens_map.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "file": "checkpoint-best-e3/optimizer.pt",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/optimizer.pt",
+      "bytes": 35873413,
+      "sha256": "e9455cabfb313b5b033c869a818634e2b856231200524b11d44fafa9c5029ddf"
+    },
+    {
+      "file": "checkpoint-best-e3/scheduler.pt",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/scheduler.pt",
+      "bytes": 1465,
+      "sha256": "533def6869947a2b92c494f2c895e6d073f06cec414ab54ae1ab3ed805984837"
+    },
+    {
+      "file": "checkpoint-best-e3/tokenizer.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "file": "checkpoint-best-e3/README.md",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/README.md",
+      "bytes": 5184,
+      "sha256": "9c16b7d5cbcd4e4f5060780db5dd68a18c3a3668fabcd564cf3fe34286d3310e"
+    },
+    {
+      "file": "checkpoint-best-e3/merges.txt",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    {
+      "file": "checkpoint-best-e3/training_args.bin",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/training_args.bin",
+      "bytes": 5905,
+      "sha256": "7b5d26dced695f1298df397986730d72652e1997da680fe002f50b18fb7e3105"
+    },
+    {
+      "file": "checkpoint-best-e3/adapter_config.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/adapter_config.json",
+      "bytes": 1148,
+      "sha256": "5a6bacdd9e895e9f56f9865e18cbc5a66a864d25faa555fbd10c091e16946d3d"
+    },
+    {
+      "file": "checkpoint-best-e3/chat_template.jinja",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "file": "checkpoint-best-e3/rng_state_0.pth",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/rng_state_0.pth",
+      "bytes": 14917,
+      "sha256": "37bbe5cd791f946cf92adc69a742997a7f049989995c80f7ae986da7f489e491"
+    },
+    {
+      "file": "checkpoint-best-e3/rng_state_1.pth",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/rng_state_1.pth",
+      "bytes": 14917,
+      "sha256": "eafeb8e9f40fa38fa5f3d694ac839a161504b8b109489af8cc9670e798db907b"
+    },
+    {
+      "file": "checkpoint-best-e3/vocab.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    {
+      "file": "checkpoint-best-e3/trainer_state.json",
+      "source_output_file": "student_v6_1_rationale_teacher8b_v4/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-025214Z/trainer_state.json",
+      "bytes": 127589,
+      "sha256": "75c6cee8a86835d97aa61220d0c74f84b6d5ff2d94b3449961a8b3159d724469"
+    }
+  ]
+}

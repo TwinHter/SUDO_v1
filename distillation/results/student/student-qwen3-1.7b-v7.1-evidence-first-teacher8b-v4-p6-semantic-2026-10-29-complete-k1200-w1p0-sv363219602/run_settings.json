@@ -1,0 +1,69 @@
+{
+  "source": "Kaggle latest source resolved to explicit ordinal2 and scriptVersionId363219602",
+  "source_sha256": "da1be3dfb02cf41b3cbfcf4601f7dedd6993bf5cb104a5067fdd6fcd0acb9f9b",
+  "settings": {
+    "STUDENT_VERSION": "7.1",
+    "LABEL_FORMAT": [
+      "semantic"
+    ],
+    "STUDENT_MODEL": "Qwen/Qwen3-1.7B",
+    "NUM_GPUS": 2,
+    "QUANT_4BIT": true,
+    "DATASET_PATH": "/kaggle/input/datasets/nhphuoc/data-training",
+    "TEACHER_FULL_PATH": "/kaggle/input/datasets/nguyentwinhter/teacher-evd-8b-v4-1710/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
+    "OUTPUT_DIR": "/kaggle/working/ef_v71_s17_t8_k1200_w10",
+    "TEACHER_CONDITION": "gold",
+    "TEACHER_SUPERVISION": "evidence",
+    "TEACHER_DATA_VERSION": 4,
+    "HIGH_PRIORITY_MAX_EVIDENCE_WORDS": 12,
+    "MAX_EVIDENCE_WORDS": 14,
+    "TEACHER_PRIORITY_POLICY": "balanced_high_preference_v1",
+    "LOW_PRIORITY_VALIDATION_POLICY": "token_grounded_noncontiguous_balanced_v1",
+    "EVIDENCE_PAIRS": 1200,
+    "EVIDENCE_BALANCE": {
+      "max_gap": 0.05,
+      "allow_smaller_quota": true
+    },
+    "EVIDENCE_LOSS_WEIGHT": 1.0,
+    "TRAIN": {
+      "epochs": {
+        "evidence_first": 3
+      },
+      "learning_rate": 0.0002,
+      "batch_size": 1,
+      "gradient_accumulation": 4,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_targets": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "weight_decay": 0.01,
+      "max_input_tokens": 2048,
+      "max_train_tokens": 2560,
+      "max_review_chars": null,
+      "gradient_checkpointing": true,
+      "logging_steps": 20
+    },
+    "EVAL": {
+      "batch_size": 1,
+      "max_new_tokens": 384,
+      "loss_samples": 128,
+      "print_samples": 2
+    },
+    "DATA_LIMITS": {
+      "train": null,
+      "val": null,
+      "test": null
+    },
+    "SEED": 42,
+    "INSTALL_DEPS": true,
+    "WORKER_CELLS": {}
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "artifact_type": "teacher_generation_output",
+  "source_kernel": "nguyentwinhter/teacher-v4",
+  "download_selection": "latest output at download time; no explicit scriptVersionId was requested for this download",
+  "downloaded_at_utc": "2026-10-16T18:43:17.051433+00:00",
+  "run_date": "2026-10-16",
+  "model": "Qwen/Qwen3-8B",
+  "version": "V4",
+  "prompt_revision": "p6-evaluative-context",
+  "rationale_contract": "sudo_gold_evidence_v4",
+  "quality_check": "format_eos_multispan_token_grounded_v5",
+  "generation_complete": true,
+  "train_ready": true,
+  "coverage": {
+    "expected_requests": 3320,
+    "processed_requests": 3320,
+    "accepted": 1802,
+    "rejected": 1518,
+    "unprocessed": 0,
+    "accepted_rate_of_processed": 0.5427710843373494
+  },
+  "priority_counts": {
+    "low": 649,
+    "high": 1153
+  },
+  "priority_reason_counts": {
+    "token_grounded_noncontiguous": 527,
+    "passes_v3_strict": 1153,
+    "evidence_words_over_v3_limit": 196
+  },
+  "source_settings": {
+    "MODE": "full",
+    "TEACHER_CONDITION": "gold",
+    "TEACHER_SUPERVISION": "evidence",
+    "LABEL_FORMAT": [
+      "semantic"
+    ],
+    "TEACHER_MODEL": "Qwen/Qwen3-8B",
+    "NUM_GPUS": 2,
+    "QUANT_4BIT": true,
+    "MAX_INPUT_TOKENS": 2560,
+    "MAX_NEW_TOKENS": 384,
+    "MAX_EVIDENCE_WORDS": 14,
+    "HIGH_PRIORITY_MAX_EVIDENCE_WORDS": 12,
+    "MAX_REVIEW_CHARS": null,
+    "RETRIES": 2,
+    "SEED": 42
+  },
+  "previous_artifact": {
+    "metadata_path": "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.meta.json",
+    "accepted_sha256": "b206f6fc2ebf5b5affcc43842610e910b919888a3321b0fc84488677fcf81dee",
+    "quality_review_sha256": "4084c14ef8445a169dc7a065ff0c0c7c1631248b58bb0f4e588c681bc8d0de69",
+    "coverage": {
+      "expected_requests": 3320,
+      "processed_requests": 2934,
+      "accepted": 1578,
+      "rejected": 1356,
+      "unprocessed": 386,
+      "accepted_rate_of_processed": 0.5378323108384458
+    },
+    "worker_sha256": "35e8f61243fd031c7e0efd48806d7be6650033bbee2e1d133ae17b8d37d3bb50"
+  },
+  "new_segment": {
+    "requests": 386,
+    "accepted": 224,
+    "rejected": 162,
+    "priority_counts": {
+      "high": 142,
+      "low": 82
+    },
+    "new_ids_are_exact_previous_unprocessed": true,
+    "selection": {
+      "START_FROM": 2956,
+      "EXTRA_IDS": [
+        2913,
+        2915,
+        2917,
+        2919,
+        2921,
+        2923,
+        2925,
+        2927,
+        2929,
+        2931,
+        2933,
+        2935,
+        2937,
+        2939,
+        2941,
+        2943,
+        2945,
+        2947,
+        2949,
+        2951,
+        2953,
+        2955
+      ]
+    },
+    "source_files": [
+      {
+        "path": "sudo_teacher_v4/sudo_gold_evidence_v4/quality_review_teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956_gpu0.jsonl",
+        "records": 76,
+        "sha256": "a418c081cb02c5deb5099c5de65b571b70beb86843c14052c1fdb67059219c91"
+      },
+      {
+        "path": "sudo_teacher_v4/sudo_gold_evidence_v4/quality_review_teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956_gpu1.jsonl",
+        "records": 86,
+        "sha256": "8feb57e976e57a119864722c47ee059c33c89c00df98e7378c4f3914cc4701dc"
+      },
+      {
+        "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956.jsonl",
+        "records": 224,
+        "sha256": "1886beca944a80325696b600e9d486d3dfe271ecfd2fae94c2be5a23f0cd498c"
+      },
+      {
+        "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956_gpu0_requests.jsonl",
+        "records": 193,
+        "sha256": "54aba7df38623db0259b8b5660238e72ee02b5193a5e274964fcc9ede1f0c25e"
+      },
+      {
+        "path": "sudo_teacher_v4/sudo_gold_evidence_v4/teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956_gpu1_requests.jsonl",
+        "records": 193,
+        "sha256": "10936b7b39289948269a2c5344476d82492ba28a5f164a352154e0c6b5a18aea"
+      }
+    ],
+    "worker_sha256": "44dfc3da972c7a283403440f9d7d862b98b35a17253de128ad09e5e032732073",
+    "run_metrics": {
+      "mode": "full",
+      "teacher_model": "Qwen/Qwen3-8B",
+      "label_format": "semantic",
+      "start_from": 2956,
+      "extra_ids": [
+        2913,
+        2915,
+        2917,
+        2919,
+        2921,
+        2923,
+        2925,
+        2927,
+        2929,
+        2931,
+        2933,
+        2935,
+        2937,
+        2939,
+        2941,
+        2943,
+        2945,
+        2947,
+        2949,
+        2951,
+        2953,
+        2955
+      ],
+      "retry_ids_path": null,
+      "retry_id_count": 0,
+      "quant_4bit": true,
+      "num_gpus": 2,
+      "requests": 386,
+      "valid_outputs": 224,
+      "rationale_contract": "sudo_gold_evidence_v4",
+      "needs_review": 162,
+      "cached_before_run": 0,
+      "fresh_attempted": 386,
+      "fresh_valid": 224,
+      "model_load_seconds": 129.887,
+      "inference_seconds": 6465.409,
+      "total_wall_seconds": 6614.109,
+      "gpu_inference_seconds_sum": 12739.399,
+      "generated_tokens": 61374,
+      "tokens_per_second": 9.49,
+      "seconds_per_request": 16.75,
+      "gpu_peak_allocated_gb": 6.828,
+      "gpu_peak_reserved_gb": 7.031,
+      "gpu_per_device": [
+        {
+          "gpu_id": 0,
+          "attempted": 193,
+          "valid": 117,
+          "needs_review": 76,
+          "quality_review_path": "/kaggle/working/sudo_teacher_v4/sudo_gold_evidence_v4/quality_review_teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956_gpu0.jsonl",
+          "model_load_seconds": 129.856,
+          "inference_seconds": 6273.99,
+          "generated_tokens": 30055,
+          "gpu_peak_allocated_gb": 6.763,
+          "gpu_peak_reserved_gb": 7.014,
+          "cpu_rss_gb": 2.412
+        },
+        {
+          "gpu_id": 1,
+          "attempted": 193,
+          "valid": 107,
+          "needs_review": 86,
+          "quality_review_path": "/kaggle/working/sudo_teacher_v4/sudo_gold_evidence_v4/quality_review_teacher_full_gold_evidence_Qwen3-8B_semantic_161026_p6-evaluative-context_from-2956_gpu1.jsonl",
+          "model_load_seconds": 129.887,
+          "inference_seconds": 6465.409,
+          "generated_tokens": 31319,
+          "gpu_peak_allocated_gb": 6.828,
+          "gpu_peak_reserved_gb": 7.031,
+          "cpu_rss_gb": 2.409
+        }
+      ],
+      "cpu_rss_gb": 1.649
+    },
+    "prompt_validation_functions_match_current_local_teacher": true
+  },
+  "revalidation": {
+    "accepted_student_v4_passed": 1802,
+    "failed": 0,
+    "full_corpus_id_sample_hash_gold_prompt_system_prompt_cache_signature_verified": 3320,
+    "new_requests_verified_against_local_train": 386,
+    "scope": "Deterministic checks only: ID/hash/gold/contract/quality/EOS/structure/word grounding/length/NONE/priority and P6 prompt+few-shot signature. No semantic correctness audit or model audit."
+  },
+  "rejection_reasons": {
+    "Wrong format, excessive total length, target leakage, invalid NONE usage, or evidence containing a word absent from its review.": 1518
+  },
+  "artifacts": {
+    "accepted": {
+      "file": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
+      "records": 1802,
+      "sha256": "2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1"
+    },
+    "quality_review": {
+      "file": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.quality-review.jsonl",
+      "records": 1518,
+      "sha256": "c7e903a303fbac2985e393491a1c0b51c45f4ed867a4a92c768e1a4a581192cd"
+    },
+    "retry_ids": {
+      "file": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.retry-ids.json",
+      "records": 1518,
+      "sha256": "810ec470c32008890b3613813b1c3c699fb993f86514792171f045a51646ee9a"
+    }
+  },
+  "note": "P6 Teacher generation is complete; train on the 1802 deterministically accepted records. Accepted/review records retain original field values; no model regeneration, evidence rewriting or rejected-output recovery was performed. Keep separate from the historical V3-revalidated corpus."
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUDO Kaggle Results"
+  short_description: "Download, merge, and audit SUDO results"
+  default_prompt: "Use $sudo-kaggle-results to download and audit this SUDO Kaggle output."

@@ -1,0 +1,18 @@
+{
+  "artifact_id": "student-qwen3-1.7b-v3-label-first-teacher8b-evidence-semantic-2026-10-03-complete",
+  "role": "student",
+  "model": "Qwen/Qwen3-1.7B",
+  "version": "V3",
+  "date": "2026-10-03",
+  "progress": "complete",
+  "type": "label-first",
+  "teacher_model": "Qwen/Qwen3-8B",
+  "teacher_supervision": "evidence",
+  "label_format": "semantic",
+  "result_path": "student/student-qwen3-1.7b-v3-label-first-teacher8b-evidence-semantic-2026-10-03-complete",
+  "best_checkpoint": "student/student-qwen3-1.7b-v3-label-first-teacher8b-evidence-semantic-2026-10-03-complete/checkpoint-best-e2",
+  "test_macro_class_f1": 0.6927999523871892,
+  "test_micro_f1": 0.6870588235294117,
+  "metric_status": "current evaluator",
+  "recommended_for_new_work": true
+}

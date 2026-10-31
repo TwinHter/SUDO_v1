@@ -1,0 +1,25 @@
+{
+  "artifact_id": "teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial",
+  "role": "teacher",
+  "model": "Qwen/Qwen3-8B",
+  "version": "V4",
+  "prompt_revision": "p6-evaluative-context",
+  "date": "2026-10-16",
+  "progress": "partial",
+  "type": "evidence",
+  "label_format": "semantic",
+  "record_count": 1578,
+  "train_ready": false,
+  "accepted_subset_validated": true,
+  "primary_path": "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.jsonl",
+  "related_files": [
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.jsonl",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.quality-review.jsonl",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.retry-ids.json",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.meta.json",
+    "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-partial.merge_report.json"
+  ],
+  "sha256": "b206f6fc2ebf5b5affcc43842610e910b919888a3321b0fc84488677fcf81dee",
+  "source_kernel": "nguyentwinhter/teacher-v4",
+  "note": "P6 generation: 2934/3320 processed, 1578 accepted ({'low': 567, 'high': 1011}), 1356 rejected, 386 unprocessed. Separate from V3-recovered corpus."
+}

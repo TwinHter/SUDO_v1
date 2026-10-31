@@ -1,0 +1,126 @@
+{
+  "artifact_type": "student_result",
+  "status": "complete",
+  "source_kernel": "twinhter/student-1-7b-teac-14b-rat-0910",
+  "downloaded_at": "2026-10-10",
+  "run_date": "2026-10-09",
+  "notebook": "SUDO_Student_Distillation_V3.ipynb",
+  "strategy": "rationale",
+  "student_model": "Qwen/Qwen3-1.7B",
+  "label_format": "semantic",
+  "teacher_source": "/kaggle/input/datasets/nguyentwinhter/teacher-qwen14b-0310/qwen3-14b-evidence-v3-priority-semantic-3009.jsonl",
+  "teacher_model": "Qwen/Qwen3-14B",
+  "teacher_contract": "sudo_gold_evidence_v3",
+  "teacher_priority_policy": "high_then_low_v1",
+  "training_mix": {
+    "label_only": 3320,
+    "auxiliary_evidence": 1423,
+    "selected_high": 1313,
+    "selected_low": 110,
+    "total": 4743,
+    "actual_label_only_fraction": 0.6999789162977019
+  },
+  "training": {
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "batch_size_per_gpu": 1,
+    "gradient_accumulation": 4,
+    "effective_batch_size": 8,
+    "num_gpus": 2,
+    "quant_4bit": true,
+    "max_input_tokens": 1536,
+    "max_train_tokens": 1792,
+    "runtime_seconds": 28756.2195,
+    "train_loss": 0.5506192899406995
+  },
+  "best_validation": {
+    "epoch": 3,
+    "macro_class_f1": 0.6807657101183583,
+    "gold_label_ce": 0.22689681341655513
+  },
+  "test_checkpoint": "checkpoint-best-e3",
+  "test": {
+    "accuracy": 0.7052730696798494,
+    "accuracy_including_missing": 0.7719512195121951,
+    "pair_exact_match_accuracy": 0.3463414634146341,
+    "precision_micro": 0.6922365988909427,
+    "recall_micro": 0.7052730696798494,
+    "f1_micro": 0.6986940298507462,
+    "precision_macro_class": 0.7023151362845299,
+    "recall_macro_class": 0.7089736891268349,
+    "f1_macro_class": 0.7053290809741312,
+    "precision_macro_aspect": 0.6989673523778038,
+    "recall_macro_aspect": 0.7031922395524256,
+    "f1_macro_aspect": 0.6991183155777906,
+    "invalid_count": 0,
+    "gold_label_ce": 0.192525370355711
+  },
+  "test_per_aspect": {
+    "appearance": {
+      "accuracy": 0.7137546468401487,
+      "micro_precision": 0.7058823529411765,
+      "micro_recall": 0.7137546468401487,
+      "micro_f1": 0.7097966728280962,
+      "macro_precision": 0.7312707009107137,
+      "macro_recall": 0.7106766689399105,
+      "macro_f1": 0.7164882028461502
+    },
+    "aroma": {
+      "accuracy": 0.729957805907173,
+      "micro_precision": 0.7119341563786008,
+      "micro_recall": 0.729957805907173,
+      "micro_f1": 0.7208333333333333,
+      "macro_precision": 0.7290757058558915,
+      "macro_recall": 0.7317251461988304,
+      "macro_f1": 0.7290490490490491
+    },
+    "palate": {
+      "accuracy": 0.6408839779005525,
+      "micro_precision": 0.6041666666666666,
+      "micro_recall": 0.6408839779005525,
+      "micro_f1": 0.6219839142091153,
+      "macro_precision": 0.617446055408073,
+      "macro_recall": 0.6487119214157397,
+      "macro_f1": 0.6312200378238114
+    },
+    "taste": {
+      "accuracy": 0.7146666666666667,
+      "micro_precision": 0.7146666666666667,
+      "micro_recall": 0.7146666666666667,
+      "micro_f1": 0.7146666666666667,
+      "macro_precision": 0.718076947336537,
+      "macro_recall": 0.7216552216552218,
+      "macro_f1": 0.7197159725921516
+    }
+  },
+  "inference": {
+    "prediction_seconds": 473.563,
+    "pairs_per_second": 0.87,
+    "gold_ce_seconds": 142.287,
+    "prediction_count": 410,
+    "total_wall_seconds": 635.875,
+    "model_load_seconds": 4.805,
+    "gpu_peak_allocated_gb": 2.72,
+    "gpu_peak_reserved_gb": 4.426,
+    "cpu_rss_gb": 4.348000000000001,
+    "gpu_per_device": {
+      "0": {
+        "gpu_peak_allocated_gb": 2.72,
+        "gpu_peak_reserved_gb": 4.066,
+        "cpu_rss_gb": 2.176,
+        "model_load_seconds": 4.741
+      },
+      "1": {
+        "gpu_peak_allocated_gb": 2.7,
+        "gpu_peak_reserved_gb": 4.426,
+        "cpu_rss_gb": 2.172,
+        "model_load_seconds": 4.805
+      }
+    }
+  },
+  "sha256": {
+    "metrics": "1e1c1674023508f3a22b0112b7ff8e4bab5a45e1a30787be74724864a19f9959",
+    "predictions": "5375058df168c803ae9b8304a394ace691aa9f7a0de6d2f04cebef1dabfc0eda",
+    "best_adapter": "ac3dce79bd9d7b65622f4e81293668a74d2c59c8276b919a7677c5b7871ee5d2"
+  }
+}

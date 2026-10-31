@@ -1,0 +1,38 @@
+{
+  "artifact_type": "student_result",
+  "status": "complete",
+  "source_kernel": "twinhter/labelfirst-v3-0310",
+  "student_model": "Qwen/Qwen3-1.7B",
+  "implementation_version": "V3",
+  "strategy": "label_first",
+  "label_format": "semantic",
+  "quant_4bit": true,
+  "num_gpus": 2,
+  "effective_batch_size": 8,
+  "epochs_completed": 3,
+  "best_epoch": 2,
+  "best_validation_macro_class_f1": 0.6800385547738044,
+  "test": {
+    "accuracy": 0.687382297551789,
+    "micro_f1": 0.6870588235294117,
+    "macro_class_f1": 0.6927999523871892,
+    "macro_aspect_f1": 0.6882693959317183,
+    "pair_exact_match_accuracy": 0.35121951219512193,
+    "invalid_count": 0,
+    "per_aspect_macro_f1": {
+      "appearance": 0.7133020649954346,
+      "aroma": 0.7319430269215941,
+      "palate": 0.6228876151104825,
+      "taste": 0.6849448766993621
+    }
+  },
+  "teacher_selection": {
+    "policy": "high_then_low_v1",
+    "available_high": 1683,
+    "available_low": 0,
+    "selected_high_unique": 1423,
+    "selected_low_unique": 0
+  },
+  "best_checkpoint": "checkpoint-best-e2",
+  "data_hash": "6d09d2a4b1fcef2a"
+}

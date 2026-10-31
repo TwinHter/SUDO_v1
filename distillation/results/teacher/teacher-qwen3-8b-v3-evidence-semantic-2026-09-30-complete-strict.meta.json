@@ -1,0 +1,34 @@
+{
+  "artifact_type": "teacher_training_data",
+  "status": "complete_generation_strict_filtered_train_ready",
+  "model": "Qwen/Qwen3-8B",
+  "run_date": "300926",
+  "label_format": "semantic",
+  "teacher_condition": "gold",
+  "teacher_supervision": "evidence",
+  "rationale_contract": "sudo_gold_evidence_v3",
+  "quality_check": "format_eos_multispan_grounded_v4",
+  "strict_export_policy": "v3_contiguous_grounded_max12_v1",
+  "max_evidence_words": 12,
+  "priority_policy": "v3_strict_first_v1",
+  "priority_counts": {
+    "high": 1683,
+    "low": 0
+  },
+  "coverage": {
+    "expected_requests": 3320,
+    "processed_requests": 3320,
+    "accepted_strict": 1683,
+    "retry_count": 1637,
+    "unprocessed_count": 0,
+    "accepted_rate": 0.506928
+  },
+  "accepted_by_run_segment": {
+    "initial_partial": 1047,
+    "resume_from_2146": 636
+  },
+  "source_file": "teacher-qwen3-8b-v4-evidence-semantic-2026-09-30-complete-recovered.jsonl",
+  "data_file": "teacher-qwen3-8b-v3-evidence-semantic-2026-09-30-complete-strict.jsonl",
+  "retry_file": "teacher-qwen3-8b-v3-evidence-semantic-2026-09-30-complete-strict.retry-ids.json",
+  "sha256": "3ae9c58aead3b8c5124a17edc2199dc6194b8372d687917ccd47492926105de1"
+}

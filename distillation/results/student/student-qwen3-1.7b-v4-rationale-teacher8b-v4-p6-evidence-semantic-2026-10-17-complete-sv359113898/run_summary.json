@@ -1,0 +1,142 @@
+{
+  "kaggle_version": 2,
+  "script_version_id": 359113898,
+  "student": "Qwen/Qwen3-1.7B",
+  "student_version": 4,
+  "strategy": "rationale",
+  "teacher_local_file": "distillation/results/teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
+  "teacher_sha256": "2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1",
+  "teacher_source_version": "V4-P6",
+  "best_epoch": 3,
+  "trained_epochs": 3,
+  "best_validation_macro_class_f1": 0.6794983116953585,
+  "test_macro_class_f1": 0.6721859594065948,
+  "test_micro_f1": 0.6657276995305165,
+  "test_accuracy": 0.667608286252354,
+  "test_pair_exact_match": 0.3463414634146341,
+  "test_pair_count": 410,
+  "invalid_pairs": 0,
+  "teacher_high_used": 1153,
+  "teacher_low_used": 270,
+  "actual_optimizer_steps": 1779,
+  "gpu_count": 2,
+  "train_runtime_seconds": 25400.1451,
+  "audit": {
+    "test_sample_hashes_verified": 410,
+    "metrics_match_recomputed_local_evaluator": true,
+    "metrics_match_all_per_aspect_and_per_class_counts": true,
+    "teacher_sha256_and_selected_ids_verified": true,
+    "downloaded_worker_metric_functions_match_local": true,
+    "best_checkpoint_matches_validation_selection": true,
+    "checkpoint_model_and_safetensors_header_verified": true,
+    "optimizer_step_budget_matches": true
+  },
+  "checkpoint_source_path": "/kaggle/working/student_v4_rationale_teacher8b_v3/checkpoints/Qwen3-1.7B_sem_rat_e3_261017-022147Z",
+  "per_aspect": {
+    "appearance": {
+      "accuracy": 0.6802973977695167,
+      "f1_micro": 0.6752767527675276,
+      "f1_macro_class": 0.6815358856960184,
+      "precision_micro": 0.6703296703296703,
+      "recall_micro": 0.6802973977695167
+    },
+    "aroma": {
+      "accuracy": 0.7172995780590717,
+      "f1_micro": 0.7188160676532769,
+      "f1_macro_class": 0.7178636178636179,
+      "precision_micro": 0.7203389830508474,
+      "recall_micro": 0.7172995780590717
+    },
+    "palate": {
+      "accuracy": 0.6022099447513812,
+      "f1_micro": 0.5956284153005464,
+      "f1_macro_class": 0.6014655519606015,
+      "precision_micro": 0.5891891891891892,
+      "recall_micro": 0.6022099447513812
+    },
+    "taste": {
+      "accuracy": 0.6586666666666666,
+      "f1_micro": 0.6595460614152202,
+      "f1_macro_class": 0.667770699842039,
+      "precision_micro": 0.660427807486631,
+      "recall_micro": 0.6586666666666666
+    }
+  },
+  "source_kernel": "twinhter/student-rat-v4-1610",
+  "run_date_local": "2026-10-17",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "date_basis": "Date of first saved epoch checkpoint in Asia/Ho_Chi_Minh; complete UTC checkpoint timestamps are retained in manifest.json.",
+  "max_epoch": 3,
+  "selected_checkpoint": "checkpoint-best-e3",
+  "train_settings": {
+    "epochs": {
+      "rationale": 3
+    },
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "weight_decay": 0.01,
+    "max_input_tokens": 2048,
+    "max_train_tokens": 2560,
+    "max_review_chars": null,
+    "gradient_checkpointing": true,
+    "logging_steps": 20
+  },
+  "eval_settings": {
+    "batch_size": 1,
+    "max_new_tokens": 40,
+    "loss_samples": 128,
+    "print_samples": 2
+  },
+  "seed": 42,
+  "teacher_auxiliary_fraction": 0.30000000000000004,
+  "label_fraction": 0.7,
+  "teacher_available_records": 1802,
+  "teacher_high_available": 1153,
+  "teacher_low_available": 649,
+  "train_gold_pairs": 3320,
+  "train_examples_per_epoch_before_padding": 4743,
+  "test_split": "test",
+  "runtime": {
+    "training_seconds": 25400.1451,
+    "scoring_seconds": 1216.338,
+    "inference": {
+      "prediction_seconds": 459.804,
+      "pairs_per_second": 0.89,
+      "gold_ce_seconds": 64.111,
+      "prediction_count": 410,
+      "total_wall_seconds": 544.353,
+      "model_load_seconds": 4.819,
+      "gpu_peak_allocated_gb": 2.415,
+      "gpu_peak_reserved_gb": 3.906,
+      "cpu_rss_gb": 4.3469999999999995,
+      "gpu_per_device": {
+        "0": {
+          "gpu_peak_allocated_gb": 2.372,
+          "gpu_peak_reserved_gb": 3.162,
+          "cpu_rss_gb": 2.174,
+          "model_load_seconds": 4.819
+        },
+        "1": {
+          "gpu_peak_allocated_gb": 2.415,
+          "gpu_peak_reserved_gb": 3.906,
+          "cpu_rss_gb": 2.173,
+          "model_load_seconds": 4.814
+        }
+      }
+    }
+  },
+  "note": "Student implementation is V4 in both runs. Teacher source is V3-revalidated for script 359080352 and native V4/P6 for script 359113898; source output folder name alone is misleading."
+}

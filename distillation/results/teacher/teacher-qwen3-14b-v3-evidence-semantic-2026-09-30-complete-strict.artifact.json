@@ -1,0 +1,21 @@
+{
+  "artifact_id": "teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict",
+  "role": "teacher",
+  "model": "Qwen/Qwen3-14B",
+  "version": "V3",
+  "date": "2026-09-30",
+  "progress": "complete-strict",
+  "type": "evidence",
+  "label_format": "semantic",
+  "record_count": 1313,
+  "train_ready": true,
+  "primary_path": "teacher/teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.jsonl",
+  "related_files": [
+    "teacher/teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.jsonl",
+    "teacher/teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.meta.json",
+    "teacher/teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.quality-review.jsonl",
+    "teacher/teacher-qwen3-14b-v3-evidence-semantic-2026-09-30-complete-strict.retry-ids.json"
+  ],
+  "sha256": "5b70fc327478c617fa14372cbcb33e258e3e1fad5997dd1c49c84b24edfefe5e",
+  "note": "strict source; preserved unchanged"
+}

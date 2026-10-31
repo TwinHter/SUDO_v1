@@ -1,0 +1,9 @@
+{
+  "source_kernel": "nguynnguynhung/student-qwen1-7b-v2-1110-labelfirst",
+  "version_number": 4,
+  "script_version_id": 357736270,
+  "best_epoch": 3,
+  "missing_optional_files": [
+    "run_summary.json"
+  ]
+}

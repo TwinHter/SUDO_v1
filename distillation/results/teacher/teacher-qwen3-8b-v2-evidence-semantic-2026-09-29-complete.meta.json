@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "source_kernel": "twinhter/teacher-v3",
+  "status": "inference_complete_with_quality_rejections",
+  "run_date": "290926",
+  "label_format": "semantic",
+  "teacher_condition": "gold",
+  "teacher_supervision": "evidence",
+  "rationale_contract": "sudo_gold_evidence_v2",
+  "quality_check": "format_eos_evidence_grounded_v3",
+  "processed_requests": 3320,
+  "accepted_records": 2563,
+  "accepted_rate": 0.771988,
+  "quality_review_count": 757,
+  "quality_review_reasons": {
+    "format_or_order": 1,
+    "label_leakage": 20,
+    "line_count": 54,
+    "none_none_without_missing_gold": 19,
+    "too_long": 28,
+    "ungrounded": 635
+  },
+  "accepted_deterministic_audit": {
+    "json_errors": 0,
+    "duplicate_ids": 0,
+    "ungrounded_spans": 0,
+    "evidence_spans_over_10_words": 0,
+    "presence_gold_mismatch_records": 493,
+    "presence_gold_mismatch_aspect_decisions": 582,
+    "presence_gold_mismatch_by_aspect": {
+      "appearance": 42,
+      "aroma": 126,
+      "palate": 206,
+      "taste": 208
+    },
+    "presence_gold_mismatch_by_label": {
+      "R1": 244,
+      "R2": 144,
+      "SAME": 83,
+      "MISSING": 111
+    }
+  },
+  "runtime": {
+    "num_gpus": 2,
+    "total_wall_seconds": 31092.628,
+    "tokens_per_second": 10.98,
+    "seconds_per_request": 9.321,
+    "gpu_peak_allocated_gb": 6.73,
+    "gpu_peak_reserved_gb": 6.924
+  },
+  "data_file": "teacher-qwen3-8b-v2-evidence-semantic-2026-09-29-complete.jsonl",
+  "retry_file": "teacher-qwen3-8b-v2-evidence-semantic-2026-09-29-complete.retry-ids.json",
+  "sha256": "241d795285b19e0dbe402a8024dff2c86777654d83da26980e069f5bd9429da8",
+  "training_readiness": "usable_only_after reviewing/filtering presence-gold mismatches; incomplete Teacher coverage"
+}

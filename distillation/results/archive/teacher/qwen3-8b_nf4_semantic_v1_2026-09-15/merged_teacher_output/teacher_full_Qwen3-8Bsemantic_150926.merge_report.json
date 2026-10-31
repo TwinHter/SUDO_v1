@@ -1,0 +1,28 @@
+{
+  "output": "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/merged_teacher_output/teacher_full_Qwen3-8Bsemantic_150926.jsonl",
+  "experiment": {
+    "mode": "full",
+    "teacher_model": "Qwen/Qwen3-8B",
+    "label_format": "semantic",
+    "quant_4bit": true,
+    "rationale_contract": "aspect_specific_v1"
+  },
+  "input_folder": "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15",
+  "input_files": [
+    "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/teacher_full_Qwen3-8Bsemantic_150926_gpu0.jsonl",
+    "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/teacher_full_Qwen3-8Bsemantic_150926_gpu1.jsonl",
+    "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/teacher_full_Qwen3-8Bsemantic_150926_from-3230.jsonl"
+  ],
+  "unique_records_written": 3320,
+  "duplicates_ignored_from_later_input": 0,
+  "duplicates_with_different_non_key_fields": 0,
+  "expected_records": 3320,
+  "missing_count": 0,
+  "missing_first_100": [],
+  "unexpected_count": 0,
+  "records_kept_per_file": {
+    "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/teacher_full_Qwen3-8Bsemantic_150926_gpu0.jsonl": 1613,
+    "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/teacher_full_Qwen3-8Bsemantic_150926_gpu1.jsonl": 1477,
+    "/Users/henry/Documents/hehe/NLP-Group/SUDO/distillation/archive/results/teacher/qwen3-8b_nf4_semantic_v1_2026-09-15/teacher_full_Qwen3-8Bsemantic_150926_from-3230.jsonl": 230
+  }
+}

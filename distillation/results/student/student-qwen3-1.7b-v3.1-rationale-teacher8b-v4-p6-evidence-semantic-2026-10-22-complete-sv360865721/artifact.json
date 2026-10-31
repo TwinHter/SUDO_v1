@@ -1,0 +1,93 @@
+{
+  "artifact_id": "student-qwen3-1.7b-v3.1-rationale-teacher8b-v4-p6-evidence-semantic-2026-10-22-complete-sv360865721",
+  "role": "student",
+  "model": "Qwen/Qwen3-1.7B",
+  "version": "V3.1",
+  "type": "rationale",
+  "date": "2026-10-22",
+  "date_timezone": "Asia/Ho_Chi_Minh",
+  "date_basis": "selected checkpoint timestamp converted from UTC",
+  "progress": "complete",
+  "source_kernel": "nguyentwinhter/rationale-v3-1-8b-2110",
+  "script_version_id": 360865721,
+  "kaggle_version_number": 3,
+  "teacher_model": "Qwen/Qwen3-8B",
+  "teacher_version": "V4/P6",
+  "teacher_contract": "sudo_gold_evidence_v4",
+  "teacher_sha256": "2f30434980a40a2abe6b2696fa8247d9a6dd6cb383b09054347f27cdb88263e1",
+  "teacher_supervision": "evidence",
+  "label_format": "semantic",
+  "gold_label_examples": 3320,
+  "auxiliary_pair_count": 900,
+  "auxiliary_priority_counts": {
+    "high": 857,
+    "low": 43
+  },
+  "actual_evidence_pair_fraction": 0.2710843373493976,
+  "evidence_loss_weight": 1.0,
+  "seed": 42,
+  "completed_epochs": 3,
+  "best_epoch": 3,
+  "best_validation_macro_class_f1": 0.693264185653469,
+  "test_macro_class_f1": 0.6911234163976688,
+  "test_micro_f1": 0.6860356138706655,
+  "test_accuracy": 0.6892655367231638,
+  "invalid_count": 0,
+  "test_per_aspect_macro_class_f1": {
+    "appearance": 0.7006853119231996,
+    "aroma": 0.7403685156073535,
+    "palate": 0.5984932593180016,
+    "taste": 0.6954098025991561
+  },
+  "train_runtime_seconds": 26321.2604,
+  "train_gpu_per_device": [
+    {
+      "gpu_id": 0,
+      "gpu_peak_allocated_gb": 7.444,
+      "gpu_peak_reserved_gb": 14.016,
+      "cpu_rss_gb": 3.19,
+      "train_runtime_seconds": 26321.2604
+    },
+    {
+      "gpu_id": 1,
+      "gpu_peak_allocated_gb": 7.302,
+      "gpu_peak_reserved_gb": 13.973,
+      "cpu_rss_gb": 2.795,
+      "train_runtime_seconds": 26321.26
+    }
+  ],
+  "test_inference": {
+    "prediction_seconds": 578.787,
+    "pairs_per_second": 0.71,
+    "gold_ce_seconds": 67.577,
+    "prediction_count": 410,
+    "total_wall_seconds": 667.943,
+    "model_load_seconds": 6.295,
+    "gpu_peak_allocated_gb": 2.402,
+    "gpu_peak_reserved_gb": 4.201,
+    "cpu_rss_gb": 4.339,
+    "gpu_per_device": {
+      "0": {
+        "gpu_peak_allocated_gb": 2.362,
+        "gpu_peak_reserved_gb": 3.137,
+        "cpu_rss_gb": 2.162,
+        "model_load_seconds": 6.196
+      },
+      "1": {
+        "gpu_peak_allocated_gb": 2.402,
+        "gpu_peak_reserved_gb": 4.201,
+        "cpu_rss_gb": 2.177,
+        "model_load_seconds": 6.295
+      }
+    }
+  },
+  "actual_optimizer_steps": 1245,
+  "best_checkpoint": "student/student-qwen3-1.7b-v3.1-rationale-teacher8b-v4-p6-evidence-semantic-2026-10-22-complete-sv360865721/checkpoint-best-e3",
+  "checkpoint_sha256": "04b9edaca7926924b7eefa121b3fa1473ee8d4da2cbaa2ddb8651527bb18169f",
+  "result_path": "student/student-qwen3-1.7b-v3.1-rationale-teacher8b-v4-p6-evidence-semantic-2026-10-22-complete-sv360865721",
+  "source_name_mismatch": "OUTPUT_DIR says s17/k1000/w04; actual model, quota and loss are verified from manifest, metrics, selection and checkpoint metadata.",
+  "prediction_audit": "410/410 sample hashes match local test CSV; baseline overall and all per-aspect accuracy/precision/recall/F1 recomputation matches source metrics.",
+  "training_budget_audit": "All 3 epochs pass: 3320 unique pairs, 900 auxiliary pairs, 4220 task sequences, 415 updates/epoch; two GPUs.",
+  "completed_epochs_note": "Original completed_epochs is null; completion verified from epoch audits, validation history, optimizer steps and final test. Original source manifest preserved.",
+  "checkpoint_kind": "Best LoRA adapter and tokenizer; optimizer/scheduler/RNG states excluded."
+}

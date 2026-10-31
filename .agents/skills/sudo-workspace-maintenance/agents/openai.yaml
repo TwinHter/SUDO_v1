@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUDO Workspace Maintenance"
+  short_description: "Clean and organize SUDO experiment files"
+  default_prompt: "Use $sudo-workspace-maintenance to clean and organize the SUDO experiment workspace."
