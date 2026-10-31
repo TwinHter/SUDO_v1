@@ -68,6 +68,14 @@ saved_models/
 *.joblib
 
 # Downloaded archives and packaged outputs
+# Downloaded reference papers and raw historical output copies stay local.
+/research/papers/
+/distillation/results/archive/
+# Executed output notebooks are artifacts; keep source notebooks in notebooks/experiments/.
+/distillation/results/**/*.ipynb
+# Machine-local cleanup inventory and generated manual-chat batch bookkeeping.
+/distillation/results/reports/WORKSPACE_CLEANUP_*.json
+/distillation/experiments/chatgpt_teacher_batch*/BATCH_MANIFEST.json
 *.zip
 *.tar
 *.tar.gz
@@ -95,6 +103,9 @@ __pycache__/
 .hypothesis/
 .ipython/
 .jupyter/
+.uv/
+.python_history
+pip-wheel-metadata/
 .coverage
 .coverage.*
 htmlcov/
@@ -138,6 +149,7 @@ sudo_student_worker.py
 *~
 *.pid
 *.pid.lock
+*.lock.pid
 /tmp/
 /temp/
 /.tmp/
