@@ -37,13 +37,13 @@ Ghi sau khi chạy (không tự đoán):
 
 - Prompt hiện tại: cap12; chỉ đổi `Maximum 14` thành `Maximum 12`, giữ nguyên rules khác và hai few-shot.
 - Prompt trước thay đổi: cap14, SHA256 `fa615e5d24fa9724a6fe8df3d7eea6bdfb48d9d1343061e93847a8f820c0cf59`. Có thể tái tạo nguyên bản bằng cách đảo đúng thay đổi này.
-- Batch1 và batch2 đã được audit theo cap14; không sửa output hoặc gán ngược rằng chúng đã chạy với cap12. Batch1 có28sides13–14từ thuộc21pairs; batch2 tối đa12từ. Các report trước là kết quả lịch sử theo cap14.
+- Batch1 và batch2 đã được audit theo cap14; không sửa output hoặc gán ngược rằng chúng đã chạy với cap12. Batch1 có28sides13–14từ thuộc21pairs; batch2 tối đa12từ. Các đánh giá pilot trước là kết quả lịch sử theo cap14; report riêng đã xoá sau khi review.
 - Teacher V3 mặc định MAX_EVIDENCE_WORDS=12; Teacher V4 mặc định MAX_EVIDENCE_WORDS=14, HIGH_PRIORITY_MAX_EVIDENCE_WORDS=12. Không sửa notebooks trong lần này. Đồng nhất cap chưa làm prompt/model/selection và dữ liệu hoàn toàn tương đương.
 
 ## Toàn bộ batches — cập nhật31/10/2026
 
 -67batch inputs phủ đúng3.320train pairs:66batch×50 +batch67×20.
-- Batch1:ID0–49; giữ nguyên input/output/report hiện có.
+- Batch1:ID0–49; giữ nguyên input/output hiện có; report pilot đã xoá sau khi review.
 - Batch2 mới:ID50–99,50pairs. Đã xoá input30pairsID50–79, output và report của pilotbatch2 cũ theo yêu cầu; cần chạy lại batch2 mới. Không coi output30pairs cũ là kết quả batch50.
 - Batch3:ID100–149; tiếp tục tương tự; batch67:ID3300–3319.
 - Dùng chung PROMPT.txt hiện tại, cap12từ/review/aspect; không thay tên file hoặc ID trong prompt.

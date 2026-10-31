@@ -848,7 +848,7 @@ Cập nhật sau review16/10: kiểm đủ scoring-cache phases trước reuse; 
 
 ## V4–V6 — Quyết định sau đối chiếu review
 
-Ngày16/10/2026. Đã đọc `distillation/results/reviewer-package-2026-10-13/REVIEW.md`, inspect sáu notebooks, runtime nhúng, builder và tests. Review được coi là danh sách giả thuyết cần xác minh, không phải đặc tả phải implement toàn bộ.
+Ngày16/10/2026. Đã đối chiếu checklist review V4–V6 với sáu notebooks, runtime nhúng, builder và tests. Kết quả từng nhận xét được giữ đầy đủ trong các bảng dưới; checklist trước sửa đã được xoá khi dọn tài liệu ngày31/10/2026 để tránh nhầm với lỗi còn tồn tại. Review được coi là danh sách giả thuyết cần xác minh, không phải đặc tả phải implement toàn bộ.
 
 ### 1. Lỗi đúng và đã sửa
 
