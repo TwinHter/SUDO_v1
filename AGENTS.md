@@ -5,7 +5,8 @@
 Read the two-file handoff: `agent_handoff/README.md` and `agent_handoff/CONTEXT.md`
 before using older Gemini/Bridge/RAG handoffs. Main is V3.9 Best Student:
 semantic First/Second/Same/Missing, pw0.9/p_w0.5, TrainSwap OFF, Sym-TTA ON.
-Wave9 Run35–40 is prepared, not GPU-verified or completed. Preserve this distinction.
+Distinguish the finalized method from historical measurements; verify each comparison
+against its actual artifact configuration and evaluation protocol.
 
 Aspect-wise, WUP/WordNet, classic `baseline/`, and dedicated RAG implementations
 are retired/local-only; see `distillation/results/reports/runs/2026-12-12_retired_implementations_manifest.json` for exact paths and
