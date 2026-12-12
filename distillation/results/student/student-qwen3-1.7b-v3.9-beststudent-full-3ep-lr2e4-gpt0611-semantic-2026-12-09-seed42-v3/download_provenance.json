@@ -1,0 +1,22 @@
+{
+  "source_kernel": "nguyentwinhter/v3-9-best-student-09-12",
+  "version_label": "v3",
+  "source_url": "https://www.kaggle.com/code/nguyentwinhter/v3-9-best-student-09-12",
+  "source_output_dir": "best_student_v3_9_full",
+  "downloaded_at_utc": "2026-12-09T01:05:27.821119+00:00",
+  "best_candidate": "epoch_3.0",
+  "kept_checkpoints": [
+    "epoch_3.0"
+  ],
+  "best_validation_f1": 0.6956687216644603,
+  "curated_policy": "best_candidate_lora_checkpoints_only_no_merged_fp16_model_no_job_json",
+  "file_count": 42,
+  "total_bytes": 99655341,
+  "sha256": {
+    "manifest.json": "f1cbcf5ee55a8644c720ae60a71b29516edd28d140703e317dfe87bdf3551723",
+    "test_best_metrics.json": "bb5727b550904f52bb9bb612a149e4429cccc1999737b71fbc98f5b5842f8837",
+    "test_best_predictions.jsonl": "66ba47ce67af657cfee99dcafc02f3baf2e8e006881daacd6f43639e1d45dc45",
+    "best_model_checkpoint_metadata.json": "6458deb67f8ca3eb03e7929fec74a4c4b3ecb7177fe2ff0579388e651d3e525e",
+    "checkpoints/epoch_3.0/adapter_model.safetensors": "e83a1599a3f97eddf7626ce21008542f9d439827ab20df062db32652e73e052a"
+  }
+}

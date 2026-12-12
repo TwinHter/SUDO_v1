@@ -2,7 +2,7 @@
 
 Tài liệu gồm đúng **ba sơ đồ độc lập**: **Teacher inference**, **Student train**, **Student validation/test**. Hai sơ đồ Student dùng chung ở mức tổng quan cho Rationale và Label-First; khác biệt giữa hai cách train được giải thích ngắn bên dưới. Format và ví dụ training record nằm sau ba sơ đồ.
 
-Bốn ảnh PNG — ba sơ đồ riêng và một ảnh ghép — được gom trong thư mục [overview-images](overview-images/).
+Bốn ảnh PNG — ba sơ đồ riêng và một ảnh ghép — được gom trong thư mục [overview-images](stuffs/overview-images/).
 
 Tiêu đề ở đầu từng ảnh: **Teacher inference**, **Student train**, **Student val/test**. Ảnh ghép giữ ba tiêu đề này, không thêm tiêu đề lặp.
 

@@ -1,0 +1,21 @@
+{
+  "task_key": "02257969ad9da17260c009a76cdd7f40f9fa4ac4c6adf7b2d21d182c492d8cbc",
+  "training_task_key": "e7ccf62c462cc1721ac45a54b128aca96e6d495681d5db34dbe7df18f132787a",
+  "kind": "evaluate",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapters": [
+    {
+      "path": "/kaggle/working/student_v6_3_selfbridge_twostage_gpt0611_seed42/training/stage2_bridge/checkpoints/e2.5",
+      "sha256": "1d6c5fc080d4ba4a1f9f43f6b95215dcc700fd3981bedc271922470ee250f4a5",
+      "config_sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd",
+      "weight": 1.0,
+      "epoch": "e2.5"
+    }
+  ],
+  "protocol": {
+    "merge": "original_fp16_base_plus_mean_fp32_BA_updates",
+    "generation": null,
+    "decoding": "step_synchronized_raw_logit_avg_symmetric_tta",
+    "fold": null
+  }
+}

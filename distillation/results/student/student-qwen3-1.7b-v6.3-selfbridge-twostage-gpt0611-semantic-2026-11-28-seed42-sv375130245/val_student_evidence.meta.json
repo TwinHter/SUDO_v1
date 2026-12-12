@@ -1,0 +1,10 @@
+{
+  "training_key": "f4cb8d4f67a2d8a2cad432344739c9754f4bc96475bb1cac754f242735ad270b",
+  "generation_task_key": "dbaf277bb2f36d4a88f31c942393bccfb89b1e1504436ffa93a2e621f90af6ff",
+  "training_task_key": "d5292a7aa74c064c2f5d4bac8bab710a59bb0f25496d61fb72aa03bb391bf806",
+  "split": "val",
+  "pair_count": 420,
+  "extractor": "exact_merged_fp16_soup_e2.0_e2.5_e3.0",
+  "teacher_used_at_generation": false,
+  "sha256": "59c4ac26f449b2450007fc914183af3f1a3aea476ef094615ec3cd1a1981226d"
+}

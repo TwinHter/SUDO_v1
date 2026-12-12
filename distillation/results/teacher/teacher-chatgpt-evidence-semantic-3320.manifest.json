@@ -1,0 +1,20 @@
+{
+  "total": 3320,
+  "accepted": 3307,
+  "priority": {
+    "high": 3247,
+    "low": 60
+  },
+  "rejected": 13,
+  "reasons": {
+    "aroma: gold/NONE mismatch": 9,
+    "taste/review_1: ungrounded evidence chunk": 4
+  },
+  "max_words": 14,
+  "high_cap": 12,
+  "evidence_modified": false,
+  "provider_finish_reason_available": false,
+  "model_reasoning_not_verified": true,
+  "source_merged_sha256": "41e1f9b111c88918ec5e9c038e12d48593a79b65091479484d4c3e625a257f03",
+  "output_sha256": "60e5875b060c399e51ffa2492e29d0d1e6fe3f1ca2be1b9ae789ec8a641cd20e"
+}

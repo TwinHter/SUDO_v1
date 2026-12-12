@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.kaggle.com/code/nguyentwinhter/v9-22-11/notebook?scriptVersionId=372602603",
+  "kernel_slug": "nguyentwinhter/v9-22-11",
+  "script_version_id": 372602603,
+  "selected_checkpoint": "Qwen3-1.7B_sem_v9_student_B2_e3_261122-153126Z",
+  "selected_epoch": 3,
+  "test_macro_class_f1": 0.6842084754510226,
+  "test_pair_exact_match": 0.3463414634146341,
+  "test_predictions_count": 410,
+  "adapter_sha256": "dc4a17c741222f24ef055e8af7188a4ac38c9dd9b376bded3dfa664455c8a2ea",
+  "head_sha256": "9a26b307d39b381b9a3ee9fb7984daf6ec2ec0389196c06cc49d0196d20cb9a3"
+}

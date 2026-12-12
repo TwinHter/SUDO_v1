@@ -1,0 +1,23 @@
+{
+  "source_kernel": "twinhter/v3-7-gpt-0-6b-07-12",
+  "script_version_id": 379457951,
+  "source_url": "https://www.kaggle.com/code/twinhter/v3-7-gpt-0-6b-07-12?scriptVersionId=379457951",
+  "source_output_dir": "student_v3_3_06b_5ep_loc01_r16_lr3e4",
+  "downloaded_at_utc": "2026-12-08T12:01:41.542999+00:00",
+  "best_epoch": 4,
+  "best_validation_f1": 0.6615683274283423,
+  "swap_augmentation": null,
+  "label_smoothing": null,
+  "lora_soup": null,
+  "curated_policy": "best_epoch_checkpoint_only_no_encoded_pairs_no_nonbest_checkpoints",
+  "file_count": 70,
+  "total_bytes": 80915754,
+  "sha256": {
+    "manifest.json": "8c82e04592367112e1ea7193960a7152a2cae116f47587f329f3edfb0743d77e",
+    "metrics.json": "2855e84df3e42b16fe8ee5b4a639ef6e0160ddb29457dd7b4a2f147b7cc1bf10",
+    "test_best.json": "05db8df4371b431af5a415e9e2aa1a52d5a727981fd623a01b25ba1eabcb1c40",
+    "predictions_test_best.jsonl": "3490eb70658fa869fbfe9e3a20f1c0236efdb0347d0b2e0e6be75608a9421388",
+    "checkpoint-best-e4/adapter_model.safetensors": "92eb00057759b52b2aa46c43fd1f0fb0879c6da14e80f21b6cb8574e31ddf2f7",
+    "checkpoint-best-e4/adapter_config.json": "7cf89ecf0213ffe4f4c2b38682557b57a30a194b5c13171d1903bfddd0c633cf"
+  }
+}

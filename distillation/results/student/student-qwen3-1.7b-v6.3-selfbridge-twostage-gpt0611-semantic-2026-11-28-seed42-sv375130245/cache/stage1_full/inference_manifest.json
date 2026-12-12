@@ -1,0 +1,42 @@
+{
+  "task_key": "dbaf277bb2f36d4a88f31c942393bccfb89b1e1504436ffa93a2e621f90af6ff",
+  "training_task_key": "d5292a7aa74c064c2f5d4bac8bab710a59bb0f25496d61fb72aa03bb391bf806",
+  "kind": "generate",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapters": [
+    {
+      "path": "/kaggle/working/student_v6_3_selfbridge_twostage_gpt0611_seed42/training/stage1_full/checkpoints/e2.0",
+      "sha256": "66202d2c5bd72e3930dbbe3963bbd4ae1422a8c14fe0e1f38ae1357cbcf271ab",
+      "config_sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd",
+      "weight": 0.3333333333333333,
+      "epoch": "e2.0"
+    },
+    {
+      "path": "/kaggle/working/student_v6_3_selfbridge_twostage_gpt0611_seed42/training/stage1_full/checkpoints/e2.5",
+      "sha256": "5f9462035ff8875d8d8301013a84da7e75e07003dfc41037f5ce97fb79376a6c",
+      "config_sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd",
+      "weight": 0.3333333333333333,
+      "epoch": "e2.5"
+    },
+    {
+      "path": "/kaggle/working/student_v6_3_selfbridge_twostage_gpt0611_seed42/training/stage1_full/checkpoints/e3.0",
+      "sha256": "27123d8bbb1f6aea00a8f4f3dda62a11e95dd6f3b12d900d69dc47990093da6e",
+      "config_sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd",
+      "weight": 0.3333333333333333,
+      "epoch": "e3.0"
+    }
+  ],
+  "protocol": {
+    "merge": "original_fp16_base_plus_mean_fp32_BA_updates",
+    "generation": {
+      "oof_epochs": 2,
+      "full_epochs": 3,
+      "folds": 3,
+      "batch_size": 8,
+      "max_new_tokens": 224,
+      "do_sample": false
+    },
+    "decoding": "greedy",
+    "fold": null
+  }
+}

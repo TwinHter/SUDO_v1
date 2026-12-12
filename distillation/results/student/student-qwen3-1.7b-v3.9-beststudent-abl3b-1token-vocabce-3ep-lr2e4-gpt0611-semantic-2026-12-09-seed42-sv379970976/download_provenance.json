@@ -1,0 +1,23 @@
+{
+  "source_kernel": "nguynnguynhung/v39-r5-multitok-17b",
+  "version_label": "v2",
+  "script_version_id": 379970976,
+  "source_url": "https://www.kaggle.com/code/nguynnguynhung/v39-r5-multitok-17b?scriptVersionId=379970976",
+  "source_output_dir": "best_student_abl3b_1token_vocabce",
+  "downloaded_at_utc": "2026-12-09T01:12:04.129501+00:00",
+  "best_candidate": "epoch_2.0",
+  "kept_checkpoints": [
+    "epoch_2.0"
+  ],
+  "best_validation_f1": 0.6828488854050198,
+  "curated_policy": "best_candidate_lora_checkpoints_only_no_merged_fp16_model_no_job_json",
+  "file_count": 42,
+  "total_bytes": 99649555,
+  "sha256": {
+    "manifest.json": "3bbf0070f213ac18b6195f60e0176a18c08d696a7c228045a6c6e0faae94f8aa",
+    "test_best_metrics.json": "8169fc518f0ec175cce54e1a2abc3ef1c69e56fa965e5c6a72d4f75b0a0b38fb",
+    "test_best_predictions.jsonl": "0bc346fb1235232b5cbc427e042e643c931a46637f14d92dd0e876a9d77cb0b5",
+    "best_model_checkpoint_metadata.json": "70f2dbac0c61f476dacd74d0131656b35f3d250e64695a263621b2de9a82a3bb",
+    "checkpoints/epoch_2.0/adapter_model.safetensors": "4fedbf3bb6438088e16a07e14d2edae278b88df263894e8d1616c4b144b4737e"
+  }
+}

@@ -6,11 +6,10 @@
 !/data/**/*.md
 datasets/
 *.jsonl
-# Explicitly shared input batches for manual ChatGPT/DeepSeek/Gemini Teacher generation.
-!/distillation/experiments/chatgpt_teacher_batch1/batch*_input.jsonl
-!/distillation/experiments/deepseek_batches_30/batch*_input.jsonl
 # Raw Teacher responses from manual chat batches remain local.
-**/chatgpt_teacher_batch*/batch*_input_evidence.txt
+**/chatgpt_teacher_batch*/batch*_evidence.txt
+**/chatgpt_teacher_batch*/merged_evidence*
+**/deepseek_batches_30/merged_evidence*
 *.parquet
 *.arrow
 *.h5
@@ -41,12 +40,28 @@ datasets/
 !**/results/**/best_selection.json
 !**/results/**/teacher_priority_selection.json
 !**/results/**/reproducibility.json
-!**/results/**/*_audit.json
 !**/results/**/RESULT_INDEX.json
-!**/results/**/WORKSPACE_CLEANUP_*.json
+# Detailed audit, download, and selection dumps stay local.
+**/results/**/*_audit.json
+**/results/**/download_manifest.json
+**/results/**/selection_manifest.json
+**/results/**/preprocessing/
+**/results/**/features/
+**/results/**/memory_smoke/
+
+# Local analysis/review packages and ad-hoc progress reports stay local.
+/distillation/results/reports/stuffs/
+/distillation/results/reports/*review*/
+/distillation/results/reports/*REVIEW*.txt
+/distillation/results/reports/*AUDIT_REVIEW*.md
+/distillation/results/reports/PROGRESS_REPORT_*.md
+/distillation/results/reports/V3_*_RESULTS_*.md
+/distillation/results/teacher/codex-*/
+/distillation/results/teacher/gpt0611-localization/
 
 # Images, HTML and CSV files stay local throughout the repository.
 *.png
+*.svg
 *.html
 *.csv
 
@@ -143,6 +158,19 @@ node_modules/
 # Generated workers, temporary files and logs
 sudo_teacher_worker.py
 sudo_student_worker.py
+student_worker.py
+# Localization runtime files are generated from the versioned shared sources.
+localization_worker.py
+encoded_pairs.json
+**/rationale/job.json
+**/source_spans/
+# Local manual-chat batch staging & GPT teacher audit dumps stay local.
+/distillation/experiments/chatgpt_teacher_enhanced_*/
+/distillation/experiments/teacher_audit_gpt/
+/distillation/experiments/stuffs/
+# Optional local run output roots; curated results/reports remain visible.
+/outputs/
+/local_runs/
 *.log
 *.tmp
 *.temp
@@ -154,10 +182,24 @@ sudo_student_worker.py
 *.pid.lock
 *.lock.pid
 .job.lock
+.job-stopped.json
 # Machine-specific Gemini scheduler definitions and local pilot output.
 /distillation/tools/gemini_job.crontab
 /distillation/tools/local.sudo.gemini.plist
 /distillation/results/teacher/gemini*-pilot*/
+
+# Local smoke tests, download/scheduler/UI helpers and historical repair utilities.
+# Keep core generation/merge code and notebook runtime/builder modules versioned.
+/distillation/tests/
+/distillation/tools/download_kaggle_output_version.py
+/distillation/tools/run_gemini_job.py
+/distillation/tools/merge_chat_teacher_batches.py
+/distillation/tools/export_chat_teacher_training.py
+/distillation/tools/build_teacher_v3_priority_mix.py
+/distillation/tools/revalidate_teacher_v4.py
+/distillation/experiments/resources/recover_teacher_evidence.py
+/distillation/experiments/training/training_plan/serve_training_plan.py
+/distillation/experiments/training/training_plan/OPEN_TRAINING_PLAN.command
 /tmp/
 /temp/
 /.tmp/
@@ -204,3 +246,17 @@ credentials/
 ._*
 .Spotlight-V100/
 .Trashes/
+
+# Local generated snapshots and manual web-oracle prompts/responses.
+/distillation/deep_research_pack/
+/tools/web_oracle/batches/
+/tools/web_oracle/outputs_*/
+**/results/**/*.py
+**/results/**/*.jinja
+**/results/**/rag_manifest.json
+**/results/**/teacher_priority_selection.json
+# Checkpoint offload receipts are small reproducibility artifacts.
+!/distillation/results/reports/runs/*_checkpoint_offload.json
+
+# Generated slide exports stay with local reports/Drive.
+/distillation/results/**/*.pptx

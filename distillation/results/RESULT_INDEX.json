@@ -1721,7 +1721,7 @@
   "teacher_data_policy": {
     "updated_date": "2026-10-30",
     "rule": "Inference-only Teacher data for new runs; no recovered, expanded, contract-converted or externally curated recovery pools. Compatible shard merge/dedup and selection inside Student are permitted.",
-    "deletion_audit": "reports/WORKSPACE_CLEANUP_2026-10-23.json#subsequent_cleanups",
+    "deletion_audit": "retired_2026-11-23",
     "recommended_existing_teacher": "teacher/teacher-qwen3-8b-v4-p6-evidence-semantic-2026-10-16-complete.jsonl",
     "historical_student_outputs": "Preserved unchanged, including original Teacher identities."
   }

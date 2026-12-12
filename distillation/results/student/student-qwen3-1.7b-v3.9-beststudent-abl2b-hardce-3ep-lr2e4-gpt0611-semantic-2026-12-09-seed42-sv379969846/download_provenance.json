@@ -1,0 +1,23 @@
+{
+  "source_kernel": "twinhter/v39-r3-nosame-17b",
+  "version_label": "v4",
+  "script_version_id": 379969846,
+  "source_url": "https://www.kaggle.com/code/twinhter/v39-r3-nosame-17b?scriptVersionId=379969846",
+  "source_output_dir": "best_student_abl2b_hard_ce_no_ord_no_same",
+  "downloaded_at_utc": "2026-12-09T01:07:57.753528+00:00",
+  "best_candidate": "epoch_3.0",
+  "kept_checkpoints": [
+    "epoch_3.0"
+  ],
+  "best_validation_f1": 0.688346878410154,
+  "curated_policy": "best_candidate_lora_checkpoints_only_no_merged_fp16_model_no_job_json",
+  "file_count": 42,
+  "total_bytes": 99653954,
+  "sha256": {
+    "manifest.json": "6c062354d19a8d4d961b107725a14243f3fb271fe483570b07d08787442e1589",
+    "test_best_metrics.json": "b964fc8bc6744d7804c33f0b7669ea775395d4693184717ea209842a5af2da5e",
+    "test_best_predictions.jsonl": "586e54e92ca5f58bcce104152ffc5c9f72eee7d6ed9199d23669a284bd3175d8",
+    "best_model_checkpoint_metadata.json": "7e3b731d9c770ea77eb91e1aa55efd1a5e1b608b813adb3af5de68e7788ae625",
+    "checkpoints/epoch_3.0/adapter_model.safetensors": "e1e117c07ca75c8cda4390892508930876e83f08b89dd07e6764761d94e43375"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "status": "train_complete_pending_colab_test",
+  "source_kernel": "nguyentwinhter/run12-v3-1new-rat-s2026",
+  "curated_at_utc": "2026-12-10T13:30:26.989196+00:00",
+  "seed": 2026,
+  "best_epoch": 3.0,
+  "best_val_f1": 0.6763,
+  "best_val_f1_exact": 0.6763367870359396,
+  "best_checkpoint_kept": "semantic/rationale/adapter",
+  "adapter_safetensors_bytes": 69782384,
+  "adapter_safetensors_sha256": "1366c0b60b64e14f332fc1872226626866a2c093f81ee8ad535cb9c3c8aafb89",
+  "curated_file_count": 38,
+  "skipped_large_artifacts": [
+    "checkpoints/epoch_1",
+    "checkpoints/epoch_2",
+    "checkpoints/epoch_3",
+    "train_examples.json",
+    "inference_workers/",
+    "trainer/"
+  ]
+}

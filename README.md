@@ -19,7 +19,7 @@ SUDO/
 | Aspect-wise | [README](aspect-wise/README.md), [multi-task](aspect-wise/notebooks/llm-sudo-aspect-wise-multi-task.ipynb) |
 | WUP/WordNet | [README](wup-wordnet/README.md), [28-06-full](wup-wordnet/notebooks/phuoc/28-06-full.ipynb) |
 | Baseline | [README](baseline/README.md), [no-enrichment](baseline/notebooks/phuoc/25-06-no-enrichment.ipynb) |
-| Distillation | [Danh sách notebook](distillation/experiments/README.md), [hướng dẫn train](distillation/experiments/training/TRAINING_GUIDE.md) |
+| Distillation | [Danh sách notebook](distillation/experiments/README.md), [hướng dẫn train](distillation/docs/GUIDE_TRAINING.md) |
 
 Teacher JSONL và kết quả Student được quản lý tại `distillation/results/`; tra [danh mục kết quả](distillation/results/README.md) để chọn đúng version/contract.
 
@@ -66,3 +66,13 @@ Các skill dành riêng cho SUDO nằm trong [`.agents/skills/`](.agents/skills/
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s distillation/tests -v
 ```
+
+## Bản đưa lên GitHub
+
+- Main hiện tại: [Best Student](distillation/experiments/training/best_student/README_ABLATIONS.md).
+- Sáu run tiếp theo: [Wave9](distillation/experiments/training/best_student/wave9_6_ablation_runs/README.md).
+- Kết quả: [bảng tổng hợp](distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md).
+- Checkpoint và cách khôi phục: [Drive index](distillation/docs/DRIVE_COLAB_INDEX.md).
+
+Git giữ source, notebook không có output mới, tài liệu và metadata/metrics cần thiết.
+Dataset, credentials, checkpoint, predictions và các dump tạm được ignore.

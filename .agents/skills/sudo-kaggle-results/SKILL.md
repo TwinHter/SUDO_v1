@@ -22,6 +22,12 @@ For JSONL, check parse errors, record count, unique IDs or request keys, duplica
 
 Keep the user-facing report short: artifact identity, completion, quality or metrics, remaining action, and final path.
 
+- When the user only asks to download, **do not** proactively edit code, fix bugs, rebuild notebooks, or take extra actions beyond downloading, curating, and briefly reporting current status.
+- Follow the 2-tier report layout under `distillation/results/reports/`:
+  - For every **completed/successful** run, add its 1-line entry to `distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md` (updating the Leaderboard if it is a new family best) and append brief audit details to the matching wave/family file in `distillation/results/reports/runs/`.
+  - For **failed/partial** runs, record status only in the matching `distillation/results/reports/runs/` file (do not pollute the main summary table).
+- Use `distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md` as the primary source whenever the user asks to summarize or compare runs, consulting `runs/*.md` only for deeper audit details.
+
 ## Merge Teacher outputs
 
 - Use `distillation/tools/merge_teacher_outputs.py` for compatible accepted shards or resumed runs. Never mix different models, label formats, prompt hashes, contracts, or supervision modes.

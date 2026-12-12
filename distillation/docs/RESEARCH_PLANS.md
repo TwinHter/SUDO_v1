@@ -28,11 +28,11 @@ Kế hoạch gốc nằm trong [SUDO_Distillation_Strategies.xlsx](SUDO_Distilla
 
 | Thành phần | Notebook mới |
 |---|---|
-| Teacher supervision | [`SUDO_Teacher_Supervision_V2.ipynb`](../experiments/training/SUDO_Teacher_Supervision_V2.ipynb) |
-| Student distillation thông thường | [`SUDO_Student_Distillation_V2.ipynb`](../experiments/training/SUDO_Student_Distillation_V2.ipynb) |
-| Label-first sửa lại | [`SUDO_Student_LabelFirst_V2.ipynb`](../experiments/training/SUDO_Student_LabelFirst_V2.ipynb) |
-| Soft-label KD | [`SUDO_SoftLabel_KD_V2.ipynb`](../experiments/training/SUDO_SoftLabel_KD_V2.ipynb) |
-| Hard Distillation và Hard-SFT | [`SUDO_Student_Hard_V2.ipynb`](../experiments/training/SUDO_Student_Hard_V2.ipynb) |
+| Teacher supervision | [`SUDO_Teacher_Supervision_V2.ipynb`](../experiments/training/teacher/SUDO_Teacher_Supervision_V2.ipynb) |
+| Student distillation thông thường | [`SUDO_Student_Distillation_V2.ipynb`](../experiments/training/student_v2/SUDO_Student_Distillation_V2.ipynb) |
+| Label-first sửa lại | [`SUDO_Student_LabelFirst_V2.ipynb`](../experiments/training/student_v2/SUDO_Student_LabelFirst_V2.ipynb) |
+| Soft-label KD | [`SUDO_SoftLabel_KD_V2.ipynb`](../experiments/training/student_v2/SUDO_SoftLabel_KD_V2.ipynb) |
+| Hard Distillation và Hard-SFT | [`SUDO_Student_Hard_V2.ipynb`](../experiments/training/student_v2/SUDO_Student_Hard_V2.ipynb) |
 
 ### 1. Nguyên tắc chung
 
@@ -56,7 +56,7 @@ Mỗi output được parse từng aspect độc lập. Aspect thiếu, trùng h
 
 ### 2. Teacher supervision generation
 
-Notebook: [`SUDO_Teacher_Supervision_V2.ipynb`](../experiments/training/SUDO_Teacher_Supervision_V2.ipynb).
+Notebook: [`SUDO_Teacher_Supervision_V2.ipynb`](../experiments/training/teacher/SUDO_Teacher_Supervision_V2.ipynb).
 
 #### 2.1 Hai chế độ condition
 
@@ -107,7 +107,7 @@ Validation deterministic kiểm tra format, aspect order, độ dài, target/ver
 
 ### 3. Distillation thông thường
 
-Notebook: [`SUDO_Student_Distillation_V2.ipynb`](../experiments/training/SUDO_Student_Distillation_V2.ipynb).
+Notebook: [`SUDO_Student_Distillation_V2.ipynb`](../experiments/training/student_v2/SUDO_Student_Distillation_V2.ipynb).
 
 Strategy 1 dùng hai task độc lập:
 
@@ -126,7 +126,7 @@ Giá trị khởi đầu phù hợp là `α=0.7`. Inference chỉ dùng `[LABEL]
 
 ### 4. Label-first / CoT-Augmented Distillation V2
 
-Notebook: [`SUDO_Student_LabelFirst_V2.ipynb`](../experiments/training/SUDO_Student_LabelFirst_V2.ipynb).
+Notebook: [`SUDO_Student_LabelFirst_V2.ipynb`](../experiments/training/student_v2/SUDO_Student_LabelFirst_V2.ipynb).
 
 #### 4.1 Kết quả cũ
 
@@ -180,7 +180,7 @@ appearance=R1 aroma=R2 palate=SAME taste=MISSING
 
 ### 5. Soft-label Knowledge Distillation
 
-Notebook: [`SUDO_SoftLabel_KD_V2.ipynb`](../experiments/training/SUDO_SoftLabel_KD_V2.ipynb).
+Notebook: [`SUDO_SoftLabel_KD_V2.ipynb`](../experiments/training/student_v2/SUDO_SoftLabel_KD_V2.ipynb).
 
 #### 5.1 Teacher probability extraction
 
@@ -243,7 +243,7 @@ RUN_STAGE = "all"      # sinh, unload Teacher, rồi train Student
 
 ### 6. Hard Distillation V2
 
-Notebook: [`SUDO_Student_Hard_V2.ipynb`](../experiments/training/SUDO_Student_Hard_V2.ipynb).
+Notebook: [`SUDO_Student_Hard_V2.ipynb`](../experiments/training/student_v2/SUDO_Student_Hard_V2.ipynb).
 
 ```text
 Stage 1 → Hard mining → Teacher correction → Stage 2

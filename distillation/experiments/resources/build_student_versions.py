@@ -17,6 +17,21 @@ def drop_definitions(source,names):
     return ''.join(lines)
 
 
+def without_swap(source):
+    """V6.1 no longer exposes or performs review-order augmentation."""
+    source=drop_definitions(source,{'swap_label_row'})
+    source='\n'.join(line for line in source.split('\n') if not line.startswith('SWAP_FRACTION ='))
+    source=source.replace(' and 0<=SWAP_FRACTION<=1','')
+    source=source.replace("rows=prepared['train'];rng=random.Random(SEED)","rows=prepared['train']")
+    source=source.replace("    swap_ids=set(rng.sample([r['id'] for r in rows],round(len(rows)*SWAP_FRACTION)))\n",'')
+    source=source.replace("        view=swap_label_row(row) if row['id'] in swap_ids else row\n",'')
+    source=source.replace('label_example(view)','label_example(row)')
+    source=source.replace("orientation='swapped' if row['id'] in swap_ids else 'original'","orientation='original'")
+    # Preserve historical diagnostic fields with constant zero; these are not options.
+    source=source.replace('SWAP_FRACTION','0.0').replace('len(swap_ids)','0').replace('sorted(swap_ids)','[]')
+    return source
+
+
 PROMPTS='''# System prompts ngay sau settings; chỉ evidence + semantic.
 def configure_student_prompts():
     global RATIONALE_CONTRACT, ASPECT_DEFINITIONS, LABEL_DEFINITIONS, LABEL_PATTERN
@@ -72,21 +87,30 @@ def settings(version,strategy):
     if version in (5,6):
         options+='CLEANING = {"mode": "score", "retain_fraction": 0.6}  # H3: score / random / off\n'
     if version in (6,'6.1'):
-        options+='BRIDGE = {"mode": "evidence", "pairs": 256, "task_scale": 0.1}  # H5: evidence / replay / off\n'
+        bridge_pairs = 512 if independent_bridge else 256
+        options+=f'BRIDGE = {{"mode": "evidence", "pairs": {bridge_pairs}, "task_scale": 0.1}}  # H5: evidence / replay / off\n'
+    if independent_bridge:
+        options='EVIDENCE_BALANCE = {"max_gap": 0.05, "allow_smaller_quota": False}  # Theo từng aspect; giữ quota/fraction\n'+options
+    priority_policy='balanced_high_preference_v1' if independent_bridge else 'high_then_low_v1'
     reference_note=('None dùng base như V4; không cần checkpoint V4/V5' if independent_bridge else
                     'H4: None dùng base; H3 cần best adapter cùng model/strategy từ V4')
     teacher_note=('Teacher contract V4: P6 hoặc V3 đã revalidate' if independent_bridge else
                   'Bắt buộc trỏ đúng Teacher V4/P6 full JSONL')
+    teacher_default=("'/kaggle/input/datasets/nguyentwinhter/sudo-teacher-gpt-evidence-semantic-061126/teacher-chatgpt-evidence-semantic-3320-2026-11-06.jsonl'"
+                     if independent_bridge else 'None')
+    output_default=(f"'/kaggle/working/{'rat' if method=='rationale' else 'lf'}_v61_gpt0611_s17_f65_b512_s01'"
+                    if independent_bridge else f'"/kaggle/working/student_v{version_tag}_{method}"')
+    label_fraction=0.65 if independent_bridge else 0.7
     return f'''# Evidence + semantic. Chỉnh paths rồi chạy từ trên xuống; notebook tự tạo workers.
 STUDENT_VERSION = {version!r}
 STRATEGY = {method!r}
 STUDENT_MODEL = "Qwen/Qwen3-1.7B"
 DATASET_PATH = "/kaggle/input/datasets/nhphuoc/data-training"
-TEACHER_FULL_PATH = None              # {teacher_note}
-OUTPUT_DIR = "/kaggle/working/student_v{version_tag}_{method}"
+TEACHER_FULL_PATH = {teacher_default}              # {teacher_note}
+OUTPUT_DIR = {output_default}
 NUM_GPUS = 2
 QUANT_4BIT = True
-LABEL_FRACTION = 0.7                 # Rat: label/aux; LF: label-only/combined examples
+LABEL_FRACTION = {label_fraction}                 # Rat: label/aux; LF: label-only/combined examples
 SWAP_FRACTION = 0.0                  # H6: [0,1], thay thế tỷ lệ label-only slots; không thêm steps
 CURRICULUM = {{"enabled": True, "start_strength": 0.6}}  # H4: epochs>1 decay về random; 1 epoch giữ start_strength
 REFERENCE_CHECKPOINT_PATH = None      # {reference_note}
@@ -103,6 +127,7 @@ TRAIN = {{
 EVAL = {{"batch_size": 1, "max_new_tokens": 40, "loss_samples": 128, "print_samples": 2}}
 DATA_LIMITS = {{"train": None, "val": None, "test": None}}
 SEED = 42
+SELECTION_SEED = 42
 INSTALL_DEPS = True
 
 import os
@@ -117,7 +142,7 @@ TEACHER_CONDITION = "gold"
 TEACHER_SUPERVISION = "evidence"
 MAX_EVIDENCE_WORDS = 14
 HIGH_PRIORITY_MAX_EVIDENCE_WORDS = 12
-TEACHER_PRIORITY_POLICY = "high_then_low_v1"
+TEACHER_PRIORITY_POLICY = {priority_policy!r}
 WORKER_CELLS = {{}}
 def remember_worker_cell(name):
     source=get_ipython().history_manager.input_hist_raw[-1]
@@ -130,6 +155,9 @@ remember_worker_cell('settings')
 
 
 def patch_functions(source):
+    source=source.replace("fp16=not torch.cuda.is_bf16_supported(),\n         bf16=torch.cuda.is_bf16_supported(),",
+        "fp16=not (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 and torch.cuda.is_bf16_supported()),\n"
+        "         bf16=(torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 and torch.cuda.is_bf16_supported()),")
     if 'load_enhancement_payload(examples)' in source:return source
     source=drop_definitions(source,{'load_student','ResponseCollator','PerExampleMeanTrainer'})
     source=source.replace("'loss_policy':'per_example_mean_v1' if name=='rationale' else 'per_token_mean_v1'",
@@ -185,7 +213,10 @@ def notebook(base,version,strategy):
     sources={role:''.join(cell['source']) for role,cell in codes.items()}
     sources['settings']=settings(version,strategy);sources['prompts']=PROMPTS
     setup=sources['setup']
-    setup=setup.replace("('transformers', '>=4.56,<5')","('transformers', '==4.56.2')").replace("('accelerate', '>=1,<2')","('accelerate', '==1.10.1')")
+    v31_nb=json.loads((BASE/'student_v3/SUDO_Student_Rationale_V3_1.ipynb').read_text())
+    v31_setup=''.join(v31_nb['cells'][6]['source'])
+    dep_header=v31_setup.split('import re,gc,json,math',1)[0]
+    setup=dep_header+'import re,gc,json,math'+setup.split('import re,gc,json,math',1)[1]
     # Resolve only features available in this version; inactive branches have no extra settings.
     resolved='''RUN_STRATEGIES=[STRATEGY]
 if STRATEGY=='rationale':
@@ -208,10 +239,20 @@ assert SECTION_ALPHA is None or 0<=SECTION_ALPHA<=1
             "# V6.1 inherits V4 + bridge; H3 is disabled, not an exposed option.\n"
             "assert STUDENT_VERSION=='6.1'\n"
             "CLEANING={'mode':'off','retain_fraction':1.0}\n")
+        resolved+='''assert set(EVIDENCE_BALANCE)=={'max_gap','allow_smaller_quota'}
+assert 0<=EVIDENCE_BALANCE['max_gap']<=1
+assert isinstance(EVIDENCE_BALANCE['allow_smaller_quota'],bool)
+'''
     if 'RUN_STRATEGIES=[STRATEGY]' in setup:
         a=setup.index('RUN_STRATEGIES=[STRATEGY]');b=setup.index('assert torch.cuda.is_available()',a)
         setup=setup[:a]+resolved+'\n'+setup[b:]
     else:setup=setup.replace("assert torch.cuda.is_available()",resolved+"\nassert torch.cuda.is_available()",1)
+    if version=='6.1':
+        if "('scipy'," not in setup:
+            setup=setup.replace('REQUIRED_PACKAGES = [', "REQUIRED_PACKAGES = [('scipy', '>=1.15,<2'), ",1)
+        setup=setup.replace(
+            "assert TEACHER_PRIORITY_POLICY=='high_then_low_v1', 'Chỉ hỗ trợ priority high trước low.'",
+            "assert TEACHER_PRIORITY_POLICY=='balanced_high_preference_v1', 'V6.1 dùng balanced selection, ưu tiên High.'")
     sources['setup']=setup
     sources['teacher_data']=drop_definitions(sources['teacher_data'],{'import_hard_rationales'})
     sources['student_functions']=patch_review_callbacks(patch_functions(sources['student_functions']))
@@ -227,6 +268,9 @@ assert SECTION_ALPHA is None or 0<=SECTION_ALPHA<=1
             "'training_examples':len(encoded),'completed_epochs'",
             "'enhancement_manifest':SUDO_CONTEXT,'actual_optimizer_steps':actual_steps,\n                             'training_examples':len(encoded),'completed_epochs'")
     sources['enhancements']=RUNTIME.read_text()+"\nremember_worker_cell('enhancements')\n"
+    if version=='6.1':
+        for role in ('settings','setup','enhancements'):
+            sources[role]=without_swap(sources[role])
     driver=sources['driver']
     # Keep established DDP, reporting and inference orchestration; replace only experiment builder.
     driver=driver[:driver.index('def run_student_format():')]
@@ -256,7 +300,7 @@ for ACTIVE_LABEL_FORMAT in LABEL_FORMAT:
             'student_functions':'5. Training, validation, checkpoints và inference',
             'teacher_data':'6. Revalidate Teacher V4 JSONL','enhancements':'7. Loss, curriculum, swap và enhancements',
             'driver':'8. Chạy experiment'}
-    lineage=('V6.1: kế thừa trực tiếp V4 + H5 bridge/replay; không có H3 Token Cleaning, không cần V5.\n'
+    lineage=('V6.1: kế thừa trực tiếp V4 + H5 bridge/replay; chọn evidence cân bằng theo aspect, ưu tiên High; không có H3 Token Cleaning, không cần V5.\n'
              if version=='6.1' else
              'V4: H1 (Label-First), H4, H6; V5 kế thừa và thêm H3; V6 kế thừa và thêm H5.\n')
     cells=[{'cell_type':'markdown','metadata':{},'source':[f'# SUDO — Student {strategy} V{version}\n\n',
@@ -274,14 +318,17 @@ for ACTIVE_LABEL_FORMAT in LABEL_FORMAT:
 
 
 def main():
-    original=BASE/'SUDO_Student_Distillation_V4.ipynb'
-    canonical=BASE/'SUDO_Student_Rationale_V4.ipynb'
+    original=BASE/'student_v4/SUDO_Student_Distillation_V4.ipynb'
+    canonical=BASE/'student_v4/SUDO_Student_Rationale_V4.ipynb'
     source=canonical if canonical.exists() else original
     base=json.loads(source.read_text())
-    for version in (4,5,6,'6.1'):
+    for version in (4,6,'6.1'):
         for strategy,title in (('rationale','Rationale'),('label_first','LabelFirst')):
             version_tag=str(version).replace('.','_')
-            path=BASE/f'SUDO_Student_{title}_V{version_tag}.ipynb'
+            major=str(version).split('.')[0]
+            folder=BASE/('student_v'+major)
+            folder.mkdir(exist_ok=True)
+            path=folder/f'SUDO_Student_{title}_V{version_tag}.ipynb'
             n=notebook(base,version,strategy)
             path.write_text(json.dumps(n,ensure_ascii=False,indent=1)+'\n')
             print(path.name)

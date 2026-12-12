@@ -1,0 +1,11 @@
+{
+  "source_kernel": "nguynnguynhung/run08-v39-equalloss-nofmt-17b-s42",
+  "curated_at_utc": "2026-12-10T11:35:23.007785+00:00",
+  "best_checkpoint_kept": "checkpoints/epoch_3.0",
+  "skipped_large_artifacts": [
+    "best_model/",
+    "job.json",
+    "non-best epoch checkpoints",
+    "events_rank*.jsonl"
+  ]
+}

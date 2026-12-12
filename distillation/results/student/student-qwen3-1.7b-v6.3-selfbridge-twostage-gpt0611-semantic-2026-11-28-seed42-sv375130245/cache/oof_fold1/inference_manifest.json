@@ -1,0 +1,28 @@
+{
+  "task_key": "3735a50ebc7a7c728a11f5c428dce357f37c7a8c2e18176d07e212face797962",
+  "training_task_key": "cc0ceb1ca97174c41e5018b22561a8dd5285148c6eac1ae7c7483a57285c9f71",
+  "kind": "generate",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapters": [
+    {
+      "path": "/kaggle/working/student_v6_3_selfbridge_twostage_gpt0611_seed42/training/stage1_oof_fold1/checkpoints/e2.0",
+      "sha256": "9daf33e66444bd5630d76c64c06df069d4e0fa56cf4c24258cb7c9a9a09dc4d6",
+      "config_sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd",
+      "weight": 1.0,
+      "epoch": "e2.0"
+    }
+  ],
+  "protocol": {
+    "merge": "original_fp16_base_plus_mean_fp32_BA_updates",
+    "generation": {
+      "oof_epochs": 2,
+      "full_epochs": 3,
+      "folds": 3,
+      "batch_size": 8,
+      "max_new_tokens": 224,
+      "do_sample": false
+    },
+    "decoding": "greedy",
+    "fold": 1
+  }
+}

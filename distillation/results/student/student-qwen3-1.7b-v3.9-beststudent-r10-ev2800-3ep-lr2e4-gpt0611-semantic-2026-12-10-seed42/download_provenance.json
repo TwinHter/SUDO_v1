@@ -1,0 +1,11 @@
+{
+  "source_kernel": "twinhter/run10-v39-ev2800-17b-s42",
+  "curated_at_utc": "2026-12-10T11:30:36.396380+00:00",
+  "best_checkpoint_kept": "checkpoints/epoch_2.0",
+  "skipped_large_artifacts": [
+    "best_model/",
+    "job.json",
+    "non-best epoch checkpoints",
+    "events_rank*.jsonl"
+  ]
+}

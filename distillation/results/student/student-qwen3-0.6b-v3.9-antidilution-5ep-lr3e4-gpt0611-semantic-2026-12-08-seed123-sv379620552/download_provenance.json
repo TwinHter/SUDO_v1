@@ -1,0 +1,23 @@
+{
+  "source_kernel": "nguynnguynhung/v3-9-gpt-0-6b-07-12",
+  "version_label": "v9",
+  "script_version_id": 379620552,
+  "source_url": "https://www.kaggle.com/code/nguynnguynhung/v3-9-gpt-0-6b-07-12?scriptVersionId=379620552",
+  "source_output_dir": "student_v3_9_06b_5ep_antidilution_r16_lr3e4_seed123",
+  "downloaded_at_utc": "2026-12-08T12:31:24.744307+00:00",
+  "best_candidate": "epoch_5.0",
+  "kept_checkpoints": [
+    "epoch_5.0"
+  ],
+  "best_validation_f1": 0.6885142087454602,
+  "curated_policy": "best_candidate_lora_checkpoints_only_no_merged_fp16_model",
+  "file_count": 44,
+  "total_bytes": 73853816,
+  "sha256": {
+    "manifest.json": "1b15661af8c5c5a33dc5ac4be838bf4360c79e7e6b8a84a2a4b3a28912100f82",
+    "test_best_metrics.json": "f956e7a13687abf05fe84b51508080b83cf5f5442ab0d5d6f88e887ae8c78aa7",
+    "test_best_predictions.jsonl": "8804022cd11a43dc25d39bc992e621f633aab88edd87b2a828be1d5a1f5083a5",
+    "best_model_checkpoint_metadata.json": "ce6d5c760cb46830847e43d9d90fbe2cd0645006ebc3feaf610588f1fe6a094e",
+    "checkpoints/epoch_5.0/adapter_model.safetensors": "48901291cdb9f220ab87c04fb8af38f1a09a142537360394f1bc84aa9aa9a5e6"
+  }
+}

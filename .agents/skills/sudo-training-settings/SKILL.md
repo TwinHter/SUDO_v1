@@ -5,7 +5,7 @@ description: Propose and verify settings for SUDO Teacher generation, ordinary S
 
 # SUDO training settings
 
-Inspect the notebook/version requested by the user and `distillation/experiments/training/TRAINING_GUIDE.md` before recommending values. For current implementation details, use `distillation/experiments/training/IMPLEMENTATION_REFERENCE.md` alongside that guide. Do not edit or recommend Legacy notebooks.
+Inspect the notebook/version requested by the user and `distillation/docs/GUIDE_TRAINING.md` before recommending values. For current implementation details, use `distillation/docs/SPEC_SPEC_IMPLEMENTATION_REFERENCE.md` alongside that guide. Do not edit or recommend Legacy notebooks.
 
 ## Select the run
 
@@ -26,6 +26,7 @@ Teacher notebooks run inference to generate supervision; they do not fine-tune T
 - Use both Kaggle T4 GPUs when the notebook supports them. Explain whether this means inference sharding or DDP training.
 - Base token limits on measured full-prompt and target distributions. Leave safe headroom and state whether overflow errors or truncation occur.
 - Keep the top settings cell easy to copy. Include only fields used by that notebook, then explain the few consequential choices.
+- Khi người dùng chốt cấu hình và yêu cầu cập nhật notebook, sửa trực tiếp cell settings của từng notebook được chọn: điền đầy đủ đường dẫn Kaggle dataset/Teacher đã cung cấp, hyperparameters và OUTPUT_DIR riêng cho mỗi run. Mục tiêu là import notebook, attach các input datasets, bật GPU/Internet rồi Run All; không để placeholder hoặc yêu cầu người dùng tự ghép các đoạn config. Kiểm tra cell capture và standalone worker; phân biệt static/smoke checks với việc đã chạy training thực tế.
 - For resume runs, keep the original date and experiment signature. Do not reuse cached output after changing prompts, contracts, model, label format, or relevant validators.
 - For comparisons, keep seed, Stage-1 checkpoint, data IDs, optimizer settings, and effective update budget aligned unless the experiment intentionally changes them.
 

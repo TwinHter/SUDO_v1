@@ -4,11 +4,10 @@ Notebook và tài liệu trực tiếp về implementation nằm chung trong `ex
 
 | Cần làm | Tài liệu |
 |---|---|
-| Chọn notebook và chạy training | [TRAINING_GUIDE](experiments/training/TRAINING_GUIDE.md) và [danh sách notebook](experiments/README.md) |
+| Chọn notebook và chạy training | [TRAINING_GUIDE](docs/GUIDE_TRAINING.md) và [danh sách notebook](experiments/README.md) |
 | Ba sơ đồ tổng quan: Teacher, Student train, Student val/test | [Báo cáo tổng quan](results/reports/DISTILLATION_FLOW_OVERVIEW.md) |
 | Input/output, loss và khác biệt mọi version | [Báo cáo chi tiết](results/reports/DISTILLATION_FLOW_DETAILED.md) |
-| Prompt, validation và các enhancement | [IMPLEMENTATION_REFERENCE](experiments/training/IMPLEMENTATION_REFERENCE.md) |
-| Sinh Teacher bằng Gemini API | [GEMINI_API_GUIDE](experiments/GEMINI_API_GUIDE.md) |
+| Prompt, validation và các enhancement | [IMPLEMENTATION_REFERENCE](docs/SPEC_IMPLEMENTATION_REFERENCE.md) |
 | Kế hoạch mentor và aspect-wise | [RESEARCH_PLANS](docs/RESEARCH_PLANS.md) |
 | Lịch sử Teacher V1 và 20 mẫu review | [TEACHER_V1_HISTORY](docs/TEACHER_V1_HISTORY.md) |
 | Phân tích kết quả toàn bộ thí nghiệm | [Danh mục kết quả](results/README.md) |

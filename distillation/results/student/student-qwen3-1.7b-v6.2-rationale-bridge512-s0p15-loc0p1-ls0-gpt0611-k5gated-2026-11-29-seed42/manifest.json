@@ -1,0 +1,3173 @@
+{
+  "version": "6.2",
+  "student_model": "Qwen/Qwen3-1.7B",
+  "seed": 42,
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "quant_4bit": true,
+  "num_gpus": 2,
+  "train": {
+    "epochs": {
+      "rationale": 4
+    },
+    "learning_rate": 0.00015,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "weight_decay": 0.01,
+    "max_input_tokens": 2304,
+    "max_train_tokens": 2816,
+    "max_review_chars": null,
+    "gradient_checkpointing": true,
+    "logging_steps": 20,
+    "warmup_ratio": 0.03
+  },
+  "eval": {
+    "batch_size": 1,
+    "max_new_tokens": 40,
+    "loss_samples": 128,
+    "print_samples": 2
+  },
+  "label_format": "semantic",
+  "localization": {
+    "projection_dim": 128,
+    "lambda_loc": 0.1,
+    "rho": 0.1
+  },
+  "lambda_e": 1.0,
+  "source_hashes": {
+    "prompts": "aae0909e7c68fe1318f688f04fbcddb6348ffc15e47e6b4f27129ebabfad166d",
+    "setup": "fab68da19bd505aecb595a8c1dcf976f35239440e58f7e226503c692c568ee3a",
+    "data": "2dc990a118d4251da9efbc3242f01659e25edad9d3fb81e26ec3f228398a66ae",
+    "metrics": "95176911ab8715ba60c5a50c35b6a8983a1c5e20898532925175c71dc79ae1e6",
+    "baseline_helpers": "0b85fa26784da5c9344c389b5d7742880c30b6bb6f88fccdc2b64bee28863d07",
+    "spans": "65a5e9a5abd6b3f63c9495a26292e764717b680a32425f85395862015092669d",
+    "localization": "34b35972a0b3a364c52cbca5495d3643aa1d291745762e79c3b4424ca96f928a"
+  },
+  "parent_notebook_sha256": "1114508ee9e07ab7f03a82a2f57fbc978ea91864def41a8a9146400ab6f5485a",
+  "teacher_sha256": "0008b038a48d0181c3bbd2c396e6d8c466b5b9139ae5be85b7945dfba286ba71",
+  "gold_data_hash": "6d09d2a4b1fcef2a",
+  "train_rows_hash": "081a36835198bb7eee46300dad69a0b1526fc9ef8e633ed573d4093c95095d8d",
+  "validation_rows_hash": "05c401a175a673ba8d4186ea493c9174851cc49c8b06ba2be396c93b332c3ff7",
+  "selection_hash": "08fb87f706b28d2ece835436a37b717ffef3509482987c7ae81f65ae551763ac",
+  "span_sha256": "bb6594da4f34e0785fe99ca2e5e01c6a7591a9ba42af7c2995ef1d522ff42bb4",
+  "span_content_hash": "daf11298a889ceeb0cde0fd15cd124050f90470bd364f7582098be97c3bdc7e0",
+  "tokenizer": {
+    "class": "Qwen2TokenizerFast",
+    "name_or_path": "Qwen/Qwen3-1.7B",
+    "revision": null,
+    "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+    "chat_template_hash": "41d5929bf73796beb66809ac700b2cf3ff81694f933e5c14d52b7fd6963c947d",
+    "eos_token_id": 151645,
+    "pad_token_id": 151643
+  },
+  "encoded_data_hash": "82c51c6b54701f698a1faeb729ea93f5851d37a9b77570b81ae2fbc55c4018fc",
+  "budget": {
+    "unique_pairs_per_epoch": 3320,
+    "gold_examples_per_epoch": 3320,
+    "optimizer_steps_per_epoch": 415,
+    "effective_total_optimizer_steps": 1660,
+    "effective_batch_size": 8,
+    "ddp_gold_padding_examples": 0,
+    "task_sequences_per_epoch": 4980
+  },
+  "precision_policy": "native_bf16_else_fp16_T4_v1",
+  "optimizer": "paged_adamw_8bit",
+  "scheduler": {
+    "policy": "linear_warmup_then_decay_v1",
+    "warmup_ratio": 0.03,
+    "warmup_updates": 50,
+    "planned_attempted_updates": 1660,
+    "advance_on": "successful_optimizer_updates_only"
+  },
+  "max_grad_norm": 1.0,
+  "loss_normalization": "response_token_mean_per_task_then_original_pair_mean",
+  "systems_hash": "0815820774f75cd28b1f71da87ad348d19d3d4c9df848e8aa44f5bd26021288a",
+  "evaluation_policy": "unchanged_baseline_three_class_v1",
+  "inference": "reviews_only_pretrained_LM_head_label_generation",
+  "checkpoint_selection": "best_validation_macro_class_f1_strict_greater",
+  "reproducibility": {
+    "policy": "seed_cpu_cuda_deterministic_warn_v1",
+    "seed": 42,
+    "python": "3.13.16",
+    "packages": {
+      "numpy": "2.1.3",
+      "torch": "2.11.0+cu130",
+      "transformers": "4.56.2",
+      "accelerate": "1.10.1",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "scipy": "1.16.3"
+    },
+    "cuda_version": "13.0",
+    "cudnn_version": 92700,
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": true,
+    "cudnn_benchmark": false,
+    "tf32": false,
+    "cublas_workspace_config": ":4096:8",
+    "hash_seed_applies_on_next_interpreter_start": true,
+    "bitwise_across_hardware_or_versions_guaranteed": false
+  },
+  "gold_k5_mention_gating": true,
+  "swap_augmentation": true,
+  "encoded_swp_data_hash": "8ed76d7d754496eaf6e9a59cf0a159a22faf2d8c02778e9d7a1a893ddbef9578",
+  "lora_soup": true,
+  "bridge": {
+    "pairs": 512,
+    "task_scale": 0.15,
+    "seed": 42,
+    "bridge_ids_hash": "f7251e03aa63e5ecf9fe4119d263c36974095adbfcd8d43eab99d868b8d65dbf"
+  },
+  "training_key": "2bd0daabbcf6cbec3c0bfb13dfbc47d87da8a32ed6e1bcdc9cf4765c6f14308e",
+  "compute_dtype": "torch.float16",
+  "grad_scaler_enabled": true,
+  "localization_head_channels": 4,
+  "localization_calibrate_prior": true,
+  "localization_mass_weight": 0.25,
+  "hardware": [
+    {
+      "rank": 0,
+      "device": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ]
+    },
+    {
+      "rank": 1,
+      "device": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ]
+    }
+  ],
+  "base_model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "tokenizer_actual": {
+    "class": "Qwen2TokenizerFast",
+    "name_or_path": "Qwen/Qwen3-1.7B",
+    "revision": null,
+    "tokenizer_sha256": "a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794",
+    "chat_template_hash": "41d5929bf73796beb66809ac700b2cf3ff81694f933e5c14d52b7fd6963c947d",
+    "eos_token_id": 151645,
+    "pad_token_id": 151643
+  },
+  "torch_version": "2.11.0+cu130",
+  "auxiliary_parameters": 525444,
+  "ordinal_parameters": 0,
+  "trainable_parameters": 17958020,
+  "actual_optimizer_steps": 1660,
+  "attempted_updates": 1660,
+  "successful_optimizer_updates": 1660,
+  "scaler_skipped_updates": 0,
+  "best_validation_f1": 0.6913397973859672,
+  "validation_history": [
+    {
+      "split": "val",
+      "epoch": 1,
+      "metrics": {
+        "accuracy": 0.6465116279069767,
+        "accuracy_including_missing": 0.736904761904762,
+        "correct_count": 695,
+        "raw_correct_count": 1238,
+        "support": 1075,
+        "total_label_count": 1680,
+        "gold_non_missing_count": 1075,
+        "excluded_missing_match_count": 543,
+        "gold_missing_predicted_class_count": 62,
+        "true_positive_count": 695,
+        "false_positive_count": 381,
+        "false_negative_count": 380,
+        "invalid_label_count": 0,
+        "precision_micro": 0.645910780669145,
+        "recall_micro": 0.6465116279069767,
+        "f1_micro": 0.6462110646211064,
+        "precision_macro_class": 0.6514556229470814,
+        "recall_macro_class": 0.6531458333977432,
+        "f1_macro_class": 0.6520313016183653,
+        "precision_weighted": 0.6456956578847081,
+        "recall_weighted": 0.6465116279069767,
+        "f1_weighted": 0.645854885878787,
+        "per_class": [
+          {
+            "label": "R1",
+            "support": 322,
+            "tp": 235,
+            "fp": 104,
+            "fn": 87,
+            "tn": 1254,
+            "accuracy_ovr": 0.8863095238095238,
+            "precision": 0.6932153392330384,
+            "recall": 0.7298136645962733,
+            "f1": 0.7110438729198184
+          },
+          {
+            "label": "R2",
+            "support": 343,
+            "tp": 226,
+            "fp": 102,
+            "fn": 117,
+            "tn": 1235,
+            "accuracy_ovr": 0.8696428571428572,
+            "precision": 0.6890243902439024,
+            "recall": 0.6588921282798834,
+            "f1": 0.6736214605067063
+          },
+          {
+            "label": "SAME",
+            "support": 410,
+            "tp": 234,
+            "fp": 175,
+            "fn": 176,
+            "tn": 1095,
+            "accuracy_ovr": 0.7910714285714285,
+            "precision": 0.5721271393643031,
+            "recall": 0.5707317073170731,
+            "f1": 0.5714285714285714
+          }
+        ],
+        "precision_macro_aspect": 0.6525096278086284,
+        "recall_macro_aspect": 0.6394825475329758,
+        "f1_macro_aspect": 0.6380139726970209,
+        "per_aspect": {
+          "appearance": {
+            "accuracy": 0.631768953068592,
+            "accuracy_including_missing": 0.7452380952380953,
+            "correct_count": 175,
+            "raw_correct_count": 313,
+            "support": 277,
+            "total_label_count": 420,
+            "gold_non_missing_count": 277,
+            "excluded_missing_match_count": 138,
+            "gold_missing_predicted_class_count": 5,
+            "true_positive_count": 175,
+            "false_positive_count": 99,
+            "false_negative_count": 102,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6386861313868614,
+            "recall_micro": 0.631768953068592,
+            "f1_micro": 0.6352087114337568,
+            "precision_macro_class": 0.6452290977798771,
+            "recall_macro_class": 0.6369622634682875,
+            "f1_macro_class": 0.6402241908849838,
+            "precision_weighted": 0.6366487383379177,
+            "recall_weighted": 0.631768953068592,
+            "f1_weighted": 0.6333973495346926,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 83,
+                "tp": 68,
+                "fp": 17,
+                "fn": 15,
+                "tn": 320,
+                "accuracy_ovr": 0.9238095238095239,
+                "precision": 0.8,
+                "recall": 0.8192771084337349,
+                "f1": 0.8095238095238095
+              },
+              {
+                "label": "R2",
+                "support": 83,
+                "tp": 42,
+                "fp": 31,
+                "fn": 41,
+                "tn": 306,
+                "accuracy_ovr": 0.8285714285714286,
+                "precision": 0.5753424657534246,
+                "recall": 0.5060240963855421,
+                "f1": 0.5384615384615384
+              },
+              {
+                "label": "SAME",
+                "support": 111,
+                "tp": 65,
+                "fp": 51,
+                "fn": 46,
+                "tn": 258,
+                "accuracy_ovr": 0.7690476190476191,
+                "precision": 0.5603448275862069,
+                "recall": 0.5855855855855856,
+                "f1": 0.5726872246696035
+              }
+            ]
+          },
+          "aroma": {
+            "accuracy": 0.7411764705882353,
+            "accuracy_including_missing": 0.7880952380952381,
+            "correct_count": 189,
+            "raw_correct_count": 331,
+            "support": 255,
+            "total_label_count": 420,
+            "gold_non_missing_count": 255,
+            "excluded_missing_match_count": 142,
+            "gold_missing_predicted_class_count": 23,
+            "true_positive_count": 189,
+            "false_positive_count": 74,
+            "false_negative_count": 66,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7186311787072244,
+            "recall_micro": 0.7411764705882353,
+            "f1_micro": 0.7297297297297298,
+            "precision_macro_class": 0.7293551101513631,
+            "recall_macro_class": 0.7113787008395934,
+            "f1_macro_class": 0.7149869589916547,
+            "precision_weighted": 0.7244745647886577,
+            "recall_weighted": 0.7411764705882353,
+            "f1_weighted": 0.7268508126800932,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 62,
+                "tp": 38,
+                "fp": 17,
+                "fn": 24,
+                "tn": 341,
+                "accuracy_ovr": 0.9023809523809524,
+                "precision": 0.6909090909090909,
+                "recall": 0.6129032258064516,
+                "f1": 0.6495726495726496
+              },
+              {
+                "label": "R2",
+                "support": 73,
+                "tp": 49,
+                "fp": 12,
+                "fn": 24,
+                "tn": 335,
+                "accuracy_ovr": 0.9142857142857143,
+                "precision": 0.8032786885245902,
+                "recall": 0.6712328767123288,
+                "f1": 0.7313432835820896
+              },
+              {
+                "label": "SAME",
+                "support": 120,
+                "tp": 102,
+                "fp": 45,
+                "fn": 18,
+                "tn": 255,
+                "accuracy_ovr": 0.85,
+                "precision": 0.6938775510204082,
+                "recall": 0.85,
+                "f1": 0.7640449438202247
+              }
+            ]
+          },
+          "palate": {
+            "accuracy": 0.601123595505618,
+            "accuracy_including_missing": 0.7904761904761904,
+            "correct_count": 107,
+            "raw_correct_count": 332,
+            "support": 178,
+            "total_label_count": 420,
+            "gold_non_missing_count": 178,
+            "excluded_missing_match_count": 225,
+            "gold_missing_predicted_class_count": 17,
+            "true_positive_count": 107,
+            "false_positive_count": 63,
+            "false_negative_count": 71,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6294117647058823,
+            "recall_micro": 0.601123595505618,
+            "f1_micro": 0.6149425287356322,
+            "precision_macro_class": 0.6650034176349965,
+            "recall_macro_class": 0.6033187507010881,
+            "f1_macro_class": 0.6200469927088633,
+            "precision_weighted": 0.6638525578501924,
+            "recall_weighted": 0.601123595505618,
+            "f1_weighted": 0.617940377014017,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 55,
+                "tp": 37,
+                "fp": 18,
+                "fn": 18,
+                "tn": 347,
+                "accuracy_ovr": 0.9142857142857143,
+                "precision": 0.6727272727272727,
+                "recall": 0.6727272727272727,
+                "f1": 0.6727272727272727
+              },
+              {
+                "label": "R2",
+                "support": 61,
+                "tp": 31,
+                "fp": 7,
+                "fn": 30,
+                "tn": 352,
+                "accuracy_ovr": 0.9119047619047619,
+                "precision": 0.8157894736842105,
+                "recall": 0.5081967213114754,
+                "f1": 0.6262626262626263
+              },
+              {
+                "label": "SAME",
+                "support": 62,
+                "tp": 39,
+                "fp": 38,
+                "fn": 23,
+                "tn": 320,
+                "accuracy_ovr": 0.8547619047619047,
+                "precision": 0.5064935064935064,
+                "recall": 0.6290322580645161,
+                "f1": 0.5611510791366906
+              }
+            ]
+          },
+          "taste": {
+            "accuracy": 0.6136986301369863,
+            "accuracy_including_missing": 0.6238095238095238,
+            "correct_count": 224,
+            "raw_correct_count": 262,
+            "support": 365,
+            "total_label_count": 420,
+            "gold_non_missing_count": 365,
+            "excluded_missing_match_count": 38,
+            "gold_missing_predicted_class_count": 17,
+            "true_positive_count": 224,
+            "false_positive_count": 145,
+            "false_negative_count": 141,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6070460704607046,
+            "recall_micro": 0.6136986301369863,
+            "f1_micro": 0.6103542234332426,
+            "precision_macro_class": 0.570450885668277,
+            "recall_macro_class": 0.6062704751229341,
+            "f1_macro_class": 0.5767977482025815,
+            "precision_weighted": 0.5737608364767388,
+            "recall_weighted": 0.6136986301369863,
+            "f1_weighted": 0.5823368605698298,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 122,
+                "tp": 92,
+                "fp": 52,
+                "fn": 30,
+                "tn": 246,
+                "accuracy_ovr": 0.8047619047619048,
+                "precision": 0.6388888888888888,
+                "recall": 0.7540983606557377,
+                "f1": 0.6917293233082706
+              },
+              {
+                "label": "R2",
+                "support": 126,
+                "tp": 104,
+                "fp": 52,
+                "fn": 22,
+                "tn": 242,
+                "accuracy_ovr": 0.8238095238095238,
+                "precision": 0.6666666666666666,
+                "recall": 0.8253968253968254,
+                "f1": 0.7375886524822695
+              },
+              {
+                "label": "SAME",
+                "support": 117,
+                "tp": 28,
+                "fp": 41,
+                "fn": 89,
+                "tn": 262,
+                "accuracy_ovr": 0.6904761904761905,
+                "precision": 0.4057971014492754,
+                "recall": 0.23931623931623933,
+                "f1": 0.3010752688172043
+              }
+            ]
+          }
+        },
+        "pair_count": 420,
+        "pair_exact_match_accuracy": 0.30238095238095236,
+        "invalid_count": 0
+      },
+      "error_audit": {
+        "total_slots": 1680,
+        "total_errors": 442,
+        "invalid_slots": 0,
+        "same_vs_pref_total": 296,
+        "pref_to_same": 144,
+        "same_to_pref": 152,
+        "same_vs_pref_share": 0.6697,
+        "polarity_flips": 23,
+        "polarity_flip_share": 0.052,
+        "missing_to_active_fp": 62,
+        "active_to_missing_fn": 61,
+        "per_class_f1": {
+          "R1": 0.711,
+          "R2": 0.6736,
+          "SAME": 0.5714
+        },
+        "same_gap": 0.1209,
+        "per_aspect_f1": {
+          "appearance": 0.6402,
+          "aroma": 0.715,
+          "palate": 0.62,
+          "taste": 0.5768
+        },
+        "per_aspect_errors": {
+          "appearance": {
+            "errors": 107,
+            "same_vs_pref": 90,
+            "flips": 4,
+            "m_to_r": 5,
+            "r_to_m": 8
+          },
+          "aroma": {
+            "errors": 89,
+            "same_vs_pref": 46,
+            "flips": 5,
+            "m_to_r": 23,
+            "r_to_m": 15
+          },
+          "palate": {
+            "errors": 88,
+            "same_vs_pref": 43,
+            "flips": 3,
+            "m_to_r": 17,
+            "r_to_m": 25
+          },
+          "taste": {
+            "errors": 158,
+            "same_vs_pref": 117,
+            "flips": 11,
+            "m_to_r": 17,
+            "r_to_m": 13
+          }
+        },
+        "gold_distribution": {
+          "R1": 322,
+          "R2": 343,
+          "SAME": 410,
+          "MISSING": 605
+        },
+        "pred_distribution": {
+          "R1": 339,
+          "R2": 328,
+          "SAME": 409,
+          "MISSING": 604,
+          "INVALID": 0
+        }
+      },
+      "gold_label_ce": 0.19951764436402317,
+      "prediction_seconds": 530.0409363640001,
+      "pairs_per_second": 0.792,
+      "gpu_peak_allocated_gb": 2.988,
+      "gpu_peak_reserved_gb": 7.814,
+      "input_contains_teacher_evidence": false,
+      "auxiliary_head_executed": false
+    },
+    {
+      "split": "val",
+      "epoch": 2,
+      "metrics": {
+        "accuracy": 0.6706976744186046,
+        "accuracy_including_missing": 0.7648809523809523,
+        "correct_count": 721,
+        "raw_correct_count": 1285,
+        "support": 1075,
+        "total_label_count": 1680,
+        "gold_non_missing_count": 1075,
+        "excluded_missing_match_count": 564,
+        "gold_missing_predicted_class_count": 41,
+        "true_positive_count": 721,
+        "false_positive_count": 320,
+        "false_negative_count": 354,
+        "invalid_label_count": 0,
+        "precision_micro": 0.6926032660902978,
+        "recall_micro": 0.6706976744186046,
+        "f1_micro": 0.6814744801512287,
+        "precision_macro_class": 0.715819047887301,
+        "recall_macro_class": 0.6712353415839901,
+        "f1_macro_class": 0.6885928366022043,
+        "precision_weighted": 0.7068904319550574,
+        "recall_weighted": 0.6706976744186046,
+        "f1_weighted": 0.6838906715466816,
+        "per_class": [
+          {
+            "label": "R1",
+            "support": 322,
+            "tp": 232,
+            "fp": 70,
+            "fn": 90,
+            "tn": 1288,
+            "accuracy_ovr": 0.9047619047619048,
+            "precision": 0.7682119205298014,
+            "recall": 0.7204968944099379,
+            "f1": 0.7435897435897437
+          },
+          {
+            "label": "R2",
+            "support": 343,
+            "tp": 211,
+            "fp": 56,
+            "fn": 132,
+            "tn": 1281,
+            "accuracy_ovr": 0.888095238095238,
+            "precision": 0.7902621722846442,
+            "recall": 0.6151603498542274,
+            "f1": 0.6918032786885246
+          },
+          {
+            "label": "SAME",
+            "support": 410,
+            "tp": 278,
+            "fp": 194,
+            "fn": 132,
+            "tn": 1076,
+            "accuracy_ovr": 0.805952380952381,
+            "precision": 0.5889830508474576,
+            "recall": 0.6780487804878049,
+            "f1": 0.6303854875283446
+          }
+        ],
+        "precision_macro_aspect": 0.7129620981268272,
+        "recall_macro_aspect": 0.6561051074769463,
+        "f1_macro_aspect": 0.6764785435516347,
+        "per_aspect": {
+          "appearance": {
+            "accuracy": 0.6823104693140795,
+            "accuracy_including_missing": 0.7880952380952381,
+            "correct_count": 189,
+            "raw_correct_count": 331,
+            "support": 277,
+            "total_label_count": 420,
+            "gold_non_missing_count": 277,
+            "excluded_missing_match_count": 142,
+            "gold_missing_predicted_class_count": 1,
+            "true_positive_count": 189,
+            "false_positive_count": 78,
+            "false_negative_count": 88,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7078651685393258,
+            "recall_micro": 0.6823104693140795,
+            "f1_micro": 0.6948529411764706,
+            "precision_macro_class": 0.7406896871809151,
+            "recall_macro_class": 0.6759651217482543,
+            "f1_macro_class": 0.6974043406784006,
+            "precision_weighted": 0.7272171101640985,
+            "recall_weighted": 0.6823104693140795,
+            "f1_weighted": 0.6942972833775756,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 83,
+                "tp": 63,
+                "fp": 13,
+                "fn": 20,
+                "tn": 324,
+                "accuracy_ovr": 0.9214285714285714,
+                "precision": 0.8289473684210527,
+                "recall": 0.7590361445783133,
+                "f1": 0.7924528301886792
+              },
+              {
+                "label": "R2",
+                "support": 83,
+                "tp": 44,
+                "fp": 12,
+                "fn": 39,
+                "tn": 325,
+                "accuracy_ovr": 0.8785714285714286,
+                "precision": 0.7857142857142857,
+                "recall": 0.5301204819277109,
+                "f1": 0.6330935251798562
+              },
+              {
+                "label": "SAME",
+                "support": 111,
+                "tp": 82,
+                "fp": 53,
+                "fn": 29,
+                "tn": 256,
+                "accuracy_ovr": 0.8047619047619048,
+                "precision": 0.6074074074074074,
+                "recall": 0.7387387387387387,
+                "f1": 0.6666666666666666
+              }
+            ]
+          },
+          "aroma": {
+            "accuracy": 0.6784313725490196,
+            "accuracy_including_missing": 0.7904761904761904,
+            "correct_count": 173,
+            "raw_correct_count": 332,
+            "support": 255,
+            "total_label_count": 420,
+            "gold_non_missing_count": 255,
+            "excluded_missing_match_count": 159,
+            "gold_missing_predicted_class_count": 6,
+            "true_positive_count": 173,
+            "false_positive_count": 58,
+            "false_negative_count": 82,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7489177489177489,
+            "recall_micro": 0.6784313725490196,
+            "f1_micro": 0.7119341563786008,
+            "precision_macro_class": 0.7823409669211197,
+            "recall_macro_class": 0.6614007954043305,
+            "f1_macro_class": 0.7102013934197395,
+            "precision_weighted": 0.7640107768298159,
+            "recall_weighted": 0.6784313725490196,
+            "f1_weighted": 0.71130251601823,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 62,
+                "tp": 40,
+                "fp": 10,
+                "fn": 22,
+                "tn": 348,
+                "accuracy_ovr": 0.9238095238095239,
+                "precision": 0.8,
+                "recall": 0.6451612903225806,
+                "f1": 0.7142857142857142
+              },
+              {
+                "label": "R2",
+                "support": 73,
+                "tp": 43,
+                "fp": 7,
+                "fn": 30,
+                "tn": 340,
+                "accuracy_ovr": 0.9119047619047619,
+                "precision": 0.86,
+                "recall": 0.589041095890411,
+                "f1": 0.6991869918699187
+              },
+              {
+                "label": "SAME",
+                "support": 120,
+                "tp": 90,
+                "fp": 41,
+                "fn": 30,
+                "tn": 259,
+                "accuracy_ovr": 0.830952380952381,
+                "precision": 0.6870229007633588,
+                "recall": 0.75,
+                "f1": 0.7171314741035857
+              }
+            ]
+          },
+          "palate": {
+            "accuracy": 0.5898876404494382,
+            "accuracy_including_missing": 0.7880952380952381,
+            "correct_count": 105,
+            "raw_correct_count": 331,
+            "support": 178,
+            "total_label_count": 420,
+            "gold_non_missing_count": 178,
+            "excluded_missing_match_count": 226,
+            "gold_missing_predicted_class_count": 16,
+            "true_positive_count": 105,
+            "false_positive_count": 65,
+            "false_negative_count": 73,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6176470588235294,
+            "recall_micro": 0.5898876404494382,
+            "f1_micro": 0.603448275862069,
+            "precision_macro_class": 0.6439656834393677,
+            "recall_macro_class": 0.5931621877153342,
+            "f1_macro_class": 0.6096788432448023,
+            "precision_weighted": 0.6401570044384947,
+            "recall_weighted": 0.5898876404494382,
+            "f1_weighted": 0.6058751570498098,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 55,
+                "tp": 38,
+                "fp": 14,
+                "fn": 17,
+                "tn": 351,
+                "accuracy_ovr": 0.9261904761904762,
+                "precision": 0.7307692307692307,
+                "recall": 0.6909090909090909,
+                "f1": 0.7102803738317757
+              },
+              {
+                "label": "R2",
+                "support": 61,
+                "tp": 30,
+                "fp": 12,
+                "fn": 31,
+                "tn": 347,
+                "accuracy_ovr": 0.8976190476190476,
+                "precision": 0.7142857142857143,
+                "recall": 0.4918032786885246,
+                "f1": 0.5825242718446602
+              },
+              {
+                "label": "SAME",
+                "support": 62,
+                "tp": 37,
+                "fp": 39,
+                "fn": 25,
+                "tn": 319,
+                "accuracy_ovr": 0.8476190476190476,
+                "precision": 0.4868421052631579,
+                "recall": 0.5967741935483871,
+                "f1": 0.5362318840579711
+              }
+            ]
+          },
+          "taste": {
+            "accuracy": 0.6958904109589041,
+            "accuracy_including_missing": 0.6928571428571428,
+            "correct_count": 254,
+            "raw_correct_count": 291,
+            "support": 365,
+            "total_label_count": 420,
+            "gold_non_missing_count": 365,
+            "excluded_missing_match_count": 37,
+            "gold_missing_predicted_class_count": 18,
+            "true_positive_count": 254,
+            "false_positive_count": 119,
+            "false_negative_count": 111,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6809651474530831,
+            "recall_micro": 0.6958904109589041,
+            "f1_micro": 0.6883468834688348,
+            "precision_macro_class": 0.6848520549659068,
+            "recall_macro_class": 0.6938923250398661,
+            "f1_macro_class": 0.6886295968635965,
+            "precision_weighted": 0.6881141639156767,
+            "recall_weighted": 0.6958904109589041,
+            "f1_weighted": 0.6912720491506079,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 122,
+                "tp": 91,
+                "fp": 33,
+                "fn": 31,
+                "tn": 265,
+                "accuracy_ovr": 0.8476190476190476,
+                "precision": 0.7338709677419355,
+                "recall": 0.7459016393442623,
+                "f1": 0.7398373983739837
+              },
+              {
+                "label": "R2",
+                "support": 126,
+                "tp": 94,
+                "fp": 25,
+                "fn": 32,
+                "tn": 269,
+                "accuracy_ovr": 0.8642857142857143,
+                "precision": 0.7899159663865546,
+                "recall": 0.746031746031746,
+                "f1": 0.7673469387755103
+              },
+              {
+                "label": "SAME",
+                "support": 117,
+                "tp": 69,
+                "fp": 61,
+                "fn": 48,
+                "tn": 242,
+                "accuracy_ovr": 0.7404761904761905,
+                "precision": 0.5307692307692308,
+                "recall": 0.5897435897435898,
+                "f1": 0.5587044534412956
+              }
+            ]
+          }
+        },
+        "pair_count": 420,
+        "pair_exact_match_accuracy": 0.3761904761904762,
+        "invalid_count": 0
+      },
+      "error_audit": {
+        "total_slots": 1680,
+        "total_errors": 395,
+        "invalid_slots": 0,
+        "same_vs_pref_total": 270,
+        "pref_to_same": 176,
+        "same_to_pref": 94,
+        "same_vs_pref_share": 0.6835,
+        "polarity_flips": 9,
+        "polarity_flip_share": 0.0228,
+        "missing_to_active_fp": 41,
+        "active_to_missing_fn": 75,
+        "per_class_f1": {
+          "R1": 0.7436,
+          "R2": 0.6918,
+          "SAME": 0.6304
+        },
+        "same_gap": 0.0873,
+        "per_aspect_f1": {
+          "appearance": 0.6974,
+          "aroma": 0.7102,
+          "palate": 0.6097,
+          "taste": 0.6886
+        },
+        "per_aspect_errors": {
+          "appearance": {
+            "errors": 89,
+            "same_vs_pref": 74,
+            "flips": 3,
+            "m_to_r": 1,
+            "r_to_m": 11
+          },
+          "aroma": {
+            "errors": 88,
+            "same_vs_pref": 50,
+            "flips": 2,
+            "m_to_r": 6,
+            "r_to_m": 30
+          },
+          "palate": {
+            "errors": 89,
+            "same_vs_pref": 48,
+            "flips": 1,
+            "m_to_r": 16,
+            "r_to_m": 24
+          },
+          "taste": {
+            "errors": 129,
+            "same_vs_pref": 98,
+            "flips": 3,
+            "m_to_r": 18,
+            "r_to_m": 10
+          }
+        },
+        "gold_distribution": {
+          "R1": 322,
+          "R2": 343,
+          "SAME": 410,
+          "MISSING": 605
+        },
+        "pred_distribution": {
+          "R1": 302,
+          "R2": 267,
+          "SAME": 472,
+          "MISSING": 639,
+          "INVALID": 0
+        }
+      },
+      "gold_label_ce": 0.1999833449961743,
+      "prediction_seconds": 535.0544900740006,
+      "pairs_per_second": 0.785,
+      "gpu_peak_allocated_gb": 2.988,
+      "gpu_peak_reserved_gb": 8.43,
+      "input_contains_teacher_evidence": false,
+      "auxiliary_head_executed": false
+    },
+    {
+      "split": "val",
+      "epoch": 3,
+      "metrics": {
+        "accuracy": 0.6641860465116279,
+        "accuracy_including_missing": 0.7613095238095238,
+        "correct_count": 714,
+        "raw_correct_count": 1279,
+        "support": 1075,
+        "total_label_count": 1680,
+        "gold_non_missing_count": 1075,
+        "excluded_missing_match_count": 565,
+        "gold_missing_predicted_class_count": 40,
+        "true_positive_count": 714,
+        "false_positive_count": 323,
+        "false_negative_count": 361,
+        "invalid_label_count": 0,
+        "precision_micro": 0.6885245901639344,
+        "recall_micro": 0.6641860465116279,
+        "f1_micro": 0.6761363636363636,
+        "precision_macro_class": 0.7039856409413064,
+        "recall_macro_class": 0.6668162008023933,
+        "f1_macro_class": 0.6838260227190155,
+        "precision_weighted": 0.6955527876177602,
+        "recall_weighted": 0.6641860465116279,
+        "f1_weighted": 0.6783705468414236,
+        "per_class": [
+          {
+            "label": "R1",
+            "support": 322,
+            "tp": 222,
+            "fp": 64,
+            "fn": 100,
+            "tn": 1294,
+            "accuracy_ovr": 0.9023809523809524,
+            "precision": 0.7762237762237763,
+            "recall": 0.6894409937888198,
+            "f1": 0.7302631578947367
+          },
+          {
+            "label": "R2",
+            "support": 343,
+            "tp": 233,
+            "fp": 80,
+            "fn": 110,
+            "tn": 1257,
+            "accuracy_ovr": 0.8869047619047619,
+            "precision": 0.744408945686901,
+            "recall": 0.6793002915451894,
+            "f1": 0.7103658536585364
+          },
+          {
+            "label": "SAME",
+            "support": 410,
+            "tp": 259,
+            "fp": 179,
+            "fn": 151,
+            "tn": 1091,
+            "accuracy_ovr": 0.8035714285714286,
+            "precision": 0.591324200913242,
+            "recall": 0.6317073170731707,
+            "f1": 0.6108490566037736
+          }
+        ],
+        "precision_macro_aspect": 0.6994142836613051,
+        "recall_macro_aspect": 0.6569244451264145,
+        "f1_macro_aspect": 0.6754198318505149,
+        "per_aspect": {
+          "appearance": {
+            "accuracy": 0.6823104693140795,
+            "accuracy_including_missing": 0.7904761904761904,
+            "correct_count": 189,
+            "raw_correct_count": 332,
+            "support": 277,
+            "total_label_count": 420,
+            "gold_non_missing_count": 277,
+            "excluded_missing_match_count": 143,
+            "gold_missing_predicted_class_count": 0,
+            "true_positive_count": 189,
+            "false_positive_count": 77,
+            "false_negative_count": 88,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7105263157894737,
+            "recall_micro": 0.6823104693140795,
+            "f1_micro": 0.6961325966850828,
+            "precision_macro_class": 0.7328080808080809,
+            "recall_macro_class": 0.6810304280183798,
+            "f1_macro_class": 0.7025762827057016,
+            "precision_weighted": 0.7210007657805492,
+            "recall_weighted": 0.6823104693140795,
+            "f1_weighted": 0.6975187033732767,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 83,
+                "tp": 63,
+                "fp": 12,
+                "fn": 20,
+                "tn": 325,
+                "accuracy_ovr": 0.9238095238095239,
+                "precision": 0.84,
+                "recall": 0.7590361445783133,
+                "f1": 0.7974683544303797
+              },
+              {
+                "label": "R2",
+                "support": 83,
+                "tp": 49,
+                "fp": 17,
+                "fn": 34,
+                "tn": 320,
+                "accuracy_ovr": 0.8785714285714286,
+                "precision": 0.7424242424242424,
+                "recall": 0.5903614457831325,
+                "f1": 0.6577181208053692
+              },
+              {
+                "label": "SAME",
+                "support": 111,
+                "tp": 77,
+                "fp": 48,
+                "fn": 34,
+                "tn": 261,
+                "accuracy_ovr": 0.8047619047619048,
+                "precision": 0.616,
+                "recall": 0.6936936936936937,
+                "f1": 0.6525423728813559
+              }
+            ]
+          },
+          "aroma": {
+            "accuracy": 0.6823529411764706,
+            "accuracy_including_missing": 0.7857142857142857,
+            "correct_count": 174,
+            "raw_correct_count": 330,
+            "support": 255,
+            "total_label_count": 420,
+            "gold_non_missing_count": 255,
+            "excluded_missing_match_count": 156,
+            "gold_missing_predicted_class_count": 9,
+            "true_positive_count": 174,
+            "false_positive_count": 60,
+            "false_negative_count": 81,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7435897435897436,
+            "recall_micro": 0.6823529411764706,
+            "f1_micro": 0.7116564417177913,
+            "precision_macro_class": 0.7564237816338656,
+            "recall_macro_class": 0.6750773309765797,
+            "f1_macro_class": 0.7119383312754977,
+            "precision_weighted": 0.7462849667496232,
+            "recall_weighted": 0.6823529411764706,
+            "f1_weighted": 0.71145341145713,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 62,
+                "tp": 38,
+                "fp": 11,
+                "fn": 24,
+                "tn": 347,
+                "accuracy_ovr": 0.9166666666666666,
+                "precision": 0.7755102040816326,
+                "recall": 0.6129032258064516,
+                "f1": 0.6846846846846848
+              },
+              {
+                "label": "R2",
+                "support": 73,
+                "tp": 52,
+                "fp": 14,
+                "fn": 21,
+                "tn": 333,
+                "accuracy_ovr": 0.9166666666666666,
+                "precision": 0.7878787878787878,
+                "recall": 0.7123287671232876,
+                "f1": 0.7482014388489209
+              },
+              {
+                "label": "SAME",
+                "support": 120,
+                "tp": 84,
+                "fp": 35,
+                "fn": 36,
+                "tn": 265,
+                "accuracy_ovr": 0.830952380952381,
+                "precision": 0.7058823529411765,
+                "recall": 0.7,
+                "f1": 0.7029288702928871
+              }
+            ]
+          },
+          "palate": {
+            "accuracy": 0.6067415730337079,
+            "accuracy_including_missing": 0.7904761904761904,
+            "correct_count": 108,
+            "raw_correct_count": 332,
+            "support": 178,
+            "total_label_count": 420,
+            "gold_non_missing_count": 178,
+            "excluded_missing_match_count": 224,
+            "gold_missing_predicted_class_count": 18,
+            "true_positive_count": 108,
+            "false_positive_count": 66,
+            "false_negative_count": 70,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6206896551724138,
+            "recall_micro": 0.6067415730337079,
+            "f1_micro": 0.6136363636363636,
+            "precision_macro_class": 0.6376122697383596,
+            "recall_macro_class": 0.6085396535422977,
+            "f1_macro_class": 0.6207005808836472,
+            "precision_weighted": 0.6335271901308571,
+            "recall_weighted": 0.6067415730337079,
+            "f1_weighted": 0.6177566063895223,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 55,
+                "tp": 36,
+                "fp": 13,
+                "fn": 19,
+                "tn": 352,
+                "accuracy_ovr": 0.9238095238095239,
+                "precision": 0.7346938775510204,
+                "recall": 0.6545454545454545,
+                "f1": 0.6923076923076923
+              },
+              {
+                "label": "R2",
+                "support": 61,
+                "tp": 37,
+                "fp": 17,
+                "fn": 24,
+                "tn": 342,
+                "accuracy_ovr": 0.9023809523809524,
+                "precision": 0.6851851851851852,
+                "recall": 0.6065573770491803,
+                "f1": 0.6434782608695653
+              },
+              {
+                "label": "SAME",
+                "support": 62,
+                "tp": 35,
+                "fp": 36,
+                "fn": 27,
+                "tn": 322,
+                "accuracy_ovr": 0.85,
+                "precision": 0.49295774647887325,
+                "recall": 0.5645161290322581,
+                "f1": 0.5263157894736842
+              }
+            ]
+          },
+          "taste": {
+            "accuracy": 0.6657534246575343,
+            "accuracy_including_missing": 0.6785714285714286,
+            "correct_count": 243,
+            "raw_correct_count": 285,
+            "support": 365,
+            "total_label_count": 420,
+            "gold_non_missing_count": 365,
+            "excluded_missing_match_count": 42,
+            "gold_missing_predicted_class_count": 13,
+            "true_positive_count": 243,
+            "false_positive_count": 120,
+            "false_negative_count": 122,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6694214876033058,
+            "recall_micro": 0.6657534246575343,
+            "f1_micro": 0.6675824175824177,
+            "precision_macro_class": 0.6708130024649143,
+            "recall_macro_class": 0.6630503679684008,
+            "f1_macro_class": 0.666464132537213,
+            "precision_weighted": 0.6738320802100122,
+            "recall_weighted": 0.6657534246575343,
+            "f1_weighted": 0.6693282878843559,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 122,
+                "tp": 85,
+                "fp": 28,
+                "fn": 37,
+                "tn": 270,
+                "accuracy_ovr": 0.8452380952380952,
+                "precision": 0.7522123893805309,
+                "recall": 0.6967213114754098,
+                "f1": 0.723404255319149
+              },
+              {
+                "label": "R2",
+                "support": 126,
+                "tp": 95,
+                "fp": 32,
+                "fn": 31,
+                "tn": 262,
+                "accuracy_ovr": 0.85,
+                "precision": 0.7480314960629921,
+                "recall": 0.753968253968254,
+                "f1": 0.7509881422924901
+              },
+              {
+                "label": "SAME",
+                "support": 117,
+                "tp": 63,
+                "fp": 60,
+                "fn": 54,
+                "tn": 243,
+                "accuracy_ovr": 0.7285714285714285,
+                "precision": 0.5121951219512195,
+                "recall": 0.5384615384615384,
+                "f1": 0.525
+              }
+            ]
+          }
+        },
+        "pair_count": 420,
+        "pair_exact_match_accuracy": 0.37857142857142856,
+        "invalid_count": 0
+      },
+      "error_audit": {
+        "total_slots": 1680,
+        "total_errors": 401,
+        "invalid_slots": 0,
+        "same_vs_pref_total": 275,
+        "pref_to_same": 162,
+        "same_to_pref": 113,
+        "same_vs_pref_share": 0.6858,
+        "polarity_flips": 8,
+        "polarity_flip_share": 0.02,
+        "missing_to_active_fp": 40,
+        "active_to_missing_fn": 78,
+        "per_class_f1": {
+          "R1": 0.7303,
+          "R2": 0.7104,
+          "SAME": 0.6108
+        },
+        "same_gap": 0.1096,
+        "per_aspect_f1": {
+          "appearance": 0.7026,
+          "aroma": 0.7119,
+          "palate": 0.6207,
+          "taste": 0.6665
+        },
+        "per_aspect_errors": {
+          "appearance": {
+            "errors": 88,
+            "same_vs_pref": 75,
+            "flips": 2,
+            "m_to_r": 0,
+            "r_to_m": 11
+          },
+          "aroma": {
+            "errors": 90,
+            "same_vs_pref": 49,
+            "flips": 2,
+            "m_to_r": 9,
+            "r_to_m": 30
+          },
+          "palate": {
+            "errors": 88,
+            "same_vs_pref": 47,
+            "flips": 1,
+            "m_to_r": 18,
+            "r_to_m": 22
+          },
+          "taste": {
+            "errors": 135,
+            "same_vs_pref": 104,
+            "flips": 3,
+            "m_to_r": 13,
+            "r_to_m": 15
+          }
+        },
+        "gold_distribution": {
+          "R1": 322,
+          "R2": 343,
+          "SAME": 410,
+          "MISSING": 605
+        },
+        "pred_distribution": {
+          "R1": 286,
+          "R2": 313,
+          "SAME": 438,
+          "MISSING": 643,
+          "INVALID": 0
+        }
+      },
+      "gold_label_ce": 0.22937305337434266,
+      "prediction_seconds": 532.1442530969998,
+      "pairs_per_second": 0.789,
+      "gpu_peak_allocated_gb": 2.988,
+      "gpu_peak_reserved_gb": 8.43,
+      "input_contains_teacher_evidence": false,
+      "auxiliary_head_executed": false
+    },
+    {
+      "split": "val",
+      "epoch": 4,
+      "metrics": {
+        "accuracy": 0.6706976744186046,
+        "accuracy_including_missing": 0.7642857142857142,
+        "correct_count": 721,
+        "raw_correct_count": 1284,
+        "support": 1075,
+        "total_label_count": 1680,
+        "gold_non_missing_count": 1075,
+        "excluded_missing_match_count": 563,
+        "gold_missing_predicted_class_count": 42,
+        "true_positive_count": 721,
+        "false_positive_count": 321,
+        "false_negative_count": 354,
+        "invalid_label_count": 0,
+        "precision_micro": 0.6919385796545106,
+        "recall_micro": 0.6706976744186046,
+        "f1_micro": 0.6811525743977326,
+        "precision_macro_class": 0.7100549194060651,
+        "recall_macro_class": 0.6725072577129625,
+        "f1_macro_class": 0.6891260473898604,
+        "precision_weighted": 0.701050683705639,
+        "recall_weighted": 0.6706976744186046,
+        "f1_weighted": 0.6838058800183552,
+        "per_class": [
+          {
+            "label": "R1",
+            "support": 322,
+            "tp": 222,
+            "fp": 57,
+            "fn": 100,
+            "tn": 1301,
+            "accuracy_ovr": 0.906547619047619,
+            "precision": 0.7956989247311828,
+            "recall": 0.6894409937888198,
+            "f1": 0.7387687188019967
+          },
+          {
+            "label": "R2",
+            "support": 343,
+            "tp": 233,
+            "fp": 81,
+            "fn": 110,
+            "tn": 1256,
+            "accuracy_ovr": 0.8863095238095238,
+            "precision": 0.7420382165605095,
+            "recall": 0.6793002915451894,
+            "f1": 0.7092846270928463
+          },
+          {
+            "label": "SAME",
+            "support": 410,
+            "tp": 266,
+            "fp": 183,
+            "fn": 144,
+            "tn": 1087,
+            "accuracy_ovr": 0.8053571428571429,
+            "precision": 0.5924276169265034,
+            "recall": 0.6487804878048781,
+            "f1": 0.6193247962747381
+          }
+        ],
+        "precision_macro_aspect": 0.7018162178434376,
+        "recall_macro_aspect": 0.6566923447262838,
+        "f1_macro_aspect": 0.6763077044212726,
+        "per_aspect": {
+          "appearance": {
+            "accuracy": 0.6714801444043321,
+            "accuracy_including_missing": 0.7833333333333333,
+            "correct_count": 186,
+            "raw_correct_count": 329,
+            "support": 277,
+            "total_label_count": 420,
+            "gold_non_missing_count": 277,
+            "excluded_missing_match_count": 143,
+            "gold_missing_predicted_class_count": 0,
+            "true_positive_count": 186,
+            "false_positive_count": 80,
+            "false_negative_count": 91,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6992481203007519,
+            "recall_micro": 0.6714801444043321,
+            "f1_micro": 0.6850828729281767,
+            "precision_macro_class": 0.7181681681681682,
+            "recall_macro_class": 0.673034480263396,
+            "f1_macro_class": 0.6933026884537056,
+            "precision_weighted": 0.7070657299899177,
+            "recall_weighted": 0.6714801444043321,
+            "f1_weighted": 0.6871095275160375,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 83,
+                "tp": 62,
+                "fp": 12,
+                "fn": 21,
+                "tn": 325,
+                "accuracy_ovr": 0.9214285714285714,
+                "precision": 0.8378378378378378,
+                "recall": 0.7469879518072289,
+                "f1": 0.7898089171974523
+              },
+              {
+                "label": "R2",
+                "support": 83,
+                "tp": 51,
+                "fp": 21,
+                "fn": 32,
+                "tn": 316,
+                "accuracy_ovr": 0.8738095238095238,
+                "precision": 0.7083333333333334,
+                "recall": 0.6144578313253012,
+                "f1": 0.6580645161290323
+              },
+              {
+                "label": "SAME",
+                "support": 111,
+                "tp": 73,
+                "fp": 47,
+                "fn": 38,
+                "tn": 262,
+                "accuracy_ovr": 0.7976190476190477,
+                "precision": 0.6083333333333333,
+                "recall": 0.6576576576576577,
+                "f1": 0.6320346320346321
+              }
+            ]
+          },
+          "aroma": {
+            "accuracy": 0.7058823529411765,
+            "accuracy_including_missing": 0.7976190476190477,
+            "correct_count": 180,
+            "raw_correct_count": 335,
+            "support": 255,
+            "total_label_count": 420,
+            "gold_non_missing_count": 255,
+            "excluded_missing_match_count": 155,
+            "gold_missing_predicted_class_count": 10,
+            "true_positive_count": 180,
+            "false_positive_count": 61,
+            "false_negative_count": 75,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7468879668049793,
+            "recall_micro": 0.7058823529411765,
+            "f1_micro": 0.7258064516129031,
+            "precision_macro_class": 0.7660302830809744,
+            "recall_macro_class": 0.6899555653753621,
+            "f1_macro_class": 0.7227467467467467,
+            "precision_weighted": 0.7534510578424918,
+            "recall_weighted": 0.7058823529411765,
+            "f1_weighted": 0.7253568862980628,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 62,
+                "tp": 38,
+                "fp": 11,
+                "fn": 24,
+                "tn": 347,
+                "accuracy_ovr": 0.9166666666666666,
+                "precision": 0.7755102040816326,
+                "recall": 0.6129032258064516,
+                "f1": 0.6846846846846848
+              },
+              {
+                "label": "R2",
+                "support": 73,
+                "tp": 51,
+                "fp": 11,
+                "fn": 22,
+                "tn": 336,
+                "accuracy_ovr": 0.9214285714285714,
+                "precision": 0.8225806451612904,
+                "recall": 0.6986301369863014,
+                "f1": 0.7555555555555556
+              },
+              {
+                "label": "SAME",
+                "support": 120,
+                "tp": 91,
+                "fp": 39,
+                "fn": 29,
+                "tn": 261,
+                "accuracy_ovr": 0.8380952380952381,
+                "precision": 0.7,
+                "recall": 0.7583333333333333,
+                "f1": 0.728
+              }
+            ]
+          },
+          "palate": {
+            "accuracy": 0.5674157303370787,
+            "accuracy_including_missing": 0.7833333333333333,
+            "correct_count": 101,
+            "raw_correct_count": 329,
+            "support": 178,
+            "total_label_count": 420,
+            "gold_non_missing_count": 178,
+            "excluded_missing_match_count": 228,
+            "gold_missing_predicted_class_count": 14,
+            "true_positive_count": 101,
+            "false_positive_count": 64,
+            "false_negative_count": 77,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6121212121212121,
+            "recall_micro": 0.5674157303370787,
+            "f1_micro": 0.5889212827988339,
+            "precision_macro_class": 0.6286180271687519,
+            "recall_macro_class": 0.569536720990978,
+            "f1_macro_class": 0.5963955108280428,
+            "precision_weighted": 0.6239542405883393,
+            "recall_weighted": 0.5674157303370787,
+            "f1_weighted": 0.5931079520562791,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 55,
+                "tp": 34,
+                "fp": 12,
+                "fn": 21,
+                "tn": 353,
+                "accuracy_ovr": 0.9214285714285714,
+                "precision": 0.7391304347826086,
+                "recall": 0.6181818181818182,
+                "f1": 0.6732673267326733
+              },
+              {
+                "label": "R2",
+                "support": 61,
+                "tp": 37,
+                "fp": 17,
+                "fn": 24,
+                "tn": 342,
+                "accuracy_ovr": 0.9023809523809524,
+                "precision": 0.6851851851851852,
+                "recall": 0.6065573770491803,
+                "f1": 0.6434782608695653
+              },
+              {
+                "label": "SAME",
+                "support": 62,
+                "tp": 30,
+                "fp": 35,
+                "fn": 32,
+                "tn": 323,
+                "accuracy_ovr": 0.8404761904761905,
+                "precision": 0.46153846153846156,
+                "recall": 0.4838709677419355,
+                "f1": 0.4724409448818898
+              }
+            ]
+          },
+          "taste": {
+            "accuracy": 0.6958904109589041,
+            "accuracy_including_missing": 0.6928571428571428,
+            "correct_count": 254,
+            "raw_correct_count": 291,
+            "support": 365,
+            "total_label_count": 420,
+            "gold_non_missing_count": 365,
+            "excluded_missing_match_count": 37,
+            "gold_missing_predicted_class_count": 18,
+            "true_positive_count": 254,
+            "false_positive_count": 116,
+            "false_negative_count": 111,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6864864864864865,
+            "recall_micro": 0.6958904109589041,
+            "f1_micro": 0.6911564625850339,
+            "precision_macro_class": 0.6944483929558557,
+            "recall_macro_class": 0.6942426122753992,
+            "f1_macro_class": 0.6927858716565957,
+            "precision_weighted": 0.6971662236761399,
+            "recall_weighted": 0.6958904109589041,
+            "f1_weighted": 0.6950006304493881,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 122,
+                "tp": 88,
+                "fp": 22,
+                "fn": 34,
+                "tn": 276,
+                "accuracy_ovr": 0.8666666666666667,
+                "precision": 0.8,
+                "recall": 0.7213114754098361,
+                "f1": 0.7586206896551724
+              },
+              {
+                "label": "R2",
+                "support": 126,
+                "tp": 94,
+                "fp": 32,
+                "fn": 32,
+                "tn": 262,
+                "accuracy_ovr": 0.8476190476190476,
+                "precision": 0.746031746031746,
+                "recall": 0.746031746031746,
+                "f1": 0.746031746031746
+              },
+              {
+                "label": "SAME",
+                "support": 117,
+                "tp": 72,
+                "fp": 62,
+                "fn": 45,
+                "tn": 241,
+                "accuracy_ovr": 0.7452380952380953,
+                "precision": 0.5373134328358209,
+                "recall": 0.6153846153846154,
+                "f1": 0.5737051792828686
+              }
+            ]
+          }
+        },
+        "pair_count": 420,
+        "pair_exact_match_accuracy": 0.3761904761904762,
+        "invalid_count": 0
+      },
+      "error_audit": {
+        "total_slots": 1680,
+        "total_errors": 396,
+        "invalid_slots": 0,
+        "same_vs_pref_total": 272,
+        "pref_to_same": 165,
+        "same_to_pref": 107,
+        "same_vs_pref_share": 0.6869,
+        "polarity_flips": 7,
+        "polarity_flip_share": 0.0177,
+        "missing_to_active_fp": 42,
+        "active_to_missing_fn": 75,
+        "per_class_f1": {
+          "R1": 0.7388,
+          "R2": 0.7093,
+          "SAME": 0.6193
+        },
+        "same_gap": 0.1048,
+        "per_aspect_f1": {
+          "appearance": 0.6933,
+          "aroma": 0.7227,
+          "palate": 0.5964,
+          "taste": 0.6928
+        },
+        "per_aspect_errors": {
+          "appearance": {
+            "errors": 91,
+            "same_vs_pref": 78,
+            "flips": 2,
+            "m_to_r": 0,
+            "r_to_m": 11
+          },
+          "aroma": {
+            "errors": 85,
+            "same_vs_pref": 50,
+            "flips": 1,
+            "m_to_r": 10,
+            "r_to_m": 24
+          },
+          "palate": {
+            "errors": 91,
+            "same_vs_pref": 49,
+            "flips": 1,
+            "m_to_r": 14,
+            "r_to_m": 27
+          },
+          "taste": {
+            "errors": 129,
+            "same_vs_pref": 95,
+            "flips": 3,
+            "m_to_r": 18,
+            "r_to_m": 13
+          }
+        },
+        "gold_distribution": {
+          "R1": 322,
+          "R2": 343,
+          "SAME": 410,
+          "MISSING": 605
+        },
+        "pred_distribution": {
+          "R1": 279,
+          "R2": 314,
+          "SAME": 449,
+          "MISSING": 638,
+          "INVALID": 0
+        }
+      },
+      "gold_label_ce": 0.2464185156190259,
+      "prediction_seconds": 537.8249208020006,
+      "pairs_per_second": 0.781,
+      "gpu_peak_allocated_gb": 2.988,
+      "gpu_peak_reserved_gb": 8.43,
+      "input_contains_teacher_evidence": false,
+      "auxiliary_head_executed": false
+    },
+    {
+      "split": "val",
+      "epoch": "soup",
+      "metrics": {
+        "accuracy": 0.6762790697674419,
+        "accuracy_including_missing": 0.7636904761904761,
+        "correct_count": 727,
+        "raw_correct_count": 1283,
+        "support": 1075,
+        "total_label_count": 1680,
+        "gold_non_missing_count": 1075,
+        "excluded_missing_match_count": 556,
+        "gold_missing_predicted_class_count": 49,
+        "true_positive_count": 727,
+        "false_positive_count": 324,
+        "false_negative_count": 348,
+        "invalid_label_count": 0,
+        "precision_micro": 0.6917221693625119,
+        "recall_micro": 0.6762790697674419,
+        "f1_micro": 0.6839134524929446,
+        "precision_macro_class": 0.7033505688331635,
+        "recall_macro_class": 0.6804966676869202,
+        "f1_macro_class": 0.6913397973859672,
+        "precision_weighted": 0.6955647652441993,
+        "recall_weighted": 0.6762790697674419,
+        "f1_weighted": 0.6853709369640489,
+        "per_class": [
+          {
+            "label": "R1",
+            "support": 322,
+            "tp": 231,
+            "fp": 67,
+            "fn": 91,
+            "tn": 1291,
+            "accuracy_ovr": 0.905952380952381,
+            "precision": 0.7751677852348994,
+            "recall": 0.717391304347826,
+            "f1": 0.7451612903225807
+          },
+          {
+            "label": "R2",
+            "support": 343,
+            "tp": 240,
+            "fp": 87,
+            "fn": 103,
+            "tn": 1250,
+            "accuracy_ovr": 0.8869047619047619,
+            "precision": 0.7339449541284404,
+            "recall": 0.6997084548104956,
+            "f1": 0.7164179104477612
+          },
+          {
+            "label": "SAME",
+            "support": 410,
+            "tp": 256,
+            "fp": 170,
+            "fn": 154,
+            "tn": 1100,
+            "accuracy_ovr": 0.8071428571428572,
+            "precision": 0.6009389671361502,
+            "recall": 0.624390243902439,
+            "f1": 0.6124401913875599
+          }
+        ],
+        "precision_macro_aspect": 0.6976244618585634,
+        "recall_macro_aspect": 0.6701043286236724,
+        "f1_macro_aspect": 0.6827330103410605,
+        "per_aspect": {
+          "appearance": {
+            "accuracy": 0.6931407942238267,
+            "accuracy_including_missing": 0.7976190476190477,
+            "correct_count": 192,
+            "raw_correct_count": 335,
+            "support": 277,
+            "total_label_count": 420,
+            "gold_non_missing_count": 277,
+            "excluded_missing_match_count": 143,
+            "gold_missing_predicted_class_count": 0,
+            "true_positive_count": 192,
+            "false_positive_count": 74,
+            "false_negative_count": 85,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7218045112781954,
+            "recall_micro": 0.6931407942238267,
+            "f1_micro": 0.7071823204419888,
+            "precision_macro_class": 0.7352561462182085,
+            "recall_macro_class": 0.6961178045515394,
+            "f1_macro_class": 0.7140406229980384,
+            "precision_weighted": 0.7254182287864662,
+            "recall_weighted": 0.6931407942238267,
+            "f1_weighted": 0.707767587488957,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 83,
+                "tp": 66,
+                "fp": 13,
+                "fn": 17,
+                "tn": 324,
+                "accuracy_ovr": 0.9285714285714286,
+                "precision": 0.8354430379746836,
+                "recall": 0.7951807228915663,
+                "f1": 0.8148148148148148
+              },
+              {
+                "label": "R2",
+                "support": 83,
+                "tp": 52,
+                "fp": 19,
+                "fn": 31,
+                "tn": 318,
+                "accuracy_ovr": 0.8809523809523809,
+                "precision": 0.7323943661971831,
+                "recall": 0.6265060240963856,
+                "f1": 0.6753246753246752
+              },
+              {
+                "label": "SAME",
+                "support": 111,
+                "tp": 74,
+                "fp": 42,
+                "fn": 37,
+                "tn": 267,
+                "accuracy_ovr": 0.8119047619047619,
+                "precision": 0.6379310344827587,
+                "recall": 0.6666666666666666,
+                "f1": 0.6519823788546255
+              }
+            ]
+          },
+          "aroma": {
+            "accuracy": 0.7019607843137254,
+            "accuracy_including_missing": 0.7928571428571428,
+            "correct_count": 179,
+            "raw_correct_count": 333,
+            "support": 255,
+            "total_label_count": 420,
+            "gold_non_missing_count": 255,
+            "excluded_missing_match_count": 154,
+            "gold_missing_predicted_class_count": 11,
+            "true_positive_count": 179,
+            "false_positive_count": 60,
+            "false_negative_count": 76,
+            "invalid_label_count": 0,
+            "precision_micro": 0.7489539748953975,
+            "recall_micro": 0.7019607843137254,
+            "f1_micro": 0.7246963562753036,
+            "precision_macro_class": 0.7588584255250922,
+            "recall_macro_class": 0.6985503510580843,
+            "f1_macro_class": 0.7269278503037996,
+            "precision_weighted": 0.7506257721943997,
+            "recall_weighted": 0.7019607843137254,
+            "f1_weighted": 0.7249109783947563,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 62,
+                "tp": 41,
+                "fp": 13,
+                "fn": 21,
+                "tn": 345,
+                "accuracy_ovr": 0.919047619047619,
+                "precision": 0.7592592592592593,
+                "recall": 0.6612903225806451,
+                "f1": 0.7068965517241378
+              },
+              {
+                "label": "R2",
+                "support": 73,
+                "tp": 53,
+                "fp": 13,
+                "fn": 20,
+                "tn": 334,
+                "accuracy_ovr": 0.9214285714285714,
+                "precision": 0.803030303030303,
+                "recall": 0.726027397260274,
+                "f1": 0.7625899280575539
+              },
+              {
+                "label": "SAME",
+                "support": 120,
+                "tp": 85,
+                "fp": 34,
+                "fn": 35,
+                "tn": 266,
+                "accuracy_ovr": 0.8357142857142857,
+                "precision": 0.7142857142857143,
+                "recall": 0.7083333333333334,
+                "f1": 0.7112970711297072
+              }
+            ]
+          },
+          "palate": {
+            "accuracy": 0.6067415730337079,
+            "accuracy_including_missing": 0.7904761904761904,
+            "correct_count": 108,
+            "raw_correct_count": 332,
+            "support": 178,
+            "total_label_count": 420,
+            "gold_non_missing_count": 178,
+            "excluded_missing_match_count": 224,
+            "gold_missing_predicted_class_count": 18,
+            "true_positive_count": 108,
+            "false_positive_count": 67,
+            "false_negative_count": 70,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6171428571428571,
+            "recall_micro": 0.6067415730337079,
+            "f1_micro": 0.6118980169971672,
+            "precision_macro_class": 0.6253853823145947,
+            "recall_macro_class": 0.608804063907184,
+            "f1_macro_class": 0.6166163191865168,
+            "precision_weighted": 0.6219243738102891,
+            "recall_weighted": 0.6067415730337079,
+            "f1_weighted": 0.6138722006791762,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 55,
+                "tp": 36,
+                "fp": 15,
+                "fn": 19,
+                "tn": 350,
+                "accuracy_ovr": 0.919047619047619,
+                "precision": 0.7058823529411765,
+                "recall": 0.6545454545454545,
+                "f1": 0.679245283018868
+              },
+              {
+                "label": "R2",
+                "support": 61,
+                "tp": 40,
+                "fp": 19,
+                "fn": 21,
+                "tn": 340,
+                "accuracy_ovr": 0.9047619047619048,
+                "precision": 0.6779661016949152,
+                "recall": 0.6557377049180327,
+                "f1": 0.6666666666666666
+              },
+              {
+                "label": "SAME",
+                "support": 62,
+                "tp": 32,
+                "fp": 33,
+                "fn": 30,
+                "tn": 325,
+                "accuracy_ovr": 0.85,
+                "precision": 0.49230769230769234,
+                "recall": 0.5161290322580645,
+                "f1": 0.5039370078740157
+              }
+            ]
+          },
+          "taste": {
+            "accuracy": 0.6794520547945205,
+            "accuracy_including_missing": 0.6738095238095239,
+            "correct_count": 248,
+            "raw_correct_count": 283,
+            "support": 365,
+            "total_label_count": 420,
+            "gold_non_missing_count": 365,
+            "excluded_missing_match_count": 35,
+            "gold_missing_predicted_class_count": 20,
+            "true_positive_count": 248,
+            "false_positive_count": 123,
+            "false_negative_count": 117,
+            "invalid_label_count": 0,
+            "precision_micro": 0.6684636118598383,
+            "recall_micro": 0.6794520547945205,
+            "f1_micro": 0.6739130434782609,
+            "precision_macro_class": 0.6709978933763586,
+            "recall_macro_class": 0.6769450949778818,
+            "f1_macro_class": 0.673347248875887,
+            "precision_weighted": 0.6737167870004406,
+            "recall_weighted": 0.6794520547945205,
+            "f1_weighted": 0.6759654641446928,
+            "per_class": [
+              {
+                "label": "R1",
+                "support": 122,
+                "tp": 88,
+                "fp": 26,
+                "fn": 34,
+                "tn": 272,
+                "accuracy_ovr": 0.8571428571428571,
+                "precision": 0.7719298245614035,
+                "recall": 0.7213114754098361,
+                "f1": 0.7457627118644067
+              },
+              {
+                "label": "R2",
+                "support": 126,
+                "tp": 95,
+                "fp": 36,
+                "fn": 31,
+                "tn": 258,
+                "accuracy_ovr": 0.8404761904761905,
+                "precision": 0.7251908396946565,
+                "recall": 0.753968253968254,
+                "f1": 0.7392996108949417
+              },
+              {
+                "label": "SAME",
+                "support": 117,
+                "tp": 65,
+                "fp": 61,
+                "fn": 52,
+                "tn": 242,
+                "accuracy_ovr": 0.7309523809523809,
+                "precision": 0.5158730158730159,
+                "recall": 0.5555555555555556,
+                "f1": 0.5349794238683128
+              }
+            ]
+          }
+        },
+        "pair_count": 420,
+        "pair_exact_match_accuracy": 0.3761904761904762,
+        "invalid_count": 0
+      },
+      "error_audit": {
+        "total_slots": 1680,
+        "total_errors": 397,
+        "invalid_slots": 0,
+        "same_vs_pref_total": 269,
+        "pref_to_same": 153,
+        "same_to_pref": 116,
+        "same_vs_pref_share": 0.6776,
+        "polarity_flips": 6,
+        "polarity_flip_share": 0.0151,
+        "missing_to_active_fp": 49,
+        "active_to_missing_fn": 73,
+        "per_class_f1": {
+          "R1": 0.7452,
+          "R2": 0.7164,
+          "SAME": 0.6124
+        },
+        "same_gap": 0.1184,
+        "per_aspect_f1": {
+          "appearance": 0.714,
+          "aroma": 0.7269,
+          "palate": 0.6166,
+          "taste": 0.6733
+        },
+        "per_aspect_errors": {
+          "appearance": {
+            "errors": 85,
+            "same_vs_pref": 72,
+            "flips": 2,
+            "m_to_r": 0,
+            "r_to_m": 11
+          },
+          "aroma": {
+            "errors": 87,
+            "same_vs_pref": 48,
+            "flips": 1,
+            "m_to_r": 11,
+            "r_to_m": 27
+          },
+          "palate": {
+            "errors": 88,
+            "same_vs_pref": 48,
+            "flips": 1,
+            "m_to_r": 18,
+            "r_to_m": 21
+          },
+          "taste": {
+            "errors": 137,
+            "same_vs_pref": 101,
+            "flips": 2,
+            "m_to_r": 20,
+            "r_to_m": 14
+          }
+        },
+        "gold_distribution": {
+          "R1": 322,
+          "R2": 343,
+          "SAME": 410,
+          "MISSING": 605
+        },
+        "pred_distribution": {
+          "R1": 298,
+          "R2": 327,
+          "SAME": 426,
+          "MISSING": 629,
+          "INVALID": 0
+        }
+      },
+      "gold_label_ce": 0.24002854317013042,
+      "prediction_seconds": 534.9322601600015,
+      "pairs_per_second": 0.785,
+      "gpu_peak_allocated_gb": 2.988,
+      "gpu_peak_reserved_gb": 8.43,
+      "input_contains_teacher_evidence": false,
+      "auxiliary_head_executed": false
+    }
+  ],
+  "soup_validation": {
+    "split": "val",
+    "epoch": "soup",
+    "metrics": {
+      "accuracy": 0.6762790697674419,
+      "accuracy_including_missing": 0.7636904761904761,
+      "correct_count": 727,
+      "raw_correct_count": 1283,
+      "support": 1075,
+      "total_label_count": 1680,
+      "gold_non_missing_count": 1075,
+      "excluded_missing_match_count": 556,
+      "gold_missing_predicted_class_count": 49,
+      "true_positive_count": 727,
+      "false_positive_count": 324,
+      "false_negative_count": 348,
+      "invalid_label_count": 0,
+      "precision_micro": 0.6917221693625119,
+      "recall_micro": 0.6762790697674419,
+      "f1_micro": 0.6839134524929446,
+      "precision_macro_class": 0.7033505688331635,
+      "recall_macro_class": 0.6804966676869202,
+      "f1_macro_class": 0.6913397973859672,
+      "precision_weighted": 0.6955647652441993,
+      "recall_weighted": 0.6762790697674419,
+      "f1_weighted": 0.6853709369640489,
+      "per_class": [
+        {
+          "label": "R1",
+          "support": 322,
+          "tp": 231,
+          "fp": 67,
+          "fn": 91,
+          "tn": 1291,
+          "accuracy_ovr": 0.905952380952381,
+          "precision": 0.7751677852348994,
+          "recall": 0.717391304347826,
+          "f1": 0.7451612903225807
+        },
+        {
+          "label": "R2",
+          "support": 343,
+          "tp": 240,
+          "fp": 87,
+          "fn": 103,
+          "tn": 1250,
+          "accuracy_ovr": 0.8869047619047619,
+          "precision": 0.7339449541284404,
+          "recall": 0.6997084548104956,
+          "f1": 0.7164179104477612
+        },
+        {
+          "label": "SAME",
+          "support": 410,
+          "tp": 256,
+          "fp": 170,
+          "fn": 154,
+          "tn": 1100,
+          "accuracy_ovr": 0.8071428571428572,
+          "precision": 0.6009389671361502,
+          "recall": 0.624390243902439,
+          "f1": 0.6124401913875599
+        }
+      ],
+      "precision_macro_aspect": 0.6976244618585634,
+      "recall_macro_aspect": 0.6701043286236724,
+      "f1_macro_aspect": 0.6827330103410605,
+      "per_aspect": {
+        "appearance": {
+          "accuracy": 0.6931407942238267,
+          "accuracy_including_missing": 0.7976190476190477,
+          "correct_count": 192,
+          "raw_correct_count": 335,
+          "support": 277,
+          "total_label_count": 420,
+          "gold_non_missing_count": 277,
+          "excluded_missing_match_count": 143,
+          "gold_missing_predicted_class_count": 0,
+          "true_positive_count": 192,
+          "false_positive_count": 74,
+          "false_negative_count": 85,
+          "invalid_label_count": 0,
+          "precision_micro": 0.7218045112781954,
+          "recall_micro": 0.6931407942238267,
+          "f1_micro": 0.7071823204419888,
+          "precision_macro_class": 0.7352561462182085,
+          "recall_macro_class": 0.6961178045515394,
+          "f1_macro_class": 0.7140406229980384,
+          "precision_weighted": 0.7254182287864662,
+          "recall_weighted": 0.6931407942238267,
+          "f1_weighted": 0.707767587488957,
+          "per_class": [
+            {
+              "label": "R1",
+              "support": 83,
+              "tp": 66,
+              "fp": 13,
+              "fn": 17,
+              "tn": 324,
+              "accuracy_ovr": 0.9285714285714286,
+              "precision": 0.8354430379746836,
+              "recall": 0.7951807228915663,
+              "f1": 0.8148148148148148
+            },
+            {
+              "label": "R2",
+              "support": 83,
+              "tp": 52,
+              "fp": 19,
+              "fn": 31,
+              "tn": 318,
+              "accuracy_ovr": 0.8809523809523809,
+              "precision": 0.7323943661971831,
+              "recall": 0.6265060240963856,
+              "f1": 0.6753246753246752
+            },
+            {
+              "label": "SAME",
+              "support": 111,
+              "tp": 74,
+              "fp": 42,
+              "fn": 37,
+              "tn": 267,
+              "accuracy_ovr": 0.8119047619047619,
+              "precision": 0.6379310344827587,
+              "recall": 0.6666666666666666,
+              "f1": 0.6519823788546255
+            }
+          ]
+        },
+        "aroma": {
+          "accuracy": 0.7019607843137254,
+          "accuracy_including_missing": 0.7928571428571428,
+          "correct_count": 179,
+          "raw_correct_count": 333,
+          "support": 255,
+          "total_label_count": 420,
+          "gold_non_missing_count": 255,
+          "excluded_missing_match_count": 154,
+          "gold_missing_predicted_class_count": 11,
+          "true_positive_count": 179,
+          "false_positive_count": 60,
+          "false_negative_count": 76,
+          "invalid_label_count": 0,
+          "precision_micro": 0.7489539748953975,
+          "recall_micro": 0.7019607843137254,
+          "f1_micro": 0.7246963562753036,
+          "precision_macro_class": 0.7588584255250922,
+          "recall_macro_class": 0.6985503510580843,
+          "f1_macro_class": 0.7269278503037996,
+          "precision_weighted": 0.7506257721943997,
+          "recall_weighted": 0.7019607843137254,
+          "f1_weighted": 0.7249109783947563,
+          "per_class": [
+            {
+              "label": "R1",
+              "support": 62,
+              "tp": 41,
+              "fp": 13,
+              "fn": 21,
+              "tn": 345,
+              "accuracy_ovr": 0.919047619047619,
+              "precision": 0.7592592592592593,
+              "recall": 0.6612903225806451,
+              "f1": 0.7068965517241378
+            },
+            {
+              "label": "R2",
+              "support": 73,
+              "tp": 53,
+              "fp": 13,
+              "fn": 20,
+              "tn": 334,
+              "accuracy_ovr": 0.9214285714285714,
+              "precision": 0.803030303030303,
+              "recall": 0.726027397260274,
+              "f1": 0.7625899280575539
+            },
+            {
+              "label": "SAME",
+              "support": 120,
+              "tp": 85,
+              "fp": 34,
+              "fn": 35,
+              "tn": 266,
+              "accuracy_ovr": 0.8357142857142857,
+              "precision": 0.7142857142857143,
+              "recall": 0.7083333333333334,
+              "f1": 0.7112970711297072
+            }
+          ]
+        },
+        "palate": {
+          "accuracy": 0.6067415730337079,
+          "accuracy_including_missing": 0.7904761904761904,
+          "correct_count": 108,
+          "raw_correct_count": 332,
+          "support": 178,
+          "total_label_count": 420,
+          "gold_non_missing_count": 178,
+          "excluded_missing_match_count": 224,
+          "gold_missing_predicted_class_count": 18,
+          "true_positive_count": 108,
+          "false_positive_count": 67,
+          "false_negative_count": 70,
+          "invalid_label_count": 0,
+          "precision_micro": 0.6171428571428571,
+          "recall_micro": 0.6067415730337079,
+          "f1_micro": 0.6118980169971672,
+          "precision_macro_class": 0.6253853823145947,
+          "recall_macro_class": 0.608804063907184,
+          "f1_macro_class": 0.6166163191865168,
+          "precision_weighted": 0.6219243738102891,
+          "recall_weighted": 0.6067415730337079,
+          "f1_weighted": 0.6138722006791762,
+          "per_class": [
+            {
+              "label": "R1",
+              "support": 55,
+              "tp": 36,
+              "fp": 15,
+              "fn": 19,
+              "tn": 350,
+              "accuracy_ovr": 0.919047619047619,
+              "precision": 0.7058823529411765,
+              "recall": 0.6545454545454545,
+              "f1": 0.679245283018868
+            },
+            {
+              "label": "R2",
+              "support": 61,
+              "tp": 40,
+              "fp": 19,
+              "fn": 21,
+              "tn": 340,
+              "accuracy_ovr": 0.9047619047619048,
+              "precision": 0.6779661016949152,
+              "recall": 0.6557377049180327,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "SAME",
+              "support": 62,
+              "tp": 32,
+              "fp": 33,
+              "fn": 30,
+              "tn": 325,
+              "accuracy_ovr": 0.85,
+              "precision": 0.49230769230769234,
+              "recall": 0.5161290322580645,
+              "f1": 0.5039370078740157
+            }
+          ]
+        },
+        "taste": {
+          "accuracy": 0.6794520547945205,
+          "accuracy_including_missing": 0.6738095238095239,
+          "correct_count": 248,
+          "raw_correct_count": 283,
+          "support": 365,
+          "total_label_count": 420,
+          "gold_non_missing_count": 365,
+          "excluded_missing_match_count": 35,
+          "gold_missing_predicted_class_count": 20,
+          "true_positive_count": 248,
+          "false_positive_count": 123,
+          "false_negative_count": 117,
+          "invalid_label_count": 0,
+          "precision_micro": 0.6684636118598383,
+          "recall_micro": 0.6794520547945205,
+          "f1_micro": 0.6739130434782609,
+          "precision_macro_class": 0.6709978933763586,
+          "recall_macro_class": 0.6769450949778818,
+          "f1_macro_class": 0.673347248875887,
+          "precision_weighted": 0.6737167870004406,
+          "recall_weighted": 0.6794520547945205,
+          "f1_weighted": 0.6759654641446928,
+          "per_class": [
+            {
+              "label": "R1",
+              "support": 122,
+              "tp": 88,
+              "fp": 26,
+              "fn": 34,
+              "tn": 272,
+              "accuracy_ovr": 0.8571428571428571,
+              "precision": 0.7719298245614035,
+              "recall": 0.7213114754098361,
+              "f1": 0.7457627118644067
+            },
+            {
+              "label": "R2",
+              "support": 126,
+              "tp": 95,
+              "fp": 36,
+              "fn": 31,
+              "tn": 258,
+              "accuracy_ovr": 0.8404761904761905,
+              "precision": 0.7251908396946565,
+              "recall": 0.753968253968254,
+              "f1": 0.7392996108949417
+            },
+            {
+              "label": "SAME",
+              "support": 117,
+              "tp": 65,
+              "fp": 61,
+              "fn": 52,
+              "tn": 242,
+              "accuracy_ovr": 0.7309523809523809,
+              "precision": 0.5158730158730159,
+              "recall": 0.5555555555555556,
+              "f1": 0.5349794238683128
+            }
+          ]
+        }
+      },
+      "pair_count": 420,
+      "pair_exact_match_accuracy": 0.3761904761904762,
+      "invalid_count": 0
+    },
+    "error_audit": {
+      "total_slots": 1680,
+      "total_errors": 397,
+      "invalid_slots": 0,
+      "same_vs_pref_total": 269,
+      "pref_to_same": 153,
+      "same_to_pref": 116,
+      "same_vs_pref_share": 0.6776,
+      "polarity_flips": 6,
+      "polarity_flip_share": 0.0151,
+      "missing_to_active_fp": 49,
+      "active_to_missing_fn": 73,
+      "per_class_f1": {
+        "R1": 0.7452,
+        "R2": 0.7164,
+        "SAME": 0.6124
+      },
+      "same_gap": 0.1184,
+      "per_aspect_f1": {
+        "appearance": 0.714,
+        "aroma": 0.7269,
+        "palate": 0.6166,
+        "taste": 0.6733
+      },
+      "per_aspect_errors": {
+        "appearance": {
+          "errors": 85,
+          "same_vs_pref": 72,
+          "flips": 2,
+          "m_to_r": 0,
+          "r_to_m": 11
+        },
+        "aroma": {
+          "errors": 87,
+          "same_vs_pref": 48,
+          "flips": 1,
+          "m_to_r": 11,
+          "r_to_m": 27
+        },
+        "palate": {
+          "errors": 88,
+          "same_vs_pref": 48,
+          "flips": 1,
+          "m_to_r": 18,
+          "r_to_m": 21
+        },
+        "taste": {
+          "errors": 137,
+          "same_vs_pref": 101,
+          "flips": 2,
+          "m_to_r": 20,
+          "r_to_m": 14
+        }
+      },
+      "gold_distribution": {
+        "R1": 322,
+        "R2": 343,
+        "SAME": 410,
+        "MISSING": 605
+      },
+      "pred_distribution": {
+        "R1": 298,
+        "R2": 327,
+        "SAME": 426,
+        "MISSING": 629,
+        "INVALID": 0
+      }
+    },
+    "gold_label_ce": 0.24002854317013042,
+    "prediction_seconds": 534.9322601600015,
+    "pairs_per_second": 0.785,
+    "gpu_peak_allocated_gb": 2.988,
+    "gpu_peak_reserved_gb": 8.43,
+    "input_contains_teacher_evidence": false,
+    "auxiliary_head_executed": false
+  },
+  "training_epochs": [
+    {
+      "positive_tokens": 90001.0,
+      "background_tokens": 1065486.0,
+      "positive_score_sum": 74037.92578125,
+      "background_score_sum": 198662.140625,
+      "predicted_positive_tokens": 219604.0,
+      "eligible_tokens": 1155487.0,
+      "recall_at_10pct_hits": 60321.0,
+      "recall_at_10pct_positives": 90001.0,
+      "selected_at_10pct_tokens": 119609.0,
+      "positive_tokens_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "background_tokens_by_aspect": [
+        289878.0,
+        251673.0,
+        201334.0,
+        322601.0
+      ],
+      "positive_score_sum_by_aspect": [
+        20756.44140625,
+        15610.9462890625,
+        10150.55615234375,
+        27519.9814453125
+      ],
+      "background_score_sum_by_aspect": [
+        41090.08984375,
+        39381.8046875,
+        39911.001953125,
+        78279.2421875
+      ],
+      "recall_at_10pct_hits_by_aspect": [
+        18056.0,
+        14056.0,
+        9116.0,
+        19093.0
+      ],
+      "recall_at_10pct_positives_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "valid_groups": 9223.0,
+      "guided_pairs": 1636.0,
+      "coverage_by_side_aspect": [
+        [
+          1251.0,
+          1040.0,
+          804.0,
+          1498.0
+        ],
+        [
+          1241.0,
+          1035.0,
+          848.0,
+          1506.0
+        ]
+      ],
+      "positive_pair_sum": 98.22490310668945,
+      "background_pair_sum": 1842.07861328125,
+      "mass_pair_sum": 592.0813293457031,
+      "label_sum": 896.8248901367188,
+      "evidence_sum": 462.9929504394531,
+      "localization_sum": 430.4530944824219,
+      "evidence_contribution_sum": 462.9929504394531,
+      "localization_contribution_sum": 43.045310974121094,
+      "objective_sum": 1423.6531982421875,
+      "original_pairs": 3320.0,
+      "selected_pairs": 1660.0,
+      "task_sequences": 5492.0,
+      "label_tokens": 48262.0,
+      "evidence_tokens": 186511.0,
+      "bridge_sum": 138.5998764038086,
+      "bridge_contribution_sum": 20.789981842041016,
+      "bridge_pairs": 512.0,
+      "epoch": 1,
+      "global_step": 415,
+      "optimizer_steps": 415,
+      "attempted_updates": 415,
+      "successful_optimizer_updates": 415,
+      "successful_optimizer_steps": 415,
+      "scaler_skipped_updates": 0,
+      "last_lr": 0.00011599378881987576,
+      "gold_exposures": 3320,
+      "unique_pairs": 3320,
+      "missing_pairs": 0,
+      "duplicate_pair_exposures": 0,
+      "train_seconds": 3270.385713266,
+      "pairs_per_second": 1.015,
+      "gpu_peak_allocated_gb": 4.027,
+      "gpu_peak_reserved_gb": 7.814,
+      "gpu_peak_by_rank": {
+        "0": {
+          "allocated_gb": 3.865,
+          "reserved_gb": 7.734
+        },
+        "1": {
+          "allocated_gb": 4.027,
+          "reserved_gb": 7.814
+        }
+      },
+      "label_ce": 0.270127978956843,
+      "evidence_generation_ce": 0.1394557079636907,
+      "evidence_generation_ce_per_selected": 0.2789114159273814,
+      "localization_loss": 0.12965454653084996,
+      "localization_loss_per_guided": 0.2631131384366882,
+      "positive_bce": 0.029585814188761883,
+      "background_bce": 0.5548429558076055,
+      "softmax_mass_loss": 0.17833774980292263,
+      "positive_score": 0.8226344794085622,
+      "background_score": 0.18645213604402122,
+      "positive_score_by_aspect": {
+        "appearance": 0.8613703534153629,
+        "aroma": 0.8406540812634625,
+        "palate": 0.8016550428323922,
+        "taste": 0.7937235073059673
+      },
+      "background_score_by_aspect": {
+        "appearance": 0.1417495975677699,
+        "aroma": 0.15648005422711217,
+        "palate": 0.19823279700957117,
+        "taste": 0.24265033954482473
+      },
+      "score_separation_by_aspect": {
+        "appearance": 0.7196207558475931,
+        "aroma": 0.6841740270363503,
+        "palate": 0.603422245822821,
+        "taste": 0.5510731677611426
+      },
+      "teacher_token_recall_at_10pct_by_aspect": {
+        "appearance": 0.7493048927252355,
+        "aroma": 0.7569197630586968,
+        "palate": 0.7199494550623914,
+        "taste": 0.55067489616982
+      },
+      "predicted_token_fraction_at_05": 0.190053198348402,
+      "teacher_token_recall_at_10pct": 0.6702258863790402,
+      "teacher_token_precision_at_10pct": 0.5043182369219708,
+      "score_separation": 0.6361823433645409,
+      "metric_interpretation": "Weak Teacher-mask agreement on train; NOT evidence ground-truth accuracy. Prior-calibrated BCE + within-review softmax mass loss; read score separation and ranking at fixed coverage."
+    },
+    {
+      "positive_tokens": 90001.0,
+      "background_tokens": 1065486.0,
+      "positive_score_sum": 79417.02734375,
+      "background_score_sum": 124059.6484375,
+      "predicted_positive_tokens": 177691.0,
+      "eligible_tokens": 1155487.0,
+      "recall_at_10pct_hits": 66430.0,
+      "recall_at_10pct_positives": 90001.0,
+      "selected_at_10pct_tokens": 119609.0,
+      "positive_tokens_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "background_tokens_by_aspect": [
+        289878.0,
+        251673.0,
+        201334.0,
+        322601.0
+      ],
+      "positive_score_sum_by_aspect": [
+        21947.8974609375,
+        17007.4140625,
+        11121.0927734375,
+        29340.623046875
+      ],
+      "background_score_sum_by_aspect": [
+        22925.40234375,
+        21208.115234375,
+        24337.2451171875,
+        55588.888671875
+      ],
+      "recall_at_10pct_hits_by_aspect": [
+        19439.0,
+        15471.0,
+        10162.0,
+        21358.0
+      ],
+      "recall_at_10pct_positives_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "valid_groups": 9223.0,
+      "guided_pairs": 1636.0,
+      "coverage_by_side_aspect": [
+        [
+          1257.0,
+          1045.0,
+          837.0,
+          1502.0
+        ],
+        [
+          1235.0,
+          1030.0,
+          815.0,
+          1502.0
+        ]
+      ],
+      "positive_pair_sum": 66.29693603515625,
+      "background_pair_sum": 1254.064697265625,
+      "mass_pair_sum": 122.56658172607422,
+      "label_sum": 447.69468688964844,
+      "evidence_sum": 143.47657012939453,
+      "localization_sum": 222.34505462646484,
+      "evidence_contribution_sum": 143.47657012939453,
+      "localization_contribution_sum": 22.234505653381348,
+      "objective_sum": 623.8831787109375,
+      "original_pairs": 3320.0,
+      "selected_pairs": 1660.0,
+      "task_sequences": 5492.0,
+      "label_tokens": 48262.0,
+      "evidence_tokens": 186510.0,
+      "bridge_sum": 69.84940338134766,
+      "bridge_contribution_sum": 10.477411270141602,
+      "bridge_pairs": 512.0,
+      "epoch": 2,
+      "global_step": 830,
+      "optimizer_steps": 415,
+      "attempted_updates": 415,
+      "successful_optimizer_updates": 415,
+      "successful_optimizer_steps": 415,
+      "scaler_skipped_updates": 0,
+      "last_lr": 7.732919254658384e-05,
+      "gold_exposures": 3320,
+      "unique_pairs": 3320,
+      "missing_pairs": 0,
+      "duplicate_pair_exposures": 0,
+      "train_seconds": 3252.926809566,
+      "pairs_per_second": 1.021,
+      "gpu_peak_allocated_gb": 4.06,
+      "gpu_peak_reserved_gb": 8.43,
+      "gpu_peak_by_rank": {
+        "0": {
+          "allocated_gb": 3.865,
+          "reserved_gb": 8.43
+        },
+        "1": {
+          "allocated_gb": 4.06,
+          "reserved_gb": 7.814
+        }
+      },
+      "label_ce": 0.1348477972559182,
+      "evidence_generation_ce": 0.043215834376323654,
+      "evidence_generation_ce_per_selected": 0.08643166875264731,
+      "localization_loss": 0.06697140199592315,
+      "localization_loss_per_guided": 0.13590773510175114,
+      "positive_bce": 0.019968956637095255,
+      "background_bce": 0.3777303305016943,
+      "softmax_mass_loss": 0.03691764509821513,
+      "positive_score": 0.882401610468217,
+      "background_score": 0.11643479917849694,
+      "positive_score_by_aspect": {
+        "appearance": 0.9108145188586754,
+        "aroma": 0.9158542844641896,
+        "palate": 0.8783045943324514,
+        "taste": 0.8462339365157764
+      },
+      "background_score_by_aspect": {
+        "appearance": 0.07908638235309337,
+        "aroma": 0.08426853589528872,
+        "palate": 0.12087995627756613,
+        "taste": 0.17231468182638926
+      },
+      "score_separation_by_aspect": {
+        "appearance": 0.831728136505582,
+        "aroma": 0.8315857485689009,
+        "palate": 0.7574246380548854,
+        "taste": 0.6739192546893871
+      },
+      "teacher_token_recall_at_10pct_by_aspect": {
+        "appearance": 0.8066979292028054,
+        "aroma": 0.8331179321486268,
+        "palate": 0.802558837466435,
+        "taste": 0.6160013844023996
+      },
+      "predicted_token_fraction_at_05": 0.15378018099727647,
+      "teacher_token_recall_at_10pct": 0.738102909967667,
+      "teacher_token_precision_at_10pct": 0.5553929888219113,
+      "score_separation": 0.76596681128972,
+      "metric_interpretation": "Weak Teacher-mask agreement on train; NOT evidence ground-truth accuracy. Prior-calibrated BCE + within-review softmax mass loss; read score separation and ranking at fixed coverage."
+    },
+    {
+      "positive_tokens": 90001.0,
+      "background_tokens": 1065486.0,
+      "positive_score_sum": 80225.26953125,
+      "background_score_sum": 109511.69140625,
+      "predicted_positive_tokens": 170651.0,
+      "eligible_tokens": 1155487.0,
+      "recall_at_10pct_hits": 67351.0,
+      "recall_at_10pct_positives": 90001.0,
+      "selected_at_10pct_tokens": 119609.0,
+      "positive_tokens_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "background_tokens_by_aspect": [
+        289878.0,
+        251673.0,
+        201334.0,
+        322601.0
+      ],
+      "positive_score_sum_by_aspect": [
+        22184.546875,
+        17159.1875,
+        11260.01123046875,
+        29621.525390625
+      ],
+      "background_score_sum_by_aspect": [
+        20984.2861328125,
+        18077.0078125,
+        20853.501953125,
+        49596.89453125
+      ],
+      "recall_at_10pct_hits_by_aspect": [
+        19607.0,
+        15682.0,
+        10329.0,
+        21733.0
+      ],
+      "recall_at_10pct_positives_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "valid_groups": 9223.0,
+      "guided_pairs": 1636.0,
+      "coverage_by_side_aspect": [
+        [
+          1221.0,
+          1033.0,
+          844.0,
+          1507.0
+        ],
+        [
+          1271.0,
+          1042.0,
+          808.0,
+          1497.0
+        ]
+      ],
+      "positive_pair_sum": 54.749725341796875,
+      "background_pair_sum": 1113.8101806640625,
+      "mass_pair_sum": 75.25905990600586,
+      "label_sum": 306.78271484375,
+      "evidence_sum": 66.29745483398438,
+      "localization_sum": 184.94551849365234,
+      "evidence_contribution_sum": 66.29745483398438,
+      "localization_contribution_sum": 18.494552612304688,
+      "objective_sum": 398.57334899902344,
+      "original_pairs": 3320.0,
+      "selected_pairs": 1660.0,
+      "task_sequences": 5492.0,
+      "label_tokens": 48262.0,
+      "evidence_tokens": 186519.0,
+      "bridge_sum": 46.657419204711914,
+      "bridge_contribution_sum": 6.998613119125366,
+      "bridge_pairs": 512.0,
+      "epoch": 3,
+      "global_step": 1245,
+      "optimizer_steps": 415,
+      "attempted_updates": 415,
+      "successful_optimizer_updates": 415,
+      "successful_optimizer_steps": 415,
+      "scaler_skipped_updates": 0,
+      "last_lr": 3.866459627329192e-05,
+      "gold_exposures": 3320,
+      "unique_pairs": 3320,
+      "missing_pairs": 0,
+      "duplicate_pair_exposures": 0,
+      "train_seconds": 3249.6520249629993,
+      "pairs_per_second": 1.022,
+      "gpu_peak_allocated_gb": 4.069,
+      "gpu_peak_reserved_gb": 8.43,
+      "gpu_peak_by_rank": {
+        "0": {
+          "allocated_gb": 3.895,
+          "reserved_gb": 8.43
+        },
+        "1": {
+          "allocated_gb": 4.069,
+          "reserved_gb": 7.814
+        }
+      },
+      "label_ce": 0.0924044321818524,
+      "evidence_generation_ce": 0.019969112901802522,
+      "evidence_generation_ce_per_selected": 0.039938225803605044,
+      "localization_loss": 0.05570648147399167,
+      "localization_loss_per_guided": 0.11304738294233029,
+      "positive_bce": 0.01649088112704725,
+      "background_bce": 0.3354849941759224,
+      "softmax_mass_loss": 0.022668391537953574,
+      "positive_score": 0.8913819794363396,
+      "background_score": 0.10278097638659729,
+      "positive_score_by_aspect": {
+        "appearance": 0.9206352191144126,
+        "aroma": 0.9240273290253096,
+        "palate": 0.889275882993899,
+        "taste": 0.854335642323056
+      },
+      "background_score_by_aspect": {
+        "appearance": 0.07239006110436977,
+        "aroma": 0.0718273625398831,
+        "palate": 0.10357665348686759,
+        "taste": 0.15374067201047115
+      },
+      "score_separation_by_aspect": {
+        "appearance": 0.8482451580100429,
+        "aroma": 0.8521999664854265,
+        "palate": 0.7856992295070314,
+        "taste": 0.7005949703125849
+      },
+      "teacher_token_recall_at_10pct_by_aspect": {
+        "appearance": 0.8136697514213388,
+        "aroma": 0.8444803446418955,
+        "palate": 0.8157479071236772,
+        "taste": 0.6268170281495155
+      },
+      "predicted_token_fraction_at_05": 0.14768751184565468,
+      "teacher_token_recall_at_10pct": 0.74833612959856,
+      "teacher_token_precision_at_10pct": 0.5630930782800625,
+      "score_separation": 0.7886010030497422,
+      "metric_interpretation": "Weak Teacher-mask agreement on train; NOT evidence ground-truth accuracy. Prior-calibrated BCE + within-review softmax mass loss; read score separation and ranking at fixed coverage."
+    },
+    {
+      "positive_tokens": 90001.0,
+      "background_tokens": 1065486.0,
+      "positive_score_sum": 80441.55859375,
+      "background_score_sum": 101839.859375,
+      "predicted_positive_tokens": 166689.0,
+      "eligible_tokens": 1155487.0,
+      "recall_at_10pct_hits": 67887.0,
+      "recall_at_10pct_positives": 90001.0,
+      "selected_at_10pct_tokens": 119609.0,
+      "positive_tokens_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "background_tokens_by_aspect": [
+        289878.0,
+        251673.0,
+        201334.0,
+        322601.0
+      ],
+      "positive_score_sum_by_aspect": [
+        22233.705078125,
+        17204.8134765625,
+        11310.3603515625,
+        29692.6806640625
+      ],
+      "background_score_sum_by_aspect": [
+        19662.6279296875,
+        16299.88916015625,
+        19186.8076171875,
+        46690.53515625
+      ],
+      "recall_at_10pct_hits_by_aspect": [
+        19713.0,
+        15732.0,
+        10437.0,
+        22005.0
+      ],
+      "recall_at_10pct_positives_by_aspect": [
+        24097.0,
+        18570.0,
+        12662.0,
+        34672.0
+      ],
+      "valid_groups": 9223.0,
+      "guided_pairs": 1636.0,
+      "coverage_by_side_aspect": [
+        [
+          1254.0,
+          1048.0,
+          830.0,
+          1495.0
+        ],
+        [
+          1238.0,
+          1027.0,
+          822.0,
+          1509.0
+        ]
+      ],
+      "positive_pair_sum": 48.86026954650879,
+      "background_pair_sum": 1017.7266845703125,
+      "mass_pair_sum": 54.930288314819336,
+      "label_sum": 207.483154296875,
+      "evidence_sum": 30.884584426879883,
+      "localization_sum": 164.36550903320312,
+      "evidence_contribution_sum": 30.884584426879883,
+      "localization_contribution_sum": 16.436551094055176,
+      "objective_sum": 259.8690948486328,
+      "original_pairs": 3320.0,
+      "selected_pairs": 1660.0,
+      "task_sequences": 5492.0,
+      "label_tokens": 48262.0,
+      "evidence_tokens": 186512.0,
+      "bridge_sum": 33.765403747558594,
+      "bridge_contribution_sum": 5.0648109912872314,
+      "bridge_pairs": 512.0,
+      "epoch": 4,
+      "global_step": 1660,
+      "optimizer_steps": 415,
+      "attempted_updates": 415,
+      "successful_optimizer_updates": 415,
+      "successful_optimizer_steps": 415,
+      "scaler_skipped_updates": 0,
+      "last_lr": 0.0,
+      "gold_exposures": 3320,
+      "unique_pairs": 3320,
+      "missing_pairs": 0,
+      "duplicate_pair_exposures": 0,
+      "train_seconds": 3273.9402722660016,
+      "pairs_per_second": 1.014,
+      "gpu_peak_allocated_gb": 4.092,
+      "gpu_peak_reserved_gb": 8.43,
+      "gpu_peak_by_rank": {
+        "0": {
+          "allocated_gb": 3.817,
+          "reserved_gb": 8.43
+        },
+        "1": {
+          "allocated_gb": 4.092,
+          "reserved_gb": 7.814
+        }
+      },
+      "label_ce": 0.06249492599303464,
+      "evidence_generation_ce": 0.009302585670746953,
+      "evidence_generation_ce_per_selected": 0.018605171341493906,
+      "localization_loss": 0.04950768344373588,
+      "localization_loss_per_guided": 0.10046791505697013,
+      "positive_bce": 0.014716948658586984,
+      "background_bce": 0.3065441820994917,
+      "softmax_mass_loss": 0.01654526756470462,
+      "positive_score": 0.8937851645398385,
+      "background_score": 0.09558066401154028,
+      "positive_score_by_aspect": {
+        "appearance": 0.9226752325237582,
+        "aroma": 0.9264843013765482,
+        "palate": 0.8932522785944164,
+        "taste": 0.8563878825583324
+      },
+      "background_score_by_aspect": {
+        "appearance": 0.06783070094897681,
+        "aroma": 0.06476614162089796,
+        "palate": 0.09529839777279298,
+        "taste": 0.14473152642505757
+      },
+      "score_separation_by_aspect": {
+        "appearance": 0.8548445315747814,
+        "aroma": 0.8617181597556502,
+        "palate": 0.7979538808216233,
+        "taste": 0.7116563561332748
+      },
+      "teacher_token_recall_at_10pct_by_aspect": {
+        "appearance": 0.8180686392496991,
+        "aroma": 0.847172859450727,
+        "palate": 0.8242773653451272,
+        "taste": 0.6346619750807568
+      },
+      "predicted_token_fraction_at_05": 0.14425865457594936,
+      "teacher_token_recall_at_10pct": 0.7542916189820114,
+      "teacher_token_precision_at_10pct": 0.5675743464120593,
+      "score_separation": 0.7982045005282982,
+      "metric_interpretation": "Weak Teacher-mask agreement on train; NOT evidence ground-truth accuracy. Prior-calibrated BCE + within-review softmax mass loss; read score separation and ranking at fixed coverage."
+    }
+  ],
+  "training_seconds": 15723.969760871,
+  "token_coverage": {
+    "actual_guided_pairs": 1636,
+    "actual_guided_groups": 9223,
+    "valid_groups_by_side_aspect": [
+      [
+        1234,
+        1037,
+        818,
+        1479
+      ],
+      [
+        1258,
+        1038,
+        834,
+        1525
+      ]
+    ],
+    "ignore_reasons": {
+      "pair_not_selected": 13280,
+      "no_selected_source_span_NOT_a_negative": 3321,
+      "gold_k5_mentioned_teacher_false_none": 653,
+      "whole_review_aspect_ignored: chunk_2:multiple_source_occurrences": 13,
+      "whole_review_aspect_ignored: chunk_1:multiple_source_occurrences": 37,
+      "whole_review_aspect_ignored: chunk_0:multiple_source_occurrences": 33
+    },
+    "gold_pairs": 3320,
+    "selected_pairs": 1660,
+    "evidence_generation_sequences": 1660
+  },
+  "selected_pairs": 1660,
+  "status": "complete"
+}

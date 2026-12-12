@@ -8,7 +8,7 @@ def load_student(adapter=None,train=False):
     tok=AutoTokenizer.from_pretrained(STUDENT_MODEL,use_fast=True)
     if tok.pad_token is None:tok.pad_token=tok.eos_token
     if adapter:reference_identity(adapter)
-    dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    dtype=torch.bfloat16 if (torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 and torch.cuda.is_bf16_supported()) else torch.float16
     quant=(BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type='nf4',
             bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=dtype) if QUANT_4BIT else None)
     model=AutoModelForCausalLM.from_pretrained(STUDENT_MODEL,quantization_config=quant,
@@ -34,6 +34,10 @@ def label_example(row):
 def format_evidence(supervision):
     return '\n'.join(f'{a}: Review 1: {supervision[a]["review_1"]} | Review 2: {supervision[a]["review_2"]}' for a in ASPECTS)
 
+def format_bridge_evidence(supervision):
+    return '\n'.join(f'{a}: Review 1: {"[unquoted]" if supervision[a]["review_1"]=="NONE" else supervision[a]["review_1"]} | '
+                     f'Review 2: {"[unquoted]" if supervision[a]["review_2"]=="NONE" else supervision[a]["review_2"]}' for a in ASPECTS)
+
 
 def swap_label_row(row):
     result=dict(row)
@@ -49,6 +53,169 @@ def make_record(row,task,system,user,target,priority=None,orientation='original'
     return {'source_id':row['id'],'sample_hash':row['sample_hash'],'task':task,
             'priority':priority,'orientation':orientation,'task_scale':scale,
             'example':[system,user,target]}
+
+
+def balanced_evidence_ids(rows, candidates, quota, seed, max_gap=0.03, allow_smaller_quota=True):
+    import hashlib
+    import json
+    import math
+    import random
+    import numpy as np
+    from scipy.optimize import Bounds, LinearConstraint, milp
+    import scipy
+
+    aspects = ('appearance', 'aroma', 'palate', 'taste')
+    labels = ('R1', 'R2', 'SAME', 'MISSING')
+    if not 0 <= max_gap <= 1 or type(quota) is not int or quota < 0:
+        raise ValueError('Invalid balance tolerance/quota.')
+    by_id = {r['id']: r for r in rows}
+    if len(by_id) != len(rows) or not set(candidates).issubset(by_id):
+        raise ValueError('Duplicate train IDs or unknown Teacher IDs.')
+    ids = sorted(candidates)
+    if any(candidates[i]['priority'] not in {'high', 'low'} for i in ids):
+        raise ValueError('Unknown Teacher priority.')
+    gold = {i: dict(part.split('=', 1) for part in r['gold'].split()) for i, r in by_id.items()}
+    if any(set(gold[i]) != set(aspects) or any(v not in labels for v in gold[i].values()) for i in gold):
+        raise ValueError('Expected four semantic Gold labels.')
+    n = len(rows)
+    cells = [(a, label) for a in aspects for label in labels]
+    totals = np.array([sum(gold[i][a] == label for i in by_id) for a, label in cells])
+    matrix = np.array([[gold[i][a] == label for i in ids] for a, label in cells], dtype=float)
+    if not ids:
+        matrix = np.zeros((16, 0), dtype=float)
+
+    def distribution(selected):
+        selected = set(selected)
+        result = []
+        for (aspect, label), total in zip(cells, totals):
+            count = sum(gold[i][aspect] == label for i in selected)
+            with_rate = count / len(selected) if selected else None
+            without_rate = (int(total) - count) / (n - len(selected)) if n > len(selected) else None
+            result.append({'aspect': aspect, 'label': label, 'all_count': int(total),
+                           'with_evidence_count': count, 'without_evidence_count': int(total) - count,
+                           'with_evidence_fraction': with_rate, 'without_evidence_fraction': without_rate,
+                           'absolute_gap': abs(with_rate - without_rate)
+                           if with_rate is not None and without_rate is not None else None})
+        return result
+
+    # Reference reproduces old high-first policy, for an honest before/after audit.
+    rng = random.Random(seed)
+    high = [i for i in ids if candidates[i]['priority'] == 'high']
+    low = [i for i in ids if candidates[i]['priority'] == 'low']
+    rng.shuffle(high)
+    rng.shuffle(low)
+    requested = min(quota, n, len(ids))
+    before = distribution((high + low)[:requested])
+    if requested == 0 or requested == n:
+        selected = ids[:requested]
+        status = 'no_two_nonempty_groups'
+        attempts = []
+    else:
+        # One low example costs more than all tie-break terms combined. Quality is
+        # preferred *subject to* the marginal constraints, not ahead of balance.
+        rng = random.Random(seed)
+        costs = np.array([(n + 1 if candidates[i]['priority'] == 'low' else 0) + rng.random()
+                          for i in ids])
+        available = matrix.sum(axis=1)
+        selected = None
+        attempts = []
+        k = requested
+        while k > 0:
+            center = totals * k / n
+            # Exact bounds for |s/k - (total-s)/(n-k)| <= max_gap.
+            slack = max_gap * k * (n - k) / n
+            lower = np.maximum(0, np.ceil(center - slack - 1e-9))
+            upper = np.minimum(available, np.floor(center + slack + 1e-9))
+            impossible = bool(np.any(lower > upper) or np.any(lower > available))
+            if impossible:
+                attempts.append({'quota': k, 'status': 'marginal_capacity_infeasible'})
+            else:
+                constraint = LinearConstraint(np.vstack([np.ones(len(ids)), matrix]),
+                                              np.r_[k, lower], np.r_[k, upper])
+                result = milp(costs, integrality=np.ones(len(ids)), bounds=Bounds(0, 1),
+                              constraints=constraint,
+                              options={'presolve': True, 'mip_rel_gap': 0.0, 'node_limit': 2000})
+                attempts.append({'quota': k, 'status': int(result.status), 'message': result.message})
+                # Accept an integral feasible incumbent even if quality minimization
+                # reaches its deterministic node budget. Validate all constraints.
+                if result.x is not None and np.max(np.abs(result.x - np.rint(result.x))) < 1e-6:
+                    chosen = [i for i, x in zip(ids, result.x) if x > 0.5]
+                    measured = distribution(chosen)
+                    if len(chosen) == k and max(r['absolute_gap'] for r in measured) <= max_gap + 1e-9:
+                        selected = chosen
+                        status = 'optimal_quality_within_tolerance' if result.success else 'feasible_node_budget'
+                        break
+                elif result.status != 2:
+                    raise ValueError('Balance solver found no feasible incumbent; do not silently change quota: '
+                                     + result.message)
+            if not allow_smaller_quota:
+                raise ValueError(f'Evidence quota {requested} cannot satisfy max_gap={max_gap}; '
+                                 'add compatible valid Teacher data or explicitly allow a smaller quota.')
+            # Capacity checks are cheap: retain the largest quota passing those.
+            # If joint constraints fail, shrink deterministically by 5%; no claim
+            # that the resulting quota is the mathematically largest feasible one.
+            k = k - 1 if impossible else max(0, math.floor(k * .95))
+        if selected is None:
+            raise ValueError('No nonempty balanced evidence subset; more compatible Teacher data required.')
+    after = distribution(selected)
+    valid_gaps = [r['absolute_gap'] for r in after if r['absolute_gap'] is not None]
+    if valid_gaps and max(valid_gaps) > max_gap + 1e-9:
+        raise AssertionError('Selected evidence composition exceeds tolerance.')
+    audit = {'policy': 'four_aspect_gold_marginals_v1', 'seed': seed, 'scipy_version': scipy.__version__,
+             'requested_quota': quota, 'available_candidates': len(ids), 'selected_quota': len(selected),
+             'quota_reduced': len(selected) < min(quota, n), 'max_gap_allowed': max_gap,
+             'max_gap_before': max((r['absolute_gap'] or 0) for r in before),
+             'max_gap_after': max(valid_gaps, default=None), 'status': status,
+             'quality_preference': 'minimize_low_subject_to_balance',
+             'attempt_count': len(attempts), 'solver_attempts': [a for a in attempts if isinstance(a['status'], int)],
+             'before': before, 'after': after,
+             'selected_ids_sha256': hashlib.sha256(json.dumps(sorted(selected)).encode()).hexdigest()}
+    return sorted(selected), audit
+
+def balanced_evidence_mix(labels, high_rationales, low_rationales, label_fraction, seed, rows):
+    """V6.1: unique evidence IDs, balanced against source pairs without evidence."""
+    if not 0 < label_fraction <= 1:
+        raise ValueError('LABEL_FRACTION phải trong (0, 1].')
+    entries={}
+    for priority,pool in (('high',high_rationales),('low',low_rationales)):
+        for row_id,example in pool:
+            if row_id in entries:raise ValueError(f'Duplicate Teacher auxiliary ID: {row_id}')
+            entries[row_id]=(priority,example)
+    if len(labels)!=len(rows):
+        raise ValueError('Balanced V6.1 requires one main Gold example per source pair.')
+    desired=round(len(labels)*(1-label_fraction)/label_fraction)
+    balance_cfg=globals().get('EVIDENCE_BALANCE',{'max_gap':0.05,'allow_smaller_quota':False})
+    allow_smaller=balance_cfg['allow_smaller_quota']
+    if not allow_smaller and desired>len(entries):
+        raise ValueError(f'Cần {desired} unique Teacher pairs nhưng chỉ có {len(entries)} hợp lệ. '
+                         'Tăng LABEL_FRACTION hoặc cho phép giảm quota; không lặp evidence pair.')
+    candidates={row_id:{'priority':priority} for row_id,(priority,_) in entries.items()}
+    selection_seed=globals().get('SELECTION_SEED',seed)
+    selected_ids,audit=balanced_evidence_ids(rows,candidates,desired,selection_seed,
+        max_gap=balance_cfg['max_gap'],allow_smaller_quota=allow_smaller)
+    audit['quota_reduced']=len(selected_ids)<desired
+    if not allow_smaller and len(selected_ids)!=desired:
+        raise ValueError(f'Balanced evidence quota mismatch: {len(selected_ids)} != {desired}')
+    assert len(selected_ids)==len(set(selected_ids))
+    high_ids=[i for i in selected_ids if entries[i][0]=='high']
+    low_ids=[i for i in selected_ids if entries[i][0]=='low']
+    mixed=list(labels)+[entries[i][1] for i in selected_ids]
+    random.Random(seed).shuffle(mixed)
+    info={'priority_policy':'balanced_high_preference_v1','target_auxiliary':desired,
+        'available_high':len(high_rationales),'available_low':len(low_rationales),
+        'selected_high_slots':len(high_ids),'selected_low_slots':len(low_ids),
+        'selected_high_unique':len(high_ids),'selected_low_unique':len(low_ids),
+        'repeated_slots_after_all_unique_exhausted':0,
+        'selected_high_ids':high_ids,'selected_low_ids':low_ids,
+        'label_examples':len(labels),'total_examples':len(mixed),
+        'actual_label_fraction':len(labels)/len(mixed) if mixed else 1.0,
+        'evidence_balance_settings':dict(balance_cfg),'evidence_balance':audit}
+    print('V6.1 BALANCED TEACHER MIX:',{key:value for key,value in info.items()
+          if key not in {'selected_high_ids','selected_low_ids','evidence_balance'}})
+    print('EVIDENCE BALANCE:',{key:audit[key] for key in
+          ('requested_quota','selected_quota','max_gap_before','max_gap_after','status')})
+    print(pd.DataFrame(audit['after']).to_string(index=False))
+    return mixed,info
 
 
 def build_training_records(supervision,tok):
@@ -71,9 +238,13 @@ def build_training_records(supervision,tok):
             ex=list(rationale_example(row,item['supervision']));task='evidence'
         record=make_record(row,task,*ex,priority=item['priority'])
         (high if item['priority']=='high' else low).append(record)
-    # Reuse the existing, deterministic high-before-low quota policy.
-    mixed,info=sample_mix(records,[(r['source_id'],r) for r in high],
-                         [(r['source_id'],r) for r in low],LABEL_FRACTION,SEED)
+    # Only V6.1 changes selection; V4/V5/V6 retain their existing high-first mix.
+    if STUDENT_VERSION=='6.1':
+        mixed,info=balanced_evidence_mix(records,[(r['source_id'],r) for r in high],
+            [(r['source_id'],r) for r in low],LABEL_FRACTION,SEED,rows)
+    else:
+        mixed,info=sample_mix(records,[(r['source_id'],r) for r in high],
+                             [(r['source_id'],r) for r in low],LABEL_FRACTION,SEED)
     # Quota repetition can reuse a source record: every occurrence needs its own slot identity.
     records=[dict(record) for record in mixed]
     bridge_info={'mode':BRIDGE['mode'],'requested_pairs':BRIDGE['pairs'],'selected_ids':[],
@@ -86,7 +257,7 @@ def build_training_records(supervision,tok):
             if len(bridge_info['selected_ids'])>=BRIDGE['pairs']:break
             row=by_id[item['source_id']]
             evidence_user=('[BRIDGE]\n'+row['input']+'\n\nTeacher evidence:\n'+
-                           format_evidence(supervision[row['id']]['supervision'])+'\n\n'+LABEL_INSTRUCTION)
+                           format_bridge_evidence(supervision[row['id']]['supervision'])+'\n\n'+LABEL_INSTRUCTION)
             replay_user='[BRIDGE]\n'+row['input']+'\n\n'+LABEL_INSTRUCTION
             # Both arms use the same eligible IDs; never drop main Gold examples.
             try:
@@ -247,7 +418,7 @@ def score_records(tok,records,encoded):
         ref_tok=AutoTokenizer.from_pretrained(REFERENCE_CHECKPOINT_PATH,use_fast=True)
         if ref_tok.get_vocab()!=tok.get_vocab():raise ValueError('Reference checkpoint tokenizer khác Student.')
         del ref_tok
-    key=signature({'model':STUDENT_MODEL,'reference':ref_id,'quant_4bit':QUANT_4BIT,
+    key=signature({'seed':SEED,'reproducibility_policy':'seed_cpu_cuda_deterministic_warn_v1','model':STUDENT_MODEL,'reference':ref_id,'quant_4bit':QUANT_4BIT,
                    'tokenizer':signature(tok.get_vocab()),'policy':'base_minus_reference_nll_v1',
                    'versions':{p:version(p) for p in ('transformers','peft','bitsandbytes') if p!='bitsandbytes' or QUANT_4BIT},
                    'examples':[(records[i]['slot_id'],encoded[i]['input_ids'],encoded[i]['labels'],encoded[i]['lexical_mask']) for i in aux]})
@@ -382,6 +553,9 @@ def paired_control_spec(records,encoded,context):
         'label_weight':LABEL_TOKEN_WEIGHT,'aux_weight':AUX_TOKEN_WEIGHT,
         'curriculum':CURRICULUM,'difficulty_fingerprint':context['curriculum_source']['fingerprint'],
         'cleaning':CLEANING,'budget':{k:v for k,v in context['budget'].items() if k not in ('bridge','replay')}}
+    if 'evidence_balance' in context['mix']:
+        spec['evidence_selection']={key:context['mix'][key] for key in
+            ('priority_policy','evidence_balance_settings','evidence_balance')}
     return {'applicable':True,'arm':BRIDGE['mode'],'fingerprint':signature(spec),'shared':spec,
             'allowed_differences':['supplied Teacher evidence in extra inputs','bridge/replay task name']}
 
@@ -461,6 +635,14 @@ def curriculum_order(items,epoch,seed,strength,block):
     return order,padding
 
 
+try:
+    from accelerate.data_loader import BatchSamplerShard
+    if not hasattr(BatchSamplerShard, 'sampler'):
+        BatchSamplerShard.sampler = property(lambda self: getattr(self.batch_sampler, 'sampler', None))
+except ImportError:
+    pass
+
+
 class CurriculumSampler(torch.utils.data.Sampler):
     def __init__(self,items,seed,epochs,folder):
         self.items=items;self.seed=seed;self.epochs=epochs;self.epoch=0;self.folder=Path(folder)
@@ -496,8 +678,11 @@ class ResponseCollator:
 
 def enhanced_loss(logits,labels,groups,keep,is_combined,scales,strategy,section_enabled,alpha,label_weight,aux_weight,task_ids=None):
     targets=labels[...,1:];groups=groups[...,1:];keep=keep[...,1:]
-    ce=torch.nn.functional.cross_entropy(logits[...,:-1,:].float().reshape(-1,logits.size(-1)),
-        targets.reshape(-1),ignore_index=-100,reduction='none').view_as(targets)
+    token_rows,token_cols=targets.ne(-100).nonzero(as_tuple=True)
+    token_ce=torch.nn.functional.cross_entropy(
+        logits[token_rows,token_cols,:].float(),targets[token_rows,token_cols],reduction='none')
+    ce=token_ce.new_zeros(targets.shape)
+    ce[token_rows,token_cols]=token_ce
     active=targets.ne(-100);y=(groups==1)&active;e=(groups==2)&active
     # Coefficients use original groups, never the cleaned token count.
     ny=y.sum(1);ne=e.sum(1)
