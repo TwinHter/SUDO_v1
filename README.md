@@ -1,78 +1,35 @@
 # SUDO
 
-Code và kết quả được chia theo bốn hướng:
+Phương pháp đang chốt: **V3.9 Best Student Label-First** cho so sánh hai reviews theo
+appearance/aroma/palate/taste. Target semantic First/Second/Same/Missing,
+pw0.9/p_w0.5, TrainSwap OFF, Lockstep Sym-TTA ON.
 
-```text
-SUDO/
-├── aspect-wise/  # Dự đoán riêng từng aspect, multi-task, diagnostics
-├── wup-wordnet/  # Enrichment bằng WordNet/Wu–Palmer
-├── baseline/     # No-enrichment, RAIT cũ và mô hình dataset gốc
-├── distillation/ # Teacher → rationale JSONL → Student
-├── data/         # Dữ liệu dùng chung
-└── research/     # Paper và bản thảo
-```
+## Bắt đầu
 
-## Chọn pipeline
-
-| Hướng | Tài liệu và notebook |
+| Nhu cầu | Tài liệu |
 |---|---|
-| Aspect-wise | [README](aspect-wise/README.md), [multi-task](aspect-wise/notebooks/llm-sudo-aspect-wise-multi-task.ipynb) |
-| WUP/WordNet | [README](wup-wordnet/README.md), [28-06-full](wup-wordnet/notebooks/phuoc/28-06-full.ipynb) |
-| Baseline | [README](baseline/README.md), [no-enrichment](baseline/notebooks/phuoc/25-06-no-enrichment.ipynb) |
-| Distillation | [Danh sách notebook](distillation/experiments/README.md), [hướng dẫn train](distillation/docs/GUIDE_TRAINING.md) |
+| Chuyển context cho AI agent khác | [Bộ bàn giao agent_handoff](agent_handoff/README.md) |
+| Prompt tiếp quản để copy | [START_PROMPT](agent_handoff/START_PROMPT.md) |
+| Notebook Main/GoldOnly | [Best Student](distillation/experiments/training/best_student/README_ABLATIONS.md) |
+| Sáu run đang chuẩn bị | [Wave9 Run35–40](distillation/experiments/training/best_student/wave9_6_ablation_runs/README.md) |
+| Kết quả và leaderboard | [Summary](distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md) |
+| Checkpoint và cách khôi phục | [Drive index](distillation/docs/DRIVE_COLAB_INDEX.md) |
+| Source, builders và nhánh distillation khác | [Experiments](distillation/experiments/README.md) |
 
-Teacher JSONL và kết quả Student được quản lý tại `distillation/results/`; tra [danh mục kết quả](distillation/results/README.md) để chọn đúng version/contract.
+## Source và artifact
 
-## Nguyên tắc phân loại
+`distillation/experiments/resources/` chứa module và builders dùng chung;
+`distillation/experiments/training/best_student/` chứa notebook Main và các wave.
+Gold data và Teacher corpus lấy từ datasets Kaggle ghi trong settings; preprocessing
+code/documentation còn ở `data/`. Không đưa checkpoint/datasets/credentials vào Git.
+Metrics và báo cáo nằm trong `distillation/results/`; predictions và dump chi tiết
+được giữ local. Quy tắc repo ở [AGENTS.md](AGENTS.md), workflow ở `.agents/`.
+Không chạy tests tự động; chỉ chạy khi người dùng yêu cầu rõ ràng.
 
-- Aspect-wise: input gồm aspect cần dự đoán; chứa notebook single-label/multi-task, script inference và kết quả aspect multi-task.
-- WUP/WordNet: có pipeline enrichment đưa evidence WordNet/Wu–Palmer vào prompt. Gồm các phiên bản của Phước và RAIT enrichment.
-- Baseline: notebook không dùng WUP evidence trong prompt, RAIT/multi-aspect cũ và các mô hình FastText/SVM/XGBoost/BART/T5 từ dataset nguồn.
-- Distillation: giữ nguyên pipeline Teacher/Student hiện tại cùng docs, tools, tests và kết quả.
+## Các hướng đã nghỉ
 
-Hai bản `25-06-no-enrichment` vẫn có helper và tính WUP trong preprocessing, nhưng prompt trả về không dùng definitions/enrichment; chúng được đặt ở baseline theo input thực tế. Đây là sắp xếp file, không thay đổi code hay kết quả.
-
-## Dữ liệu dùng chung
-
-- [Dataset nguồn](data/sudo/README.md): `data/sudo/data/reviews/`, `sentences/`, guideline và code chuẩn bị dữ liệu.
-- `data/aspect_reviews/`: ba CSV aspect-wise.
-- `data/retrieval_context/`: context train/val/test của implement cũ.
-- `research/papers/`, `research/manuscripts/`: tài liệu nghiên cứu và bản thảo.
-
-Chạy script local từ root SUDO hoặc sửa đường dẫn trong settings. Đường dẫn `/kaggle/input/...` giữ nguyên.
-
-## Các đường dẫn đã đổi
-
-| Nguồn trước khi sắp xếp | Vị trí hiện tại |
-|---|---|
-| `own-code/distill/` | `distillation/` |
-| Notebook aspect-wise trong `own-code/hist/` | `aspect-wise/notebooks/` |
-| RAIT enrichment trong `own-code/hist/` | `wup-wordnet/notebooks/rait/` |
-| RAIT/early notebook khác trong `own-code/hist/` | `baseline/notebooks/` |
-| Notebook Phước có WUP enrichment | `wup-wordnet/notebooks/phuoc/` |
-| Hai notebook Phước no-enrichment | `baseline/notebooks/phuoc/` |
-| `evidence result/` | `aspect-wise/results/legacy_aspect_multitask/` |
-| Feature/LM baseline trong dataset | `baseline/original/` |
-| Dataset CSV và guideline | `data/sudo/data/` |
-
-## Dọn file
-
-Tài liệu distillation đã gom theo chủ đề: hướng dẫn train, Teacher, Student và prompt review trong `distillation/experiments/`; kế hoạch nghiên cứu và lịch sử V1 trong `distillation/docs/`. Các notebook reviewer trùng byte và `archive/misc/` ngoài dự án đã được xoá theo xác nhận. Notebook Legacy, dữ liệu, kết quả, checkpoint và ZIP reviewer được giữ lại.
-
-Các skill dành riêng cho SUDO nằm trong [`.agents/skills/`](.agents/skills/), gồm download/phân tích kết quả Kaggle, cấu hình training và dọn workspace. Skill riêng cho project này được lưu tại đây, không cài vào thư mục skill dùng chung của tài khoản.
-
-## Kiểm tra CPU
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s distillation/tests -v
-```
-
-## Bản đưa lên GitHub
-
-- Main hiện tại: [Best Student](distillation/experiments/training/best_student/README_ABLATIONS.md).
-- Sáu run tiếp theo: [Wave9](distillation/experiments/training/best_student/wave9_6_ablation_runs/README.md).
-- Kết quả: [bảng tổng hợp](distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md).
-- Checkpoint và cách khôi phục: [Drive index](distillation/docs/DRIVE_COLAB_INDEX.md).
-
-Git giữ source, notebook không có output mới, tài liệu và metadata/metrics cần thiết.
-Dataset, credentials, checkpoint, predictions và các dump tạm được ignore.
+Aspect-wise, WUP/WordNet, baseline ngoài distillation và RAG đã chuyển thành
+**local-only/ignored**, giữ bản trên máy nhưng bỏ tracking. Baseline V3.1 New trong
+Best Student và kết quả lịch sử vẫn giữ trên Git.
+[Danh mục và cách khôi phục từ commit lịch sử](agent_handoff/RETIRED_IMPLEMENTATIONS.md).
+Các guide/report cũ mô tả nghiên cứu trước đây, không tự trở thành TODO mới.

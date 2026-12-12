@@ -1,5 +1,11 @@
 # SUDO distillation experiments
 
+> **Tiếp quản / phạm vi hiện tại:** đọc [agent_handoff](../../agent_handoff/README.md).
+> Aspect-wise/WUP/baseline ngoài và source RAG đã local-only/ignored;
+> các link RAG trong phần lịch sử có thể không có ở fresh clone. Tra
+> [archive index](../../agent_handoff/RETIRED_IMPLEMENTATIONS.md) để khôi phục source.
+
+
 **Cấu hình chốt 12/12:** [Main V3.9](training/best_student/SUDO_V3_9_BestStudent_Full_Kaggle.ipynb),
 [Wave9: sáu notebook đang chuẩn bị](training/best_student/wave9_6_ablation_runs/README.md).
 Target First/Second/Same/Missing, pw0.9/p_w0.5, TrainSwap OFF, Sym-TTA ON.

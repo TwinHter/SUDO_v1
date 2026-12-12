@@ -1,5 +1,18 @@
 # Repository Agent Instructions
 
+## Current Method and Portable Handoff — 2026-12-12
+
+Read `agent_handoff/README.md`, then `BRAIN.md`, `CONTEXT.md`, and `state.json`
+before using older Gemini/Bridge/RAG handoffs. Main is V3.9 Best Student:
+semantic First/Second/Same/Missing, pw0.9/p_w0.5, TrainSwap OFF, Sym-TTA ON.
+Wave9 Run35–40 is prepared, not GPU-verified or completed. Preserve this distinction.
+
+Aspect-wise, WUP/WordNet, classic `baseline/`, and dedicated RAG implementations
+are retired/local-only; see `agent_handoff/RETIRED_FILES.json` for exact paths and
+Git recovery references. Keep V3.1 New in Best Student, shared modules, parent
+notebooks, results and historical comparison reports. Do not reactivate retired
+branches or rebuild historical waves just because an old guide describes them.
+
 ## Context Compaction — Main Agent and All Subagents
 - Target compaction at **70% of the usable context window consumed** (30% remaining), using runtime context telemetry when available. Do not confuse cumulative/billed tokens with active context usage or invent a percentage when telemetry is unavailable.
 - At that threshold, use the host's supported compaction mechanism when exposed. First preserve a concise continuation summary: objective, latest user decisions, constraints/permissions, completed and pending work, relevant files/functions, key evidence, unresolved findings, verification actually performed, active tool/session references, and the next concrete action. Exclude secrets and raw data dumps.
@@ -17,7 +30,7 @@
 - `distillation/tools/` & `tools/web_oracle/` — CLI utilities (Kaggle download, Track 1 data packing, Web Oracle batch/eval).
 - `distillation/tests/` — CPU `unittest` suite (run only on explicit user request).
 - `data/` — Shared datasets (`sudo/`, `aspect_reviews/`, `retrieval_context/`).
-- `aspect-wise/`, `wup-wordnet/`, `baseline/`, `research/` — Parallel pipelines and papers/manuscripts.
+- `aspect-wise/`, `wup-wordnet/`, `baseline/` — Retired local-only implementations; not included in a fresh working tree. `research/` holds manuscripts/papers.
 - `.agents/skills/` & `.agents/agents/` — Project-local skills (`sudo-kaggle-results`, `sudo-training-settings`, `sudo-workspace-maintenance`) and custom subagents.
 
 ## Subagents (`.agents/agents/`)

@@ -260,3 +260,19 @@ credentials/
 
 # Generated slide exports stay with local reports/Drive.
 /distillation/results/**/*.pptx
+
+# Retired research implementations (keep local, restore source from Git history).
+# Exact source paths and recovery commit: agent_handoff/RETIRED_FILES.json
+/aspect-wise/
+/wup-wordnet/
+/baseline/
+/data/retrieval_context/
+/distillation/experiments/training/student_v5/
+/distillation/experiments/training/student_v3/SUDO_Student_Rationale_V3_4.ipynb
+/distillation/experiments/training/student_v3/SUDO_Student_Rationale_V3_5.ipynb
+/distillation/experiments/training/student_v3/SUDO_Student_CompactRAG_V3_6.ipynb
+/distillation/experiments/resources/build_rag_*.py
+/distillation/experiments/resources/rag_*.py
+/distillation/experiments/resources/compact_rag_v36_training.py
+/distillation/experiments/resources/sudo-rag-*.json
+/distillation/docs/IMPROVEMENT_DIRECTIONS_AND_RAG_NOTES.md

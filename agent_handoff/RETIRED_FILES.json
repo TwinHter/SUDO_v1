@@ -1,0 +1,450 @@
+{
+  "schema": "sudo-retired-implementations-v1",
+  "date": "2026-12-12",
+  "source_commit": "78a36a9bcd5bb77f0b0cbca3920694a6b4deec65",
+  "action": "remove_from_git_index_keep_local_files",
+  "ignore_patterns": [
+    "/aspect-wise/",
+    "/wup-wordnet/",
+    "/baseline/",
+    "/data/retrieval_context/",
+    "/distillation/experiments/training/student_v5/",
+    "/distillation/experiments/training/student_v3/SUDO_Student_Rationale_V3_4.ipynb",
+    "/distillation/experiments/training/student_v3/SUDO_Student_Rationale_V3_5.ipynb",
+    "/distillation/experiments/training/student_v3/SUDO_Student_CompactRAG_V3_6.ipynb",
+    "/distillation/experiments/resources/build_rag_*.py",
+    "/distillation/experiments/resources/rag_*.py",
+    "/distillation/experiments/resources/compact_rag_v36_training.py",
+    "/distillation/experiments/resources/sudo-rag-*.json",
+    "/distillation/docs/IMPROVEMENT_DIRECTIONS_AND_RAG_NOTES.md"
+  ],
+  "files": [
+    {
+      "path": "aspect-wise/README.md",
+      "family": "aspect-wise",
+      "git_blob": "788e2aed6dd6bb8f7b09409c6d3bd8af3a445fed",
+      "sha256": "c4152f9bb0579c39ebbcb4b96d7e396ceb924749c017c72a1c1fb04aee830f6b",
+      "bytes": 926
+    },
+    {
+      "path": "aspect-wise/docs/multi_task.md",
+      "family": "aspect-wise",
+      "git_blob": "1046da81728bb349e496ab5d8f4d5b8dfdcecb3a",
+      "sha256": "d65621a41dc1c78f137b9ae6c3043a23423d1c732768af502370e864deb42605",
+      "bytes": 1693
+    },
+    {
+      "path": "aspect-wise/notebooks/llm-sudo-aspect-wise-multi-task-run-01.ipynb",
+      "family": "aspect-wise",
+      "git_blob": "eb0728d03ba89435f71b04226ca97cd09d172c16",
+      "sha256": "c76c1015923d775ea607375355ed82ac3bb5a5455366719134d738ca01005122",
+      "bytes": 75845
+    },
+    {
+      "path": "aspect-wise/notebooks/llm-sudo-aspect-wise-multi-task-run-02.ipynb",
+      "family": "aspect-wise",
+      "git_blob": "a3d16aabcfa62674f805abe25899d550e9c31cb4",
+      "sha256": "686e7ed720f9a23bd1f403de639af22cfb3fb79c124882ead3cb8036524ada63",
+      "bytes": 76156
+    },
+    {
+      "path": "aspect-wise/notebooks/llm-sudo-aspect-wise-multi-task.ipynb",
+      "family": "aspect-wise",
+      "git_blob": "bd8021e9995a2d8296d91ec0ff3565b784515a64",
+      "sha256": "977671cc078bbb86d28e19e32b3c437ae9a4a685f9809527e91d05abf4fc709c",
+      "bytes": 96354
+    },
+    {
+      "path": "aspect-wise/notebooks/llm-sudo-aspect-wise.ipynb",
+      "family": "aspect-wise",
+      "git_blob": "d64f29990feda21c7dd0b4f64d3b5dc6cf769b72",
+      "sha256": "06a49a334cae3beb52d7082b4c3993e31425e52ad314dfe39f3fbab88d1c4910",
+      "bytes": 61164
+    },
+    {
+      "path": "aspect-wise/notebooks/llm-sudo-rait-2-diagnosis-aspect-wise-clean.ipynb",
+      "family": "aspect-wise",
+      "git_blob": "f207d9cf86d0bdde9de34f6ed4730c64d836c09b",
+      "sha256": "0daf6c35cb12cbca0866036c190596cd84048ae7fd4bbb63e3a1054d98399060",
+      "bytes": 57635
+    },
+    {
+      "path": "aspect-wise/reports/notebook_summary.md",
+      "family": "aspect-wise",
+      "git_blob": "906bec82a2f8c4595c87340678d9e2692e60e92a",
+      "sha256": "393172b3a08760c8743db39735bfd9d95438b1bc91679fcc025c69d6105d244f",
+      "bytes": 8779
+    },
+    {
+      "path": "aspect-wise/tools/run_aspect_multi_task_inference.py",
+      "family": "aspect-wise",
+      "git_blob": "1064073b1dad1d2d22c5e6dc6aef1174b7cdd2d0",
+      "sha256": "fc5edd14608dbddb8effe0ca71aabe754d5321bce10bcb8df48968f7483145fd",
+      "bytes": 5793
+    },
+    {
+      "path": "baseline/README.md",
+      "family": "classic-baseline",
+      "git_blob": "a4d0768167a3db6c7e777f44bc5d77799ac1a898",
+      "sha256": "115a14c050eaa3fbe3f122b673e3ad44a7a6a8aa0bcb104bfdd91eb7411ade12",
+      "bytes": 981
+    },
+    {
+      "path": "baseline/notebooks/early/llm-sudo-2.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "2504890fd78cacae7b6f49100a16c432c0bac15a",
+      "sha256": "991204cfd0d885424313c1458e744300e787aaad24887f6cc623fd75b9188763",
+      "bytes": 34384
+    },
+    {
+      "path": "baseline/notebooks/early/nlp-sudo-llm.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "6fee1caa6070a0180310a0a5da365f6f5ba6a6d5",
+      "sha256": "7e59a0c903bc469b8dfd53f9e67c9e76486981b674d8c208868ce64fdf4f4b63",
+      "bytes": 39893
+    },
+    {
+      "path": "baseline/notebooks/early/nlp-sudo.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "01ef7f6c10d68282a34eba7dbebe91b9e2089b5d",
+      "sha256": "2492922ca0a68e5e29b067487ec5cab25f38266ab0b82e26e455b10d4d6bfb92",
+      "bytes": 52205
+    },
+    {
+      "path": "baseline/notebooks/phuoc/25-06-no-enrichment-output.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "b0171aa573d4b125bfaaab9b11af1260b4046f4d",
+      "sha256": "5c155844994bb24b3e1606f53f67b5f1abefd560e71a83ceaccb2199d2836648",
+      "bytes": 23539
+    },
+    {
+      "path": "baseline/notebooks/phuoc/25-06-no-enrichment.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "575d89e17013d5040e392ffd0780e88fa7f8e8b8",
+      "sha256": "3d2d86b33b2eaf3d6a7a1433b0b133f0a72fba0afee45793868532fdd5014c93",
+      "bytes": 22107
+    },
+    {
+      "path": "baseline/notebooks/rait/llm-sudo-rait-2-diagnosis-31-05.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "7496bc466331602b8cd4031af99eca5d466fc4ce",
+      "sha256": "cd1cce53bb15d59706d37af7131ae63160f890dcb6fadc1f807429917dba6fa0",
+      "bytes": 69817
+    },
+    {
+      "path": "baseline/notebooks/rait/llm-sudo-rait-2-diagnosis-hierachy.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "3b52300c1bfd3922bc1eb637f73506bd494211c4",
+      "sha256": "762cc27ced9a9bcd63a22c376dbb0ec29c776d0b3197e224d37566546314a970",
+      "bytes": 91885
+    },
+    {
+      "path": "baseline/notebooks/rait/llm-sudo-rait-2-diagnostics-hierarchical.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "f4269f8ba6a7f4abf48187f7ebbd468575cc9692",
+      "sha256": "7518d80f93f1e1abd58f245a840ea5f23b2cbd25d9023ad48217239c3ec3369c",
+      "bytes": 104973
+    },
+    {
+      "path": "baseline/notebooks/rait/llm-sudo-rait-2-diagnostics.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "061ec60d7990afa130d45bc5caec35bc1fe1541c",
+      "sha256": "7a536b424b71f3c4a47638249c507c412942e9a8d8ac0608c48740e89e814b18",
+      "bytes": 69635
+    },
+    {
+      "path": "baseline/notebooks/rait/llm-sudo-rait-2.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "ae860fbef1b260852c1c9a5adc2a6666fbdd1c73",
+      "sha256": "26d47c94c789a9d65b6d8bf2a08fe6c55816524fbb69dd9e498e45df320257f9",
+      "bytes": 44522
+    },
+    {
+      "path": "baseline/notebooks/rait/llm-sudo-rait-3.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "af5e1546030e851f28d69dc413259f709145cc07",
+      "sha256": "b5a75f9106473256d53bdc604c2238e0bd2bb7a7c1e5fe5c979f53fd80e5dd9b",
+      "bytes": 32822
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext-svm/sudo-overall-fasttext-svm.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "908a6cb0aa76fc92ed8b52f0cf1bfe1379548c52",
+      "sha256": "0c583a2a08bad5228a76e116535ab40f7e842b4898f62e5e4f7522f248b579c9",
+      "bytes": 18651
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext-svm/sudo-phase1-fasttext-svm.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "5fda2b11a527ac2a8d199141ecefa36c1c23697f",
+      "sha256": "b39d67d58165e3a6efef4fc5dc5d232cb7712ff4b2d72634bd4e0dda08a973a0",
+      "bytes": 101021
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext-svm/sudo-phase2-fasttext-svm.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "9686fba5e82a31dcf1190edcfda1325dd1de776e",
+      "sha256": "a2173ba94ce0679b44431cd551e91352a25c77839d20de4f8939b9bec7e3dd67",
+      "bytes": 7925
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext_xgboost/sudo-overall-fasttext-xgboost.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "aa9f8efa5debee1bba7ea9cee61e990f8ff4283d",
+      "sha256": "e308ed9ac7943603bdfbf82ce7f331b6ec678783e6a9be46e596975d03ee9811",
+      "bytes": 17383
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext_xgboost/sudo-phase1-fasttext-xgboost.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "7cb22389a67a6469aa25ab6b654505a41da1bcd2",
+      "sha256": "ac3f3f434725009690fbfd29925d53ca0f965ffe476ad16503945d2bd0b2824d",
+      "bytes": 236507
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext_xgboost/sudo-phase2-fasttext-xgboost.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "891db2d8d76325f96c967092091fe1e110e9da3f",
+      "sha256": "f2c8e85789c4a87f730cb5bc1971dc760867508f8ebe1f1a88560ab3ee12e003",
+      "bytes": 8375
+    },
+    {
+      "path": "baseline/original/lm-based-model/sudo-bart-large.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "f4606e9060f1f8bfcca712a637a05d1a4774ddcd",
+      "sha256": "d6688ab5b3c351d78c2d695c829b4eec075f7b58c15fba5174308faff8cfb0d3",
+      "bytes": 243476
+    },
+    {
+      "path": "baseline/original/lm-based-model/sudo-t5-large.ipynb",
+      "family": "classic-baseline",
+      "git_blob": "f9ad3a69f22a27c0c0681f36bab6bfac398a8cf2",
+      "sha256": "94fdcde19f153db2d9a13203434c4d7d22acd53153c65de967339c89c21542a1",
+      "bytes": 231177
+    },
+    {
+      "path": "distillation/docs/IMPROVEMENT_DIRECTIONS_AND_RAG_NOTES.md",
+      "family": "rag",
+      "git_blob": "2fdb011a5df8dc1497e65dc004550f855cc3645c",
+      "sha256": "7886464cf9b59cecf10c46e9902f20ea13cc08a60b5bb68b1487b612dbff18d2",
+      "bytes": 45722
+    },
+    {
+      "path": "distillation/experiments/resources/build_rag_v34.py",
+      "family": "rag",
+      "git_blob": "daa0dc8b2ac424adeed60221c08fc5870605f61a",
+      "sha256": "5e45ab6e1d4c601e9052d6c50f51fc63db5b9bebae7158bbff7cd9f8aa189de1",
+      "bytes": 6099
+    },
+    {
+      "path": "distillation/experiments/resources/build_rag_v35.py",
+      "family": "rag",
+      "git_blob": "95be78222fd4d6e53f8371ed9bf68d17d546ef32",
+      "sha256": "4042058a393d767c1ef8ccbe3a7efb1adb167b232c1e54ac3ff03ce6c7143eb1",
+      "bytes": 12365
+    },
+    {
+      "path": "distillation/experiments/resources/build_rag_v36.py",
+      "family": "rag",
+      "git_blob": "9e351e3ddd2df54f0e7a7c0e15c3dfe2f6c6939d",
+      "sha256": "d34d9ee117dbbcf7a2ac56119ae06c0bfaa300fde21b30f3792a74f9be6dc417",
+      "bytes": 14870
+    },
+    {
+      "path": "distillation/experiments/resources/build_rag_v5_notebooks.py",
+      "family": "rag",
+      "git_blob": "4edba3a4d438ee199755e79af68b2cbe1e86d37d",
+      "sha256": "57eb2260df109fb1994dd11f78e1357671610489eb1369d0be5242260ce6e94d",
+      "bytes": 17037
+    },
+    {
+      "path": "distillation/experiments/resources/compact_rag_v36_training.py",
+      "family": "rag",
+      "git_blob": "f947f8b748b4afcf1bfc9bb989c90e26c4affcc9",
+      "sha256": "b18df2bffc2fc836be00da5986d18485ca676ebb726d7e1cfa601d3979a9f295",
+      "bytes": 41040
+    },
+    {
+      "path": "distillation/experiments/resources/rag_v34.py",
+      "family": "rag",
+      "git_blob": "c914beefdc136824acb332049f0ed0b89747ff93",
+      "sha256": "610ad6749af283267ee58048bf5629ca4c90b85b7a57b6f1568650af0e2703b0",
+      "bytes": 3940
+    },
+    {
+      "path": "distillation/experiments/resources/rag_v35.py",
+      "family": "rag",
+      "git_blob": "3fc9b05b9b2e437a60cfc895405e3af712ccdcf5",
+      "sha256": "c76a41f63e302da96679196e48340a64204849280b5c8c2003d6d4d54f089bd5",
+      "bytes": 28818
+    },
+    {
+      "path": "distillation/experiments/resources/rag_v36.py",
+      "family": "rag",
+      "git_blob": "930871951b4b219d11f59c954d08b32396a38160",
+      "sha256": "e02610af0fb25f442d4979e3d29997880a8cbb0dd833a348c5d3abd7719609c3",
+      "bytes": 14721
+    },
+    {
+      "path": "distillation/experiments/resources/rag_v5_compressed.py",
+      "family": "rag",
+      "git_blob": "ed196b5fd4e723d4463e09224457b381cb89f8f4",
+      "sha256": "3192592ded251ae09f16ccaafd6ef9da80144a43686fb2209ae80c0071d49dd8",
+      "bytes": 26267
+    },
+    {
+      "path": "distillation/experiments/resources/rag_v5_latent_knn.py",
+      "family": "rag",
+      "git_blob": "9d75777694b8e69004b087807d6194d9d2e976c0",
+      "sha256": "a7b62739e7c6c66cb66776d9b091ee237925ffda7eff747ff93352f6718a8cd4",
+      "bytes": 50757
+    },
+    {
+      "path": "distillation/experiments/resources/sudo-rag-v34-index.json",
+      "family": "rag",
+      "git_blob": "64a3e606974abb3d1b51891a94178dbd18f3b3b7",
+      "sha256": "f7e66cc32dba9993c752e600ad7bddda289f2922e6fcec1a65f50e00da7df342",
+      "bytes": 566516
+    },
+    {
+      "path": "distillation/experiments/training/student_v3/SUDO_Student_CompactRAG_V3_6.ipynb",
+      "family": "rag",
+      "git_blob": "77d57e8ea4c90b1c0d7a92fd608617f536437c55",
+      "sha256": "e8987908367411dbbd9f4965cc0b68a20acadfcfb05f25ff65fc7df1f449cb54",
+      "bytes": 211418
+    },
+    {
+      "path": "distillation/experiments/training/student_v3/SUDO_Student_Rationale_V3_4.ipynb",
+      "family": "rag",
+      "git_blob": "6b2607c947ddf429fc5e3ff8df0cd349eb6c338c",
+      "sha256": "be1406676d0d883ad104505ada73be23c172cde6679fc4ef7bb6f4fcbc8370dd",
+      "bytes": 160661
+    },
+    {
+      "path": "distillation/experiments/training/student_v3/SUDO_Student_Rationale_V3_5.ipynb",
+      "family": "rag",
+      "git_blob": "0a296d70d2469431bfd30c80bf5d1cf0c0108bd1",
+      "sha256": "3219b1b32ee56ba160a01c95f909c52037a67f72fb5b310b2b2799d71fec3efb",
+      "bytes": 302739
+    },
+    {
+      "path": "distillation/experiments/training/student_v5/SUDO_Student_RAG_V5_0_Latent_kNN.ipynb",
+      "family": "rag",
+      "git_blob": "83111619d04b300f76f19a955dc7ebc1e354ea51",
+      "sha256": "839627274baf2161d280a2ce4b8177423b64ab908931fe60012c8e0c4897fbe5",
+      "bytes": 119462
+    },
+    {
+      "path": "distillation/experiments/training/student_v5/SUDO_Student_RAG_V5_1_Compressed_Evidence.ipynb",
+      "family": "rag",
+      "git_blob": "92c7591a26ae5264bb89b3bf8c8a057397232c4c",
+      "sha256": "3af2b3053e246c215d25f2f45e6031e5419afe5de24291f1f941affa2b65a684",
+      "bytes": 335044
+    },
+    {
+      "path": "wup-wordnet/README.md",
+      "family": "wup-wordnet",
+      "git_blob": "d597025237ece1990b8f837effdde112e08bd11b",
+      "sha256": "02a906845acb89ba5b0b60df1f9de9a27db4861540f8b0b9efe4ddf4fbcd2cf4",
+      "bytes": 742
+    },
+    {
+      "path": "wup-wordnet/docs/rait_enrichment_pipeline.md",
+      "family": "wup-wordnet",
+      "git_blob": "25e3dca0d8c4e90e176f4cefcc8b0b173e185b83",
+      "sha256": "0571072f2335f4da95b25375d53bcf4d00a499f07b5886198609deede09a53ce",
+      "bytes": 14595
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/23-06-full-fixed-bart.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "d50463114c1aa19117ff8c2e987ee93f95e2ba0c",
+      "sha256": "74f54f79e3c5da794f1c65dda795c637d0f3fca967e78f95a6ee281f9ba64afe",
+      "bytes": 26041
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/23-06-full.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "ada53c35697f437c44013de1517b1a661ce02b73",
+      "sha256": "f976184c4d0acfd853a1df6c7973917cb2e384df29f6b38020a64dec0c7f5ad9",
+      "bytes": 22870
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/23-06-no-instruction.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "d6c67c40dbf50d1890c3904160e7439966c861b7",
+      "sha256": "9fe1120ccef0a7125900ec4feadbd836b69c41ef41038273887b1a3f78985cc4",
+      "bytes": 22748
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/24-06-no-instruction-bart-fixed.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "4f74eb21b478f342b1ae0e2e6bc32a1946422a2e",
+      "sha256": "4dfff4d96ba20779f263391a103e280120c242f6195f6985270f0c1a6956090e",
+      "bytes": 25480
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/24-06-no-instruction.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "1bcafd0d5354ead4c582a1f4b00a1dd073bb7428",
+      "sha256": "d75d3dd776709bafa91b26ffa06afba6da63008521c54fb17cabc1eff6b283f6",
+      "bytes": 22177
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/26-06-full-enrichment-wup09-top6.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "33ffaab43bbe709138a951c64c87d374d950a7e4",
+      "sha256": "79bfbbd4513892598664bf94348889c572d476dc10c7dbcaf155403dac6ec44a",
+      "bytes": 28848
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/26-06-full.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "98dd1e279a711104f49716fa5d26a85045f54dc8",
+      "sha256": "a00fef883ffd0e0833461775dfe82edc539dbdddb8822c5be3dc2a97b3312a9c",
+      "bytes": 23609
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/26-06-no-qa.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "ad1e53c9c7eecc2a496c05b5ab89fadfb3127709",
+      "sha256": "a98be70b4096279cb1f5da1335f24acb7f438483f90ae47379b7517fc30e2020",
+      "bytes": 23274
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/27-06-full-enrichment.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "73c4c080f94a5a931ea8a936c9948a3700e6664c",
+      "sha256": "49efdad0f4b6c2db6e12c11c746c6d1abb57b3cbf8eb2dc727c5caad752efe0e",
+      "bytes": 35472
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/28-06-full-enh-base.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "f700211003415975e919fa376d22f2083eb58d07",
+      "sha256": "494481cb28754103851fa330af40f1140235f1d71e6ef6a2786a550b56973dab",
+      "bytes": 30403
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/28-06-full.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "c350a19486e03c5f15161987cbe032f63da59cb6",
+      "sha256": "acb2bc341425c1b76259ae7adf825d1b71a67b593f9f9dc66c1da1219574aa1e",
+      "bytes": 30615
+    },
+    {
+      "path": "wup-wordnet/notebooks/phuoc/phuoc-code-22-07.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "b2c6ea056f139824f10d8332f924da8add2214e6",
+      "sha256": "8032a0e0db56ae99d294307694f32e66d9919ef91e7aa1a3de4d818875974f73",
+      "bytes": 24391
+    },
+    {
+      "path": "wup-wordnet/notebooks/rait/rait-enrichment.ipynb",
+      "family": "wup-wordnet",
+      "git_blob": "68ffe6875011f35d1d796c76dc1da2e91fec3986",
+      "sha256": "cab508310f9b6f24c507d334acf2003020cf25252ee172c82263d905d623d125",
+      "bytes": 72663
+    }
+  ]
+}
