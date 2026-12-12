@@ -262,7 +262,7 @@ credentials/
 /distillation/results/**/*.pptx
 
 # Retired research implementations (keep local, restore source from Git history).
-# Exact source paths and recovery commit: agent_handoff/RETIRED_FILES.json
+# Exact source paths and recovery commit: distillation/results/reports/runs/2026-12-12_retired_implementations_manifest.json
 /aspect-wise/
 /wup-wordnet/
 /baseline/
@@ -276,3 +276,18 @@ credentials/
 /distillation/experiments/resources/compact_rag_v36_training.py
 /distillation/experiments/resources/sudo-rag-*.json
 /distillation/docs/IMPROVEMENT_DIRECTIONS_AND_RAG_NOTES.md
+
+# Local API/OAuth credentials (never package in agent handoffs).
+token.json
+tokens.json
+access_token*.json
+refresh_token*.json
+oauth*.json
+client_secret*.json
+client_secrets*.json
+application_default_credentials.json
+*credentials*.json
+api_key*.json
+api_key*.txt
+*.token
+.gcloud/

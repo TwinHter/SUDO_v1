@@ -2,13 +2,13 @@
 
 ## Current Method and Portable Handoff — 2026-12-12
 
-Read `agent_handoff/README.md`, then `BRAIN.md`, `CONTEXT.md`, and `state.json`
+Read the two-file handoff: `agent_handoff/README.md` and `agent_handoff/CONTEXT.md`
 before using older Gemini/Bridge/RAG handoffs. Main is V3.9 Best Student:
 semantic First/Second/Same/Missing, pw0.9/p_w0.5, TrainSwap OFF, Sym-TTA ON.
 Wave9 Run35–40 is prepared, not GPU-verified or completed. Preserve this distinction.
 
 Aspect-wise, WUP/WordNet, classic `baseline/`, and dedicated RAG implementations
-are retired/local-only; see `agent_handoff/RETIRED_FILES.json` for exact paths and
+are retired/local-only; see `distillation/results/reports/runs/2026-12-12_retired_implementations_manifest.json` for exact paths and
 Git recovery references. Keep V3.1 New in Best Student, shared modules, parent
 notebooks, results and historical comparison reports. Do not reactivate retired
 branches or rebuild historical waves just because an old guide describes them.

@@ -1,5 +1,5 @@
 > **Historical Gemini handoff — superseded for current method (12/12/2026).**
-> Read [agent_handoff/README](../../agent_handoff/README.md) and its BRAIN/CONTEXT/state
+> Read [agent_handoff/README](../../agent_handoff/README.md) and its CONTEXT
 > first. The Bridge/RAG priorities, swap settings and prepared waves below describe
 > November/early December, not the finalized V3.9 NoSwap recipe. Retained as historical evidence.
 
