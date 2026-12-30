@@ -228,7 +228,14 @@ def clean_prompt(api, tok, row):
     suffix = ('\n\nReturn appearance, aroma, palate, and taste labels first.'
               if enc in ('semantic_multitoken', '1token_semantic')
               else '\n\nReturn appearance, aroma, palate, and taste codes first.')
-    return api['chat_prompt'](tok, clean_system(api), row['input'] + suffix)
+    if 'qwen' in str(api.get('STUDENT_MODEL', '')).lower():
+        return api['chat_prompt'](tok, clean_system(api), row['input'] + suffix)
+    return tok.apply_chat_template(
+        api['messages'](clean_system(api), row['input'] + suffix),
+        tokenize=False,
+        add_generation_prompt=True,
+        date_string='26 Jul 2024',
+    )
 
 
 def clean_swap(row, supervision=None):
@@ -247,15 +254,127 @@ def clean_swap(row, supervision=None):
     return result, sup
 
 
-def clean_encode(api, tok, row, candidate, false_none, contract):
+def _normalize_localization_cfg(api):
+    raw = api.get('LOCALIZATION') or {'lambda_loc': 0.0}
+    if not isinstance(raw, dict):
+        raise ValueError(f'LOCALIZATION must be a dict, got {type(raw).__name__}.')
+    lam = float(raw.get('lambda_loc', 0.0))
+    if not math.isfinite(lam) or lam < 0.0:
+        raise ValueError(f'LOCALIZATION.lambda_loc must be finite and >= 0, got {lam!r}.')
+    if lam == 0.0:
+        return {'lambda_loc': 0.0}
+    dim = int(raw.get('dim', 128))
+    head_lr = float(raw.get('head_lr', 5e-4))
+    rho = float(raw.get('rho', 0.1))
+    mass_weight = float(raw.get('mass_weight', 0.25))
+    calibrate_prior = bool(raw.get('calibrate_prior', True))
+    drop_trailing = bool(raw.get('drop_trailing_text', float(api.get('EVIDENCE_LOSS_WEIGHT', 0.0)) == 0.0))
+    aspect_weights = raw.get('aspect_weights', None)
+    if dim < 8 or not math.isfinite(head_lr) or head_lr <= 0.0:
+        raise ValueError(f'Invalid LOCALIZATION dim={dim} or head_lr={head_lr}.')
+    if not math.isfinite(rho) or not (0.0 < rho < 1.0) or not math.isfinite(mass_weight) or mass_weight < 0.0:
+        raise ValueError(f'Invalid LOCALIZATION rho={rho} or mass_weight={mass_weight}.')
+    if aspect_weights is not None:
+        if not isinstance(aspect_weights, dict) or set(aspect_weights) != set(ASPECT_ORDER):
+            raise ValueError(f'LOCALIZATION.aspect_weights must map all four aspects, got {aspect_weights!r}.')
+        aspect_weights = {a: float(aspect_weights[a]) for a in ASPECT_ORDER}
+        if any((not math.isfinite(v) or v <= 0.0) for v in aspect_weights.values()):
+            raise ValueError(f'LOCALIZATION.aspect_weights values must be finite and > 0: {aspect_weights!r}.')
+    return {
+        'lambda_loc': lam,
+        'dim': dim,
+        'head_lr': head_lr,
+        'rho': rho,
+        'mass_weight': mass_weight,
+        'calibrate_prior': calibrate_prior,
+        'drop_trailing_text': drop_trailing,
+        'aspect_weights': aspect_weights,
+    }
+
+
+def _extract_review_loc_targets(prompt, row, offsets, ids, boundary, input_tokens, candidate, tok, prealigned=None):
+    source1, source2 = str(row['reviewText_1']), str(row['reviewText_2'])
+    pair_text = f'Review 1:\n{source1}\n\nReview 2:\n{source2}'
+    if row['input'] != pair_text:
+        raise ValueError('Localization requires original, unshortened review text.')
+    pair_start = prompt.rfind(pair_text, 0, boundary)
+    if pair_start < 0:
+        raise ValueError(f'Pair {row["id"]}: cannot locate review pair inside rendered prompt.')
+    start1 = pair_start + len('Review 1:\n')
+    end1 = start1 + len(source1)
+    start2 = end1 + len('\n\nReview 2:\n')
+    end2 = start2 + len(source2)
+    regions = [(start1, end1), (start2, end2)]
+    if prompt[start1:end1] != source1 or prompt[start2:end2] != source2 or end2 > boundary:
+        raise ValueError(f'Pair {row["id"]}: rendered review offsets do not match source reviews.')
+    specials = set(getattr(tok, 'all_special_ids', ()) or ())
+    sides = [0] * input_tokens
+    for idx in range(input_tokens):
+        s, e = offsets[idx]
+        if e <= s or ids[idx] in specials:
+            continue
+        for side, (left, right) in enumerate(regions, 1):
+            a, b = max(s, left), min(e, right)
+            if a >= b:
+                continue
+            if prompt[s:a].strip() or prompt[b:e].strip():
+                continue
+            sides[idx] = side
+    pos_indices = [[] for _ in range(4)]
+    valid = [[False] * 4 for _ in range(2)]
+    ignore_reasons = Counter()
+    if candidate is None:
+        return sides, pos_indices, valid, ignore_reasons
+    for side, (left, right) in enumerate(regions, 1):
+        source_text = source1 if side == 1 else source2
+        for ai, aspect in enumerate(ASPECT_ORDER):
+            if prealigned is not None:
+                aligned = prealigned[aspect][f'review_{side}']
+            else:
+                ev_text = candidate['supervision'][aspect][f'review_{side}']
+                aligned = align_side(source_text, ev_text)
+            if aligned['alignment_status'] != 'valid':
+                ignore_reasons[f'{aspect}:{aligned["alignment_status"]}'] += 1
+                continue
+            spans = [(left + sp['start'], left + sp['end']) for sp in aligned['merged_spans']]
+            positive, covered, problem = [], set(), None
+            for idx in range(input_tokens):
+                if sides[idx] != side:
+                    continue
+                s, e = offsets[idx]
+                wanted = {j for a, b in spans for j in range(max(s, a), min(e, b))}
+                if not wanted:
+                    continue
+                extra = [prompt[j] for j in range(max(s, left), min(e, right))
+                         if j not in wanted and not prompt[j].isspace()]
+                if any(ch.isalnum() for ch in extra):
+                    problem = 'token_crosses_evidence_word_boundary'
+                    break
+                positive.append(idx)
+                covered.update(wanted)
+            required = {j for a, b in spans for j in range(a, b) if not prompt[j].isspace()}
+            if problem or not positive or not required.issubset(covered):
+                ignore_reasons[f'{aspect}:{problem or "span_not_fully_covered"}'] += 1
+                continue
+            valid[side - 1][ai] = True
+            pos_indices[ai].extend(positive)
+    return sides, pos_indices, valid, ignore_reasons
+
+
+def clean_encode(api, tok, row, candidate, false_none, contract, loc_cfg=None, prealigned=None):
     gold = dict(part.split('=') for part in row['gold'].split())
     cls = [SEMANTIC_LABELS.index(gold[a]) for a in ASPECT_ORDER]
     label_enc = contract.get('encoding', '1token')
     is_multi = label_enc == 'semantic_multitoken'
     values = SEMANTIC_LABELS if is_multi else (SEMANTIC_1TOKEN_VALUES if label_enc == '1token_semantic' else CODE_VALUES)
     target = ' '.join(f'{a}={values[c]}' for a, c in zip(ASPECT_ORDER, cls))
-    evidence_ranges, false_ranges = [], []
-    if candidate is not None:
+    evidence_loss_mode = str(api.get('EVIDENCE_LOSS_MODE', 'aspect_weighted_mean'))
+    if evidence_loss_mode not in ('aspect_weighted_mean', 'content_token_mean'):
+        raise ValueError(f'Unsupported EVIDENCE_LOSS_MODE: {evidence_loss_mode!r}')
+    use_loc = bool(loc_cfg and loc_cfg.get('lambda_loc', 0.0) > 0.0)
+    attach_text = (candidate is not None) and (not (use_loc and loc_cfg.get('drop_trailing_text', False)))
+    evidence_ranges, content_ranges, false_ranges = [], [], []
+    if attach_text:
         target += '\n<EVIDENCE>\n'
         for ai, aspect in enumerate(ASPECT_ORDER):
             ev = candidate['supervision'][aspect]
@@ -266,7 +385,10 @@ def clean_encode(api, tok, row, candidate, false_none, contract):
             # rejecting an otherwise valid target or guessing another aspect.
             evidence_ranges.append((start, start + len(line) + int(ai < 3), ai))
             m = re.fullmatch(re.escape(aspect) + r': Review 1: (.*?) \| Review 2: (.*)', line)
+            if m is None:
+                raise ValueError(f'Malformed evidence line for {aspect}: {line!r}')
             for side in (1, 2):
+                content_ranges.append((start + m.start(side), start + m.end(side), ai))
                 if (aspect, side) in false_none:
                     if m.group(side).strip().upper() != 'NONE':
                         raise ValueError('A false-NONE mask may only mask the literal NONE value.')
@@ -326,16 +448,29 @@ def clean_encode(api, tok, row, candidate, false_none, contract):
             overlaps = [(p, q, a) for p, q, a in evidence_ranges if s < boundary + q and e > boundary + p]
             if overlaps and not any(boundary + p <= s < e <= boundary + q for p, q, _ in overlaps):
                 raise ValueError('Evidence token crosses aspect-line boundary.')
-            group = overlaps[0][2] if overlaps else -1  # format, marker, EOS
+            if evidence_loss_mode == 'content_token_mean':
+                content_hits = [(p, q, a) for p, q, a in content_ranges if s < boundary + q and e > boundary + p]
+                group = content_hits[0][2] if content_hits else -1  # boilerplate, marker, EOS
+            else:
+                group = overlaps[0][2] if overlaps else -1  # format, marker, EOS
         groups.append(group)
         kept.append(i)
+    if attach_text and evidence_loss_mode == 'content_token_mean' and not any(g >= 0 for g in groups):
+        raise ValueError(f'Pair {row["id"]}: content_token_mean found zero evidence content tokens.')
     lookup = {token: j for j, token in enumerate(kept)}
-    return {'pair_id': row['id'], 'input_ids': ids, 'response_positions': kept,
-            'groups': groups, 'decision_indices': [lookup[i] for i in label_tokens],
-            'aspect_decision_spans': [[lookup[i] for i in span] for span in aspect_token_lists],
-            'gold_classes': cls, 'selected': candidate is not None,
-            'input_tokens': response[0], 'masked_false_NONE_tokens': len(response) - len(kept),
-            'decoded_decisions': [tok.decode([ids[i]]) for i in label_tokens]}
+    encoded_item = {'pair_id': row['id'], 'input_ids': ids, 'response_positions': kept,
+                    'groups': groups, 'decision_indices': [lookup[i] for i in label_tokens],
+                    'aspect_decision_spans': [[lookup[i] for i in span] for span in aspect_token_lists],
+                    'gold_classes': cls, 'selected': candidate is not None,
+                    'input_tokens': response[0], 'masked_false_NONE_tokens': len(response) - len(kept),
+                    'decoded_decisions': [tok.decode([ids[i]]) for i in label_tokens]}
+    if use_loc:
+        sides, pos_indices, valid, _ = _extract_review_loc_targets(
+            prompt, row, offsets, ids, boundary, response[0], candidate, tok, prealigned=prealigned)
+        encoded_item['review_side_ids'] = sides
+        encoded_item['loc_pos_indices'] = pos_indices
+        encoded_item['loc_valid'] = valid
+    return encoded_item
 
 
 def metric_decision_loss(z, gold, cfg):
@@ -361,11 +496,141 @@ def metric_decision_loss(z, gold, cfg):
     return presence_weight * presence + ordinal * active + float(cfg['same_margin_weight']) * conf * gold.eq(2)
 
 
+class CleanAspectSpanHead(nn.Module):
+    """Training-only 4-channel token span localization probe on review hidden states."""
+
+    def __init__(self, hidden_size, projection_dim=128):
+        super().__init__()
+        self.token_projection = nn.Linear(hidden_size, projection_dim, bias=True)
+        self.context_projection = nn.Linear(hidden_size, projection_dim, bias=False)
+        self.aspect_embedding = nn.Parameter(torch.empty(4, projection_dim))
+        self.output = nn.Linear(projection_dim, 4, bias=False)
+        self.aspect_bias = nn.Parameter(torch.zeros(4))
+        nn.init.normal_(self.aspect_embedding, std=0.02)
+
+    def forward(self, rev_hidden, context_vec):
+        token = self.token_projection(rev_hidden)
+        pair = self.context_projection(context_vec).unsqueeze(0)
+        return torch.stack([
+            F.linear(F.gelu(token + pair + self.aspect_embedding[a]),
+                     self.output.weight[a:a + 1]).squeeze(-1) + self.aspect_bias[a]
+            for a in range(4)
+        ], dim=-1)
+
+
+def clean_localization_loss(loc_logits, item, loc_cfg):
+    """FP32 4-channel PU prior-calibrated BCE (p + rho*u) + within-review softmax mass loss."""
+    logits = loc_logits.float()
+    zero = logits.sum() * 0.0  # Graph-connected zero for DDP find_unused_parameters=False.
+    empty_diag = (0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    if not item.get('selected'):
+        return zero, empty_diag
+    device = logits.device
+    sides = torch.tensor(item['review_side_ids'], device=device, dtype=torch.long)
+    targets = torch.zeros_like(logits)
+    for ai, idxs in enumerate(item['loc_pos_indices']):
+        if idxs:
+            targets[torch.tensor(idxs, device=device, dtype=torch.long), ai] = 1.0
+    valid = item['loc_valid']
+    rho = float(loc_cfg['rho'])
+    mass_weight = float(loc_cfg['mass_weight'])
+    prior_offset = -math.log(rho) if (loc_cfg.get('calibrate_prior', True) and 0.0 < rho < 1.0) else 0.0
+    shifted = logits + prior_offset
+    aspect_weights = loc_cfg.get('aspect_weights')
+    loss_sum = zero
+    weight_sum = 0.0
+    valid_groups = 0
+    pos_bce_sum = 0.0
+    bg_bce_sum = 0.0
+    mass_sum = 0.0
+    pos_score_sum = 0.0
+    bg_score_sum = 0.0
+    r10_hits = 0.0
+    r10_pos = 0.0
+    for side in (1, 2):
+        review = sides.eq(side)
+        rev_count = int(review.sum().item())
+        if rev_count == 0:
+            continue
+        for ai in range(4):
+            if not valid[side - 1][ai]:
+                continue
+            pos = review & targets[:, ai].eq(1.0)
+            bg = review & targets[:, ai].eq(0.0)
+            pn = int(pos.sum().item())
+            if pn == 0:
+                continue
+            bn = int(bg.sum().item())
+            has_bg = bn > 0
+            if has_bg:
+                pos_ce = F.softplus(-shifted[pos, ai]).mean()
+                bg_ce = F.softplus(shifted[bg, ai]).mean()
+                if mass_weight > 0.0:
+                    mass = logits[review, ai].logsumexp(0) - logits[pos, ai].logsumexp(0)
+                else:
+                    mass = zero
+            else:
+                pos_ce = F.softplus(-logits[pos, ai]).mean()
+                bg_ce = zero
+                mass = zero
+            w_a = float(aspect_weights[ASPECT_ORDER[ai]]) if aspect_weights else 1.0
+            # Match V3.3 PU weak-background weighting: pos_ce + rho * bg_ce + mass_weight * mass
+            loss_sum = loss_sum + w_a * (pos_ce + rho * bg_ce + mass_weight * mass)
+            weight_sum += w_a
+            valid_groups += 1
+            with torch.no_grad():
+                pos_bce_sum += float(pos_ce.item())
+                bg_bce_sum += float(bg_ce.item())
+                mass_sum += float(mass.item())
+                probs = logits[:, ai].sigmoid()
+                pos_score_sum += float(probs[pos].mean().item())
+                bg_score_sum += float(probs[bg].mean().item()) if has_bg else 0.0
+                k = max(1, math.ceil(0.10 * rev_count))
+                rev_scores = logits[review, ai]
+                rev_pos = targets[review, ai].eq(1.0)
+                topk_idx = torch.topk(rev_scores, k=min(k, rev_count)).indices
+                r10_hits += float(rev_pos[topk_idx].sum().item())
+                r10_pos += float(pn)
+    loc_loss = (loss_sum / weight_sum) if weight_sum > 0.0 else zero
+    guided = 1.0 if valid_groups > 0 else 0.0
+    vg_denom = float(max(valid_groups, 1))
+    diag = (
+        valid_groups,
+        guided,
+        pos_bce_sum / vg_denom if valid_groups > 0 else 0.0,
+        bg_bce_sum / vg_denom if valid_groups > 0 else 0.0,
+        mass_sum / vg_denom if valid_groups > 0 else 0.0,
+        pos_score_sum / vg_denom if valid_groups > 0 else 0.0,
+        bg_score_sum / vg_denom if valid_groups > 0 else 0.0,
+        r10_hits,
+        r10_pos,
+    )
+    return loc_loss, diag
+
+
 class CleanDecisionModel(nn.Module):
     def __init__(self, lm, cfg):
         super().__init__()
         self.lm = lm
         self.cfg = cfg
+        loc_cfg = cfg.get('localization') or {'lambda_loc': 0.0}
+        self.loc_cfg = loc_cfg
+        self.loc_head = None
+        if float(loc_cfg.get('lambda_loc', 0.0)) > 0.0:
+            hidden_size = getattr(lm.config, 'hidden_size', None)
+            if not isinstance(hidden_size, int) or hidden_size <= 0:
+                raise TypeError(f'Cannot determine LM hidden_size for localization head: {hidden_size!r}')
+            base = lm.get_base_model() if hasattr(lm, 'get_base_model') else lm
+            decoder = base.get_decoder() if hasattr(base, 'get_decoder') else getattr(
+                base, 'model', getattr(base, 'transformer', None))
+            if decoder is None:
+                raise TypeError('Cannot identify final decoder module for localization hook.')
+            # Avoid registering a second module reference in state_dict / DDP.
+            object.__setattr__(self, '_decoder_for_hook', decoder)
+            device = next(lm.parameters()).device
+            torch.manual_seed(int(cfg['seed']))
+            self.loc_head = CleanAspectSpanHead(hidden_size, projection_dim=int(loc_cfg['dim'])).to(
+                device=device, dtype=torch.float32)
 
     def forward(self, item):
         device = next(self.lm.parameters()).device
@@ -373,8 +638,18 @@ class CleanDecisionModel(nn.Module):
         positions = torch.tensor(item['response_positions'], device=device)
         # Qwen3 4.56.2 supports logits_to_keep tensor indices. Project only
         # response prediction states, never all 2,560 input vocabulary logits.
-        logits = self.lm(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False,
-                         logits_to_keep=positions - 1, return_dict=True).logits[0]
+        captured = []
+        handle = None
+        if self.loc_head is not None:
+            def _retain_final(_module, _args, output):
+                captured.append(output.last_hidden_state if hasattr(output, 'last_hidden_state') else output[0])
+            handle = self._decoder_for_hook.register_forward_hook(_retain_final)
+        try:
+            logits = self.lm(input_ids=ids, attention_mask=torch.ones_like(ids), use_cache=False,
+                             logits_to_keep=positions - 1, return_dict=True).logits[0]
+        finally:
+            if handle is not None:
+                handle.remove()
         groups = torch.tensor(item['groups'], device=device)
         targets = ids[0, positions]
         zero = logits[0, 0].float() * 0.0
@@ -403,16 +678,39 @@ class CleanDecisionModel(nn.Module):
         format_mask = groups.eq(-1)
         format_ce = (F.cross_entropy(logits[format_mask].float(), targets[format_mask], label_smoothing=0.0)
                      if format_mask.any() else zero)
-        ev = []
-        for ai, aspect in enumerate(ASPECT_ORDER):
-            mask = groups.eq(ai)
-            ce = (F.cross_entropy(logits[mask].float(), targets[mask], label_smoothing=0.0)
-                  if mask.any() else zero)
-            ev.append(ce * float(self.cfg['aspect_aux_weights'][aspect]))
-        evidence = torch.stack(ev).mean()
+        if self.cfg.get('evidence_loss_mode', 'aspect_weighted_mean') == 'content_token_mean':
+            ev_mask = groups.ge(0)
+            evidence = (F.cross_entropy(logits[ev_mask].float(), targets[ev_mask], label_smoothing=0.0)
+                        if ev_mask.any() else zero)
+        else:
+            ev = []
+            for ai, aspect in enumerate(ASPECT_ORDER):
+                mask = groups.eq(ai)
+                ce = (F.cross_entropy(logits[mask].float(), targets[mask], label_smoothing=0.0)
+                      if mask.any() else zero)
+                ev.append(ce * float(self.cfg['aspect_aux_weights'][aspect]))
+            evidence = torch.stack(ev).mean()
+        loc_loss = zero
+        loc_diag = (0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+        if self.loc_head is not None:
+            if len(captured) != 1:
+                raise RuntimeError(f'Expected 1 final decoder state from hook, got {len(captured)}.')
+            in_len = int(item['input_tokens'])
+            hidden = captured[0][0]
+            with torch.amp.autocast('cuda', enabled=False):
+                loc_logits = self.loc_head(hidden[:in_len].float(), hidden[in_len - 1].float())
+                loc_loss, loc_diag = clean_localization_loss(loc_logits, item, self.loc_cfg)
+        lam_loc = float(self.loc_cfg.get('lambda_loc', 0.0))
         loss = (self.cfg['label_decision_weight'] * decision +
-                self.cfg['format_token_weight'] * format_ce + self.cfg['evidence_loss_weight'] * evidence)
-        return loss, torch.stack([loss.detach(), decision.detach(), format_ce.detach(), evidence.detach()])
+                self.cfg['format_token_weight'] * format_ce +
+                self.cfg['evidence_loss_weight'] * evidence +
+                lam_loc * loc_loss)
+        values = torch.stack([
+            loss.detach(), decision.detach(), format_ce.detach(), evidence.detach(),
+            loc_loss.detach(),
+            *[loss.new_tensor(float(v)) for v in loc_diag],
+        ])
+        return loss, values
 
 
 def clean_dist():
@@ -574,8 +872,11 @@ def clean_prepare(api):
     """Definitions only: callable before any Qwen weights are loaded."""
     if str(api['STUDENT_VERSION']) != '3.9':
         raise ValueError('This runtime implements only V3.9.')
-    if api['LABEL_SMOOTHING'] != 0.0 or api['LOCALIZATION']['lambda_loc'] != 0.0:
-        raise ValueError('V3.9 requires full-vocabulary LS=0 and localization=0.')
+    if api['LABEL_SMOOTHING'] != 0.0:
+        raise ValueError('V3.9 requires full-vocabulary LS=0.')
+    loc_cfg = _normalize_localization_cfg(api)
+    if loc_cfg['lambda_loc'] > 0.0 and loc_cfg.get('drop_trailing_text', False) and float(api.get('EVIDENCE_LOSS_WEIGHT', 0.0)) > 0.0:
+        raise ValueError('LOCALIZATION.drop_trailing_text=True requires EVIDENCE_LOSS_WEIGHT == 0.0.')
     if api['NUM_GPUS'] not in (1, 2) or api['TRAIN']['batch_size'] < 1 or api['TRAIN']['gradient_accumulation'] < 1:
         raise ValueError('NUM_GPUS must be 1 or 2; batch_size and gradient_accumulation must be >= 1.')
     enable_k5 = bool(api.get('ENABLE_K5_GATING', True))
@@ -590,6 +891,9 @@ def clean_prepare(api):
         raise ValueError(f'Unsupported DECISION_LOSS_MODE: {decision_loss_mode!r}')
     if label_encoding == 'semantic_multitoken' and decision_loss_mode != 'vocab_ce':
         raise ValueError('semantic_multitoken requires DECISION_LOSS_MODE="vocab_ce".')
+    evidence_loss_mode = str(api.get('EVIDENCE_LOSS_MODE', 'aspect_weighted_mean'))
+    if evidence_loss_mode not in ('aspect_weighted_mean', 'content_token_mean'):
+        raise ValueError(f'Unsupported EVIDENCE_LOSS_MODE: {evidence_loss_mode!r}')
     selection_mode = str(api.get('EVIDENCE_SELECTION_MODE', 'frozen' if 'REFERENCE_SELECTION' in api else 'dynamic'))
     if selection_mode not in ('dynamic', 'frozen'):
         raise ValueError(f'Unsupported EVIDENCE_SELECTION_MODE: {selection_mode!r}')
@@ -703,16 +1007,36 @@ def clean_prepare(api):
     for row in (train_by_id[pid] for pid in order):
         pid = row['id']
         candidate = gated[pid] if pid in selected_set else None
-        encoded.append(clean_encode(api, tok, row, candidate, false_none[pid], contract))
+        aligned_aspects = None
+        aligned_aspects_s = None
+        if candidate is not None:
+            # Compute source-span alignment once per selected pair and reuse for audit + localization.
+            aligned_aspects = {a: {f'review_{s}':
+                align_side(str(row[f'reviewText_{s}']), candidate['supervision'][a][f'review_{s}'])
+                for s in (1, 2)} for a in ASPECT_ORDER}
+            aligned_aspects_s = {a: {'review_1': aligned_aspects[a]['review_2'],
+                                     'review_2': aligned_aspects[a]['review_1']} for a in ASPECT_ORDER}
+            spans.append({'pair_id': pid, 'aspects': aligned_aspects})
+        encoded.append(clean_encode(api, tok, row, candidate, false_none[pid], contract,
+                                    loc_cfg=loc_cfg, prealigned=aligned_aspects))
         row_s, candidate_s = clean_swap(row, candidate)
         masks_s = [(a, 3 - side) for a, side in false_none[pid]]
-        swapped.append(clean_encode(api, tok, row_s, candidate_s, masks_s, contract))
-        if candidate:
-            # Sidecar is an audit; source alignment never silently removes an
-            # accepted noncontiguous Teacher target from the fixed Gold pool.
-            spans.append({'pair_id': pid, 'aspects': {a: {f'review_{s}':
-                align_side(str(row[f'reviewText_{s}']), candidate['supervision'][a][f'review_{s}'])
-                for s in (1, 2)} for a in ASPECT_ORDER}})
+        swapped.append(clean_encode(api, tok, row_s, candidate_s, masks_s, contract,
+                                    loc_cfg=loc_cfg, prealigned=aligned_aspects_s))
+    if loc_cfg['lambda_loc'] > 0.0:
+        per_aspect_valid = {a: sum(int(x['loc_valid'][s][ai]) for x in encoded for s in (0, 1))
+                            for ai, a in enumerate(ASPECT_ORDER)}
+        total_valid_pairs = sum(1 for x in encoded if x['selected'] and any(v for row_v in x['loc_valid'] for v in row_v))
+        print('LOCALIZATION AUDIT:', {
+            'lambda_loc': loc_cfg['lambda_loc'],
+            'drop_trailing_text': loc_cfg['drop_trailing_text'],
+            'selected_pairs': len(selected_set),
+            'pairs_with_valid_spans': total_valid_pairs,
+            'valid_review_aspect_groups': sum(per_aspect_valid.values()),
+            'per_aspect_valid_groups': per_aspect_valid,
+        }, flush=True)
+        if sum(per_aspect_valid.values()) == 0:
+            raise ValueError('Localization is enabled (lambda_loc > 0) but zero valid review-aspect spans were aligned.')
     for split in ('val', 'test'):
         for row in api['prepared'][split]:
             for direction in (row, clean_swap(row)[0]):
@@ -725,7 +1049,8 @@ def clean_prepare(api):
            'quant_4bit': api['QUANT_4BIT'], 'token_contract': contract,
            'decision_loss': api['DECISION_LOSS'], 'label_decision_weight': api['LABEL_DECISION_WEIGHT'],
            'format_token_weight': api['FORMAT_TOKEN_WEIGHT'], 'evidence_loss_weight': api['EVIDENCE_LOSS_WEIGHT'],
-           'aspect_aux_weights': api['ASPECT_AUX_WEIGHTS'], 'teacher_sha256': actual_sha,
+           'aspect_aux_weights': (None if evidence_loss_mode == 'content_token_mean' else api['ASPECT_AUX_WEIGHTS']),
+           'teacher_sha256': actual_sha,
            'selected_ids': selected, 'selection_hash': content_hash(selected),
            'source_hashes': {k: hashlib.sha256(s.encode()).hexdigest() for k, s in sources.items()},
            'raw_gold_hashes': {s: content_hash([(r['id'], r['sample_hash']) for r in api['prepared'][s]])
@@ -749,9 +1074,11 @@ def clean_prepare(api):
            **({} if enable_train_swap else {'enable_train_swap': False}),
            **({} if label_encoding == '1token' else {'label_encoding': label_encoding}),
            **({} if decision_loss_mode == '4logit' else {'decision_loss_mode': decision_loss_mode}),
+           **({} if evidence_loss_mode == 'aspect_weighted_mean' else {'evidence_loss_mode': evidence_loss_mode}),
            'inference': ('step_synchronized_raw_logit_average_symmetry_v1'
                          if enable_sym_tta else 'single_direction_original_only_v1'),
-           'vocabulary_label_smoothing': 0.0, 'lambda_loc': 0.0,
+           'vocabulary_label_smoothing': 0.0, 'lambda_loc': loc_cfg['lambda_loc'],
+           **({} if loc_cfg['lambda_loc'] == 0.0 else {'localization': loc_cfg}),
            'bootstrap': {'replicates': 1000, 'unit': 'validation_reviewer', 'seed': api['SEED']}}
     # Evaluation switch and filesystem destination never change training identity.
     train_key_cfg = copy.deepcopy(cfg)
@@ -780,6 +1107,8 @@ def clean_save_adapter(model, tok, path, metadata):
     path = Path(path)
     path.mkdir(parents=True, exist_ok=True)
     core.lm.save_pretrained(path, safe_serialization=True)
+    if getattr(core, 'loc_head', None) is not None:
+        torch.save(core.loc_head.state_dict(), path / 'loc_head.pt')
     tok.save_pretrained(path)
     clean_write_json(path / 'checkpoint_metadata.json', {
         **metadata, 'base_model': core.cfg['student_model'], 'model_revision': core.cfg['model_revision'],
@@ -1070,8 +1399,24 @@ def clean_train(api, job, device):
                     broadcast_buffers=False, find_unused_parameters=False)
     params = [p for p in model.parameters() if p.requires_grad]
     import bitsandbytes as bnb
-    opt = bnb.optim.PagedAdamW8bit(params, lr=cfg['train']['learning_rate'],
-                                  weight_decay=cfg['train']['weight_decay'], betas=(.9, .999), eps=1e-8)
+    lm_params = loc_decay = loc_nodecay = opt_groups = None
+    if core.loc_head is not None:
+        loc_ids = {id(p) for p in core.loc_head.parameters()}
+        lm_params = [p for p in params if id(p) not in loc_ids]
+        loc_decay = [p for n, p in core.loc_head.named_parameters()
+                     if p.requires_grad and 'bias' not in n and 'embedding' not in n]
+        loc_nodecay = [p for n, p in core.loc_head.named_parameters()
+                       if p.requires_grad and ('bias' in n or 'embedding' in n)]
+        head_lr = float(core.loc_cfg['head_lr'])
+        opt_groups = [
+            {'params': lm_params, 'lr': cfg['train']['learning_rate'], 'weight_decay': cfg['train']['weight_decay']},
+            {'params': loc_decay, 'lr': head_lr, 'weight_decay': cfg['train']['weight_decay']},
+            {'params': loc_nodecay, 'lr': head_lr, 'weight_decay': 0.0},
+        ]
+        opt = bnb.optim.PagedAdamW8bit(opt_groups, betas=(.9, .999), eps=1e-8)
+    else:
+        opt = bnb.optim.PagedAdamW8bit(params, lr=cfg['train']['learning_rate'],
+                                      weight_decay=cfg['train']['weight_decay'], betas=(.9, .999), eps=1e-8)
     total = job['budget']['total_attempted_updates']
     warmup = math.ceil(float(cfg['train']['warmup_ratio']) * total)
     scheduler = torch.optim.lr_scheduler.LambdaLR(opt, lambda step:
@@ -1085,7 +1430,7 @@ def clean_train(api, job, device):
     for epoch in range(total_epochs):
         model.train()
         exposures = torch.zeros(len(encoded), dtype=torch.int32, device=device)
-        sums = torch.zeros(6, dtype=torch.float64, device=device)
+        sums = torch.zeros(16, dtype=torch.float64, device=device)
         windows = pair_windows(len(encoded), world, cfg['train']['batch_size'], cfg['train']['gradient_accumulation'], cfg['seed'], epoch)
         torch.cuda.reset_peak_memory_stats(device)
         for wi, window in enumerate(windows):
@@ -1110,9 +1455,10 @@ def clean_train(api, job, device):
                         scaler.scale(objective).backward()
                     if is_real:
                         exposures[index] += 1
-                        sums[:4] += values.double()
+                        sums[:4] += values[:4].double()
                         sums[4] += 1
                         sums[5] += int(swapped_choice)
+                        sums[6:16] += values[4:14].double()
             scaler.unscale_(opt)
             nonfinite = torch.zeros((), device=device)
             for p in params:
@@ -1137,6 +1483,8 @@ def clean_train(api, job, device):
                 record = {'rank': rank, 'epoch': epoch + 1, 'attempted_updates': attempts,
                           'successful_updates': successes, 'skipped_updates': skipped,
                           'grad_scale': scaler.get_scale(), 'lr': opt.param_groups[0]['lr']}
+                if core.loc_head is not None and len(opt.param_groups) > 1:
+                    record['loc_lr'] = opt.param_groups[1]['lr']
                 with (output / f'events_rank{rank}.jsonl').open('a') as handle:
                     handle.write(json.dumps(record) + '\n')
                 if rank == 0:
@@ -1174,6 +1522,19 @@ def clean_train(api, job, device):
                   'successful_updates': successes, 'skipped_updates': skipped,
                   'peak_allocated_gb_local': torch.cuda.max_memory_allocated(device) / 1024**3,
                   'peak_reserved_gb_local': torch.cuda.max_memory_reserved(device) / 1024**3}
+        if core.loc_head is not None:
+            guided = max(float(sums[8]), 1.0)
+            record['loc_loss_all_pairs'] = float(sums[6] / sums[4])
+            record['loc_loss_guided'] = float(sums[6] / guided) if float(sums[8]) > 0.0 else 0.0
+            record['loc_valid_groups'] = int(round(float(sums[7])))
+            record['loc_guided_pairs'] = int(round(float(sums[8])))
+            record['loc_pos_bce'] = float(sums[9] / guided) if float(sums[8]) > 0.0 else 0.0
+            record['loc_bg_bce'] = float(sums[10] / guided) if float(sums[8]) > 0.0 else 0.0
+            record['loc_mass'] = float(sums[11] / guided) if float(sums[8]) > 0.0 else 0.0
+            record['loc_pos_score'] = float(sums[12] / guided) if float(sums[8]) > 0.0 else 0.0
+            record['loc_bg_score'] = float(sums[13] / guided) if float(sums[8]) > 0.0 else 0.0
+            record['loc_score_separation'] = record['loc_pos_score'] - record['loc_bg_score']
+            record['loc_recall_at_10pct'] = float(sums[14] / sums[15]) if float(sums[15]) > 0.0 else None
         history.append(record)
         clean_rank0_action(lambda: clean_write_json(output / 'training_audit.json', {'budget': job['budget'], 'epochs': history}))
     expected_ckpts = len(cfg['soup']['epochs'])
@@ -1184,7 +1545,7 @@ def clean_train(api, job, device):
         'attempted_updates': attempts, 'successful_updates': successes, 'skipped_updates': skipped,
         'training_seconds': time.perf_counter() - start}))
     # Drop EVERY reference to NF4 weights/optimizer before FP16 candidate loading.
-    del loss, objective, values, p, model, core, lm, params, opt, scheduler, scaler
+    del loss, objective, values, p, model, core, lm, params, lm_params, loc_decay, loc_nodecay, opt_groups, opt, scheduler, scaler
     gc.collect()
     torch.cuda.empty_cache()
     if world > 1:

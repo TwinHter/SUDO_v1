@@ -1,0 +1,509 @@
+{
+  "schema": "sudo-checkpoint-offload-v4",
+  "date": "2026-12-18",
+  "folder_id": "1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu",
+  "runs": 6,
+  "verification_policy": "upload_success_and_drive_id_only_no_post_upload_verification",
+  "bundles": [
+    {
+      "name": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "runs": [
+        80,
+        81,
+        82
+      ],
+      "source_files": 36,
+      "archive_bytes": 213956361,
+      "sha256": "ce5cbd120f6f219d7df62eac38571b70182d1bdaa26aa0bbf7a877a7c7f772bc"
+    },
+    {
+      "name": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "runs": [
+        83,
+        84,
+        85
+      ],
+      "source_files": 27,
+      "archive_bytes": 140646120,
+      "sha256": "0ce6368f965986aeb84a56d9f7dae30bcb140612ca766a5efd8fbaca3a212acc"
+    }
+  ],
+  "files": [
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/README.md",
+      "bytes": 5184,
+      "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/adapter_config.json",
+      "bytes": 1171,
+      "sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bytes": 69782384,
+      "sha256": "f75b6b2c9f25f3c9250659de9592a91a28c73d28b996e6766ec8b78f3157cf5d",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bytes": 909,
+      "sha256": "1fbaec0f09465dd887abda66db2e1c04b1ebc23a527df2695b205da530a23267",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "b6dbd8952ccac5915d535a9d53112e1e4ad5cc207d280c1e55f8d5b8e1f9a061",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_2.0/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/README.md",
+      "bytes": 5184,
+      "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/adapter_config.json",
+      "bytes": 1171,
+      "sha256": "9d02d1afd9909fe264ee3c49fa1338ecc7c3b5c8a51ac4665c1265e5137a0e93",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bytes": 69782384,
+      "sha256": "5ec8f3bfe932f1ab91e302d159e46e14e0a82e88e6232b12b13288183ce93bbc",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bytes": 909,
+      "sha256": "daeef8725b3bd4fcddbb1437b8b8fbd0c80e966bed314d3415e8b14a79aa1395",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "0fedb9fd8597f7bd9c90764b1040156661176a3388f89ebe0dc55c962a68db35",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_2.0/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/README.md",
+      "bytes": 5184,
+      "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/adapter_config.json",
+      "bytes": 1171,
+      "sha256": "96a37ed48e5fe751acd97dd43fa52dcbcb8b45dc48a46250f63e69e9bac98519",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bytes": 69782384,
+      "sha256": "868bf1d1a29e4cd76240a3b041a7d0148028dfd50d52e919299df0af3122f123",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bytes": 909,
+      "sha256": "e52b2de13fd7df7d4c2cbd1193b5667ce3718248b4c95065ff2a970d512faf2a",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "576d7ad5fcce22f52263a29cff8f9672347d649a7a645123c8c2c6dd4155e6e3",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/README.md",
+      "bytes": 5212,
+      "sha256": "4158b1a7403d56f439554ae50c62ac079ef6e73ee056dee51a3e307c372591ec",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/adapter_config.json",
+      "bytes": 1185,
+      "sha256": "c9266b8170d75920aa9b0b40d3676bb2eed95ad040f7eab341e52f8cd50596a8",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bytes": 45118424,
+      "sha256": "f6060408aaa0989a047871bd024d051305503eff7b13c3cdb4d856f79e25d9fd",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/chat_template.jinja",
+      "bytes": 3827,
+      "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bytes": 925,
+      "sha256": "751efb21027638bbab39d483ffe2e8cd71b6bc2670bf56816872a49036881449",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "6b0479b2d543326281ed0d034f272e8fbeebe20f43b096c3e3e95ff45c32cddc",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bytes": 454,
+      "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bytes": 50641,
+      "sha256": "56c78f8ac7a814e3f7275cc03127c5628314da1c313e9b08c08e488cfd8a1f38",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/README.md",
+      "bytes": 5212,
+      "sha256": "4158b1a7403d56f439554ae50c62ac079ef6e73ee056dee51a3e307c372591ec",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/adapter_config.json",
+      "bytes": 1185,
+      "sha256": "d7178fadad48b5e7e1271616daf7adbd25148286b7e5b4b0dc74cc330e37d3e3",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bytes": 45118424,
+      "sha256": "10ceef824c5496ac062f3776dee383e01e16b7143b0596cf085407131ea15bcb",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/chat_template.jinja",
+      "bytes": 3827,
+      "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bytes": 925,
+      "sha256": "440ce7f6d47882eb798e424e3a039e1fe30f9d3f65b34d867e93b10c63e7f345",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "aaa96fff51cdbfd47e2e5b3b3d2943ca26691ccf50aa03ac5e53633c048815c1",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bytes": 454,
+      "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bytes": 50641,
+      "sha256": "56c78f8ac7a814e3f7275cc03127c5628314da1c313e9b08c08e488cfd8a1f38",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/README.md",
+      "bytes": 5212,
+      "sha256": "4158b1a7403d56f439554ae50c62ac079ef6e73ee056dee51a3e307c372591ec",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/adapter_config.json",
+      "bytes": 1185,
+      "sha256": "44d37c6dc7f745d0563ec2b8208d03dd3e305632d82638feea3006f61ff744d3",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bytes": 45118424,
+      "sha256": "b9cc027d3ad6f1f428e78dc37470c86e8c66ee0a5e82b74f9ff1114902d4de69",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/chat_template.jinja",
+      "bytes": 3827,
+      "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bytes": 923,
+      "sha256": "bba4b53197f3f1739f9eba0290cd3e62a5324766b0678d0e75e9655d9ca8b009",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "760881b4405468f56456764fc4cac902b6998af7dcc44de45ebce866af4df4c5",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bytes": 454,
+      "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bytes": 50641,
+      "sha256": "56c78f8ac7a814e3f7275cc03127c5628314da1c313e9b08c08e488cfd8a1f38",
+      "bundle": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "prune_after_upload": false
+    }
+  ],
+  "uploaded_files": [
+    {
+      "name": "sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz",
+      "drive_id": "1CyKPcK5-pyB3BBDBOrOjSALQR4axcl_y",
+      "bytes": 213956361,
+      "sha256": "ce5cbd120f6f219d7df62eac38571b70182d1bdaa26aa0bbf7a877a7c7f772bc",
+      "upload_success": true
+    },
+    {
+      "name": "sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz",
+      "drive_id": "1BudFNyTxFqt0GgDyxRpU3pFdeT-r56AY",
+      "bytes": 140646120,
+      "sha256": "0ce6368f965986aeb84a56d9f7dae30bcb140612ca766a5efd8fbaca3a212acc",
+      "upload_success": true
+    },
+    {
+      "name": "OFFLOAD_MANIFEST_2026-12-18_v39_wave18.json",
+      "drive_id": "1dHmMO7xIjxk0DssHuRf9_Ganbvf7Ojp8",
+      "bytes": 29872,
+      "sha256": "e68999addb779964028e4eb9ea3ccbbcef85c8d83c3ffaff8f12776bef048214",
+      "upload_success": true
+    },
+    {
+      "name": "SHA256SUMS_2026-12-18_v39_wave18.txt",
+      "drive_id": "1FU-X_KMFET_ofaoJnY66ZX-NSn2ljBbR",
+      "bytes": 277,
+      "sha256": "50eda2576dac24a3963b3a348cd80362d251e5e41f1a9d8444ee421eee59a96f",
+      "upload_success": true
+    }
+  ],
+  "pruned": true,
+  "prune_target_files": 24,
+  "prune_target_bytes": 456575778,
+  "deleted_files": 24,
+  "freed_bytes": 456575778
+}

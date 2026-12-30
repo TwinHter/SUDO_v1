@@ -43,3 +43,6 @@ branches or rebuild historical waves just because an old guide describes them.
 ## Testing Policy
 - **Do NOT run tests automatically** after editing code or rebuilding notebooks.
 - Only run unit tests, test suites (e.g., `unittest`, `pytest`, `distillation/tests/*`), or verification test scripts when the user **explicitly asks** to run tests.
+
+## Checkpoint Upload Preference
+- Khi người dùng yêu cầu upload checkpoint hoặc artifact lên Drive, không tải ngược để xác minh và không thêm bước kiểm chứng sau upload. Dùng trạng thái upload thành công và Drive ID làm receipt; giữ nguyên các bước xoá local đã được người dùng cho phép.

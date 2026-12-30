@@ -1,0 +1,70 @@
+{
+  "schema": "sudo-checkpoint-offload-v4",
+  "date": "2026-12-30",
+  "folder_id": "1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu",
+  "scope": "baseline FastText SVM and XGBoost phases 1 and 2",
+  "verification_policy": "upload_success_and_drive_id_only_no_post_upload_verification",
+  "bundles": [
+    {
+      "name": "sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz",
+      "source_files": 4,
+      "archive_bytes": 34768599,
+      "sha256": "79dd9ac2948471bad2ceff1a4b6ff5f7557267844c587996826a12dc9205c795"
+    }
+  ],
+  "files": [
+    {
+      "path": "baseline/original/feature-based-model/fasttext-svm/checkpoint/sudo-svm-checkpoint-phase1.zip",
+      "bytes": 17289865,
+      "sha256": "807b3eb35efe92f59b5976f0b61f5581caf50e549d972c06b10171e412d9609b",
+      "bundle": "sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext-svm/checkpoint/sudo-svm-checkpoint-phase2.zip",
+      "bytes": 13682050,
+      "sha256": "72fd6da72aec8528cd053d2001a2b7cfa47857a7c095a80000d2d296cd897356",
+      "bundle": "sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext_xgboost/checkpoint/sudo-xgboost-checkpoint-phase1.zip",
+      "bytes": 1630658,
+      "sha256": "3d9eb5c5d0f2dd9aa3326793f5b3e2fdf8314cc03cb08d18bf90599c25b34a92",
+      "bundle": "sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "baseline/original/feature-based-model/fasttext_xgboost/checkpoint/sudo-xgboost-checkpoint-phase2.zip",
+      "bytes": 2311907,
+      "sha256": "3f9a03df53a36ad678c238224a123a2b6d6822ec6a1b6f1928e595994238c89b",
+      "bundle": "sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz",
+      "prune_after_upload": true
+    }
+  ],
+  "prune_target_files": 4,
+  "prune_target_bytes": 34914480,
+  "uploaded_files": [
+    {
+      "name": "sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz",
+      "drive_id": "1xTkjS2kBKLyPZ-UG7UljPV1KyS7tHd2q",
+      "bytes": 34768599,
+      "sha256": "79dd9ac2948471bad2ceff1a4b6ff5f7557267844c587996826a12dc9205c795",
+      "upload_success": true,
+      "upload_method": "gdrive CLI"
+    },
+    {
+      "name": "OFFLOAD_MANIFEST_2026-12-30_baseline_fasttext.json",
+      "drive_id": "1VWOHGpSmCxP_h50zbqeBcNczKh5QOUBq",
+      "bytes": 2188,
+      "sha256": "54e985b5fb8890dbef45f5fcc6ae02410e70d41d7556a95e1242ba4c3854a12a",
+      "upload_success": true,
+      "upload_method": "gdrive CLI"
+    }
+  ],
+  "pruned": true,
+  "staging_path": "/private/tmp/sudo-baseline-drive.Wnmnmd",
+  "staging_cleaned": true,
+  "deleted_files": 4,
+  "freed_bytes": 34914480
+}

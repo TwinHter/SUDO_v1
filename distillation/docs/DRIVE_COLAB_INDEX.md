@@ -17,6 +17,20 @@
     - `2026-12-05_v0_v10_initial/` (`1HTPJmfD6oVsDoJC29XJo8CYRJAwZR6rV`) — Đợt 1 (`546` files, `8.725 GiB` gốc)
     - `2026-12-08_qwen06b_5ep/` (`1orizjWeQK2BXBjOvgoFVu-3GMPlrIhPk`) — Đợt 2 (`11` runs `Qwen3-0.6B` 5ep, `60` files, `705.97 MiB` gốc)
     - `2026-12-10_v39_wave1_wave2_and_v31/` (`1-h_OL8CLl4AjcM0W-oQABzL2Ef0L1GpT`) — Đợt 3 (`14` runs `V3.9 Wave 1–2` + `V3.1 0.6B/1.7B`, `56` files, `1,087.60 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 4 (`2026-12-12`, `22` runs `V3.9 Wave 3–8 / Run 13–34`, `88` files nặng, `1.755 GiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 5 (`2026-12-17`, `17` runs `V3.9 Wave 9–13 / Run 35–41, 46–55`, `5` gói `.tar.gz`, `68` files nặng, `1.329 GiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 6 (`2026-12-17`, `12` runs `V3.9 Wave 14–15 / Run 56–67`, `3` gói `.tar.gz`, `54` files nặng, `0.805 GiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 7 (`2026-12-18`, `12` runs `V3.9 Wave 16–17 / Run68–79`, `4` gói `.tar.gz`, `60` file nặng, `0.811 GiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 8 (`2026-12-18`, `6` runs `V3.9 Wave18 / Run80–85`, `2` gói `.tar.gz`, `24` file nặng, `435.42 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 9 (`2026-12-23`, `12` runs `V3.9 Wave19–20 / Run86–97`, `4` gói `.tar.gz`, `42` file nặng, `858.80 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 10 (`2026-12-23`, `12` runs `V3.9 Wave21–22 / Run98–109`, `4` gói `.tar.gz`, `49` file nặng, `891.09 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 11 (`2026-12-24`, `6` runs `V3.9 Wave22–23 / Run110–115`, `3` gói `.tar.gz`, `24` file nặng, `367.65 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 12 (`2026-12-24`, `5` runs `V3.9 Wave23 / Run116–120`, `2` gói `.tar.gz`, `20` file nặng, `371.97 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 13 (`2026-12-24`, `1` run `V3.9 Wave23 / Run121`, `1` gói `.tar.gz`, `3` file nặng, `61.45 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 14 (`2026-12-24`, `1` run `V3.9 Wave23 / Run122`, `1` gói `.tar.gz`, `2` file nặng, `59.44 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 15 (`2026-12-25`, `3` runs `V3.9 Wave23 / Run123–125`, `1` gói `.tar.gz`, `14` file nặng, `163.07 MiB` gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 16 (`2026-12-30`, FastText SVM và XGBoost, phase 1–2, 4 ZIP, 33.30 MiB gốc)
+    - *(Trực tiếp trong `archive_checkpoints/`)* — Đợt 17 (`2026-12-30`, `5` runs `V3.9 Wave24 / Run126–130`, `1` gói `.tar.gz`, `25` file nặng, `273.47 MiB` gốc)
 
 ## 1. Colab Notebooks (`MyDrive/SUDO/colab_notebooks/`)
 ### 1.0 Bộ Chốt Chạy & Ablation Study `best_student/` (ID: `1WqNO1NvWyJ0jpBml9bgtAt4DzrmwdDA4`)
@@ -143,6 +157,242 @@ Khôi phục từ repo root:
 ```bash
 tar -xzf sudo_student_ckpts_2026-12-12_v39_wave3_wave8.tar.gz
 ```
+
+### 5.5 Đợt 5 — 17/12/2026: V3.9 Wave9–Wave13 (Run35–41, 46–55)
+
+Upload trực tiếp vào thư mục `archive_checkpoints` đã có
+([mở Drive](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu)),
+chia thành **5 gói theo wave/nhóm run** (`198–265 MiB`/gói) để tránh ngắt chunk khi Drive API giới hạn request/phút.
+
+- **17 checkpoint** (`16× Qwen3-1.7B` `r35–r41, r46–r48, r50–r55` + `1× Qwen3-0.6B` `r49`), đủ **187 file** adapter/tokenizer/config; giữ nguyên relative path repo.
+- Đã kiểm tra SHA-256 bit-exact `187/187` tệp trong các gói `.tar.gz` cục bộ, đối chiếu khớp byte-size 100% trên Drive cho cả 7 tệp (và round-trip SHA-256 cho 3/5 gói đầu theo yêu cầu dừng sớm kiểm tra tải ngược).
+- Đã xoá **68 file nặng**, giải phóng **1,360.66 MiB (1.329 GiB)**; toàn bộ metadata, config, metrics và predictions giữ local.
+
+| File | Runs | Drive | Bytes | SHA-256 |
+|---|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-17_v39_wave9_11_noformat.tar.gz` | `r35–r37` (3) | [Tải](https://drive.google.com/file/d/1DseyhhaUpMieKhd9Goi6pIdjw8SHVBAw/view) | 208,116,855 | `7d9277e364b7d9b4e59e062b5505dd9839ae384642092369df827713f739be3b` |
+| `sudo_student_ckpts_2026-12-17_v39_wave9_11_main.tar.gz` | `r38–r41` (4) | [Tải](https://drive.google.com/file/d/1yzaqfy9LLHNWpJJbKwG_YWRud7nQDDQ7/view) | 277,491,791 | `538b863a6a027f833318124428c4dc02d08d0736df5156df0157bc32453d62c9` |
+| `sudo_student_ckpts_2026-12-17_v39_wave12_ldw35_06b.tar.gz` | `r46–r49` (4) | [Tải](https://drive.google.com/file/d/1E1cikTEFQEio7jI9hUcOmHuQ5_3_YeU2/view) | 250,224,684 | `e19feacfadacd8ed52b21c0c6b921ad573f35ee4c51032bd0909f358678b5fe4` |
+| `sudo_student_ckpts_2026-12-17_v39_wave13_mainclean.tar.gz` | `r50–r52` (3) | [Tải](https://drive.google.com/file/d/1eGiisLtbHN17WHfrzZGmbA4JLQ10Dod5/view) | 208,122,225 | `970b89e016cdeb1e6d0e478f544a56ba5023aab48eca18e7eaeed26684e20f64` |
+| `sudo_student_ckpts_2026-12-17_v39_wave13_goldonlyclean.tar.gz` | `r53–r55` (3) | [Tải](https://drive.google.com/file/d/1R6A5zdswDzy6H1yr7eVwBcn_RLC6Q9HJ/view) | 208,105,544 | `56fe7578e68b90faf7e3688b8b3b03c94f2ae91986017967539f5d4419bb1b75` |
+| `OFFLOAD_MANIFEST_2026-12-17_v39_wave9_wave13.json` | 17 runs | [Tải](https://drive.google.com/file/d/1X0uovLgnwjDWMGQVA09Wn7MtU5hOCIyz/view) | 86,765 | `5ca0be751bbc0a572115e6b576f4043f8d867231a051d5d610794fe68cbe31d2` |
+| `SHA256SUMS_2026-12-17_v39_wave9_wave13.txt` | checksums | [Tải](https://drive.google.com/file/d/1nqPFbDwTcRZFMZeIZZ0gq4scFz19-Z76/view) | 738 | `95ed47fd07bf4ad572492cfa36fb2da1302aac12e7301f978cec9bf78e7f0c4a` |
+
+Receipt đã xác minh và danh sách SHA-256 theo từng file:
+[`2026-12-17_checkpoint_offload.json`](../results/reports/runs/2026-12-17_checkpoint_offload.json).
+
+Khôi phục từ repo root (giải nén gói tương ứng cần dùng):
+
+```bash
+tar -xzf sudo_student_ckpts_2026-12-17_v39_wave13_mainclean.tar.gz
+```
+
+### 5.6 Đợt 6 — 17/12/2026: V3.9 Wave14–Wave15 (Run56–67)
+
+Upload trực tiếp vào thư mục `archive_checkpoints` đã có
+([mở Drive](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu)),
+chia thành **3 gói theo wave/nhóm run** (`204–241 MiB`/gói).
+
+- **12 checkpoint** (`6× Qwen3-0.6B` Wave 14 `r56–r61` + `6× Qwen3-1.7B` Wave 15 `Loc03 r62–r64` & `Loc08 r65–r67` gồm cả `loc_head.pt`), đủ **138 file** adapter/loc_head/tokenizer/config; giữ nguyên relative path repo.
+- Đã đối chiếu khớp byte-size 100% trên Drive cho cả 5 tệp trước khi prune (không tải ngược về theo yêu cầu).
+- Đã xoá **54 file nặng**, giải phóng **824.27 MiB (0.805 GiB)**; toàn bộ metadata, config, metrics và predictions giữ local.
+
+| File | Runs | Drive | Bytes | SHA-256 |
+|---|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz` | `r56–r61` (6) | [Tải](https://drive.google.com/file/d/1F7ZfFboB1VjAd94OTJm2KVrfzk_C8QsE/view) | 252,604,243 | `642207039c272cc52cbc95f9abfe243f7710f45c47c67df8782c6853b1016771` |
+| `sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz` | `r62–r64` (3) | [Tải](https://drive.google.com/file/d/1752MeXSmaxb87oqz-iZ7Em_KnkRNNx7P/view) | 213,952,497 | `79b6efc483a6c66edba7d6af21aa2f945c688f18f5a36df835b7b5ad9892a274` |
+| `sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz` | `r65–r67` (3) | [Tải](https://drive.google.com/file/d/17kbpU9UGml9Nif_Z5JDWlZ89TnJFC3fR/view) | 213,964,241 | `47e550f59f9b91e3c9ca5a8edcd907e9bcc3634f432ff38e20f87c2e523ebc35` |
+| `OFFLOAD_MANIFEST_2026-12-17_v39_wave14_wave15.json` | 12 runs | [Tải](https://drive.google.com/file/d/1s8wuIAbSjQB4Zi7XktonGOxDE8PwU7an/view) | 53,396 | `2b612d2f7e6c4ad74b90b6aff2804c79b128ebf693931b5dfec5d8b51826ed25` |
+| `SHA256SUMS_2026-12-17_v39_wave14_wave15.txt` | checksums | [Tải](https://drive.google.com/file/d/1nBbVxzHVqjxSZHcURMtJ1PAW7Emf00Re/view) | 499 | `7108f890b1645fd1f825c74c61076e2534fd39e1c410492b00006f0b8a66d16f` |
+
+Receipt và danh sách file:
+[`2026-12-17_wave14_wave15_checkpoint_offload.json`](../results/reports/runs/2026-12-17_wave14_wave15_checkpoint_offload.json).
+
+Khôi phục từ repo root (giải nén gói tương ứng cần dùng):
+
+```bash
+tar -xzf sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz
+```
+
+### 5.7 Đợt 7 — 18/12/2026: V3.9 Wave16–Wave17 (Run68–79)
+
+Đã upload trực tiếp vào [archive_checkpoints cũ](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu), không tạo thư mục mới.
+
+- 12 best-epoch checkpoint: Loc08 K1200 Run68–70; Loc15 Run71–73; 0.6B Loc08 TwoStage Run74–76; 0.6B Loc08 VocabCE Run77–79.
+- 144 file adapter/localization head/tokenizer/config, giữ nguyên relative path repo; chia 4 gói.
+- Cả 4 gói, manifest và checksum đã tải ngược từ Drive và khớp SHA-256. Hash từng file nguồn được ghi trong manifest/receipt.
+- Đã xoá 60 file nặng local, giải phóng **830.32 MiB (0.811 GiB)**; giữ metadata/config, metrics và predictions. Một bản archive Run74–76 bị trùng trong quá trình thử lại quota đã đưa vào thùng rác; giữ bản đã xác minh.
+
+| File | Drive | Bytes | SHA-256 |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-18_v39_wave16_loc08k1200_r68_r70.tar.gz` | [Tải](https://drive.google.com/file/d/1kevx5yp04UYPY-Huc93lkHyk6c6IgoWp/view) | 213,953,137 | `110a9d0bada8d6f8a7b36602aa2aaa9fecea4a0dc8360a82c4cf8fb4e735d317` |
+| `sudo_student_ckpts_2026-12-18_v39_wave16_loc15_r71_r73.tar.gz` | [Tải](https://drive.google.com/file/d/1-6xkXU3C2FllPDSkbSAyQd3OsvmbRmL0/view) | 213,959,775 | `69020a4196eafe1a21cbb2b50c6f68c039ab8ca976e5f4047ec1805898a5739f` |
+| `sudo_student_ckpts_2026-12-18_v39_wave17_06b_loc08_r74_r76.tar.gz` | [Tải](https://drive.google.com/file/d/1-cs7CqKj1aiNsZHJshpVazNvuVnm5TEK/view) | 129,234,951 | `7d84e6b148af9f1f4c34b42a63c7269be4b9b4313271d3c7d3289d24059c621a` |
+| `sudo_student_ckpts_2026-12-18_v39_wave17_06b_loc08vocabce_r77_r79.tar.gz` | [Tải](https://drive.google.com/file/d/1yaEFsskoCb-3t7AkJCLId5PI5q0itMsc/view) | 129,234,563 | `6bb6816f4b49954dea1e51ec81e68bce76ce41eb580823243a67318b4d51ae62` |
+| `OFFLOAD_MANIFEST_2026-12-18_v39_wave16_wave17.json` | [Tải](https://drive.google.com/file/d/1x4Cp-w7QtIp0Tx5HH9RXx7txB8f4w6so/view) | 69,837 | `5e71410635bddb86a6825b5f0bb53c368bc22e6964ff361ab2f3ae68840661c8` |
+| `SHA256SUMS_2026-12-18_v39_wave16_wave17.txt` | [Tải](https://drive.google.com/file/d/1pMxFq1NVqh-4falX2O8ELPJDOe34Ymlx/view) | 532 | `dcac24b9ec0eb3634d44ec4bb0627323515cadf65025aa057eb80a3bf0bf8d26` |
+
+Receipt: [`2026-12-18_wave16_wave17_checkpoint_offload.json`](../results/reports/runs/2026-12-18_wave16_wave17_checkpoint_offload.json).
+
+Khôi phục: tải gói tương ứng, đối chiếu SHA-256 rồi chạy `tar -xzf <ten-goi.tar.gz>` từ repo root. Các file quay lại đúng checkpoint path ban đầu. `curation_manifest.json` mô tả thời điểm download; sau offload dùng receipt này để tìm binaries trên Drive.
+
+### 5.8 Đợt 8 — 18/12/2026: Wave18 (Run80–85)
+
+Upload vào [archive_checkpoints cũ](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu), không tạo thư mục mới.
+
+- Qwen3-1.7B Loc08 Vocab CE Run80–82 và Llama-3.2-1B Loc08 Run83–85, đủ ba seed mỗi nhóm; lưu best-epoch adapter, localization head, tokenizer và config theo relative path repo.
+- Theo yêu cầu người dùng: chỉ ghi trạng thái upload thành công và Drive ID; **không tải ngược, không kiểm chứng sau upload**. SHA-256 trong receipt là hash tính từ bản local trước upload.
+- Đã xoá 24 file nặng local, giải phóng **435.42 MiB**; giữ metrics, predictions, config và metadata. Các checkpoint Run68–79 trở về trước đã offload ở các đợt trên.
+
+| File | Drive | Bytes | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-18_v39_wave18_qwen17b_vocabce_r80_r82.tar.gz` | [Tải](https://drive.google.com/file/d/1CyKPcK5-pyB3BBDBOrOjSALQR4axcl_y/view) | 213,956,361 | `ce5cbd120f6f219d7df62eac38571b70182d1bdaa26aa0bbf7a877a7c7f772bc` |
+| `sudo_student_ckpts_2026-12-18_v39_wave18_llama32_1b_loc08_r83_r85.tar.gz` | [Tải](https://drive.google.com/file/d/1BudFNyTxFqt0GgDyxRpU3pFdeT-r56AY/view) | 140,646,120 | `0ce6368f965986aeb84a56d9f7dae30bcb140612ca766a5efd8fbaca3a212acc` |
+| `OFFLOAD_MANIFEST_2026-12-18_v39_wave18.json` | [Tải](https://drive.google.com/file/d/1dHmMO7xIjxk0DssHuRf9_Ganbvf7Ojp8/view) | 29,872 | `e68999addb779964028e4eb9ea3ccbbcef85c8d83c3ffaff8f12776bef048214` |
+| `SHA256SUMS_2026-12-18_v39_wave18.txt` | [Tải](https://drive.google.com/file/d/1FU-X_KMFET_ofaoJnY66ZX-NSn2ljBbR/view) | 277 | `50eda2576dac24a3963b3a348cd80362d251e5e41f1a9d8444ee421eee59a96f` |
+
+Receipt: [`2026-12-18_wave18_checkpoint_offload.json`](../results/reports/runs/2026-12-18_wave18_checkpoint_offload.json). Khôi phục bằng cách tải gói tương ứng và chạy `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+### 5.9 Đợt 9 — 23/12/2026: Wave19–20 (Run86–97)
+
+Upload vào [archive_checkpoints cũ](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive báo cả 6 upload thành công.
+
+- Qwen3-1.7B Flat 4-Logit CE Run86–88 và Gold-Only Clean Run89–91. Llama-3.2-1B Vocab CE Run92–94 và Gold-Only Clean Run95–97.
+- Đã xoá 42 file nặng local, giải phóng **858.80 MiB**. Giữ metrics, predictions, config và metadata.
+- SHA-256 tính từ file local trước upload. Drive ID và trạng thái thành công làm receipt, không tải ngược.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-23_v39_wave19_qwen17b_flat4ce_r86_r88.tar.gz` | [Mở](https://drive.google.com/file/d/1HWcK98zSteoUZD6TXoonwVk4_IssMOf4/view) | 213,029,869 | `87015d44425a588f930d8631d7a2859e0921eb52f1ebdcf4faa31c8a78ffc4e7` |
+| `sudo_student_ckpts_2026-12-23_v39_wave19_qwen17b_goldonly_r89_r91.tar.gz` | [Mở](https://drive.google.com/file/d/1LwIX6VJbE_hp3TK6PCiTb4mZeYL95Ma2/view) | 207,175,703 | `ee50bbf1c37f9990b2682ab434bf85f546550eebd2bb388993702d67a312c8bc` |
+| `sudo_student_ckpts_2026-12-23_v39_wave20_llama32_1b_vocabce_r92_r94.tar.gz` | [Mở](https://drive.google.com/file/d/1gu2NRD2ZYrQHDfKvXElnFvhFeuoKX3NY/view) | 140,196,810 | `e78c7315d6cca899cd8f14381b569b5298fb4b5f9423e48554b288c79b55181f` |
+| `sudo_student_ckpts_2026-12-23_v39_wave20_llama32_1b_goldonly_r95_r97.tar.gz` | [Mở](https://drive.google.com/file/d/1cRAoDkqTBI5tRGjgCx-5Wmv5-iG_FlsN/view) | 134,363,483 | `c75d718e879d308ed5d8ee3a060835d05b6bb55ffe9f79f1d68ea2ce5baa81cb` |
+| `OFFLOAD_MANIFEST_2026-12-23_v39_wave19_wave20.json` | [Mở](https://drive.google.com/file/d/1rLJ6g1qEH5p3AG5ssHcWr4SrO31wVpdv/view) | 56,742 | `3b4aff4da4b4e4e270134f6f95bf9f199f1d75e2ec47cd5e90dd888105a3da2e` |
+| `SHA256SUMS_2026-12-23_v39_wave19_wave20.txt` | [Mở](https://docs.google.com/document/d/1RJSBWaCTDxpsBsuOWZmxkCrjRUbKK_tAZPaVfCbt_5s/edit) | 677 | `128797e800c75869c1b12c5d6a9da1c87a90d29e844ddf1383dfdd64109ae05f` |
+
+Drive chuyển tệp checksum TXT thành Google Docs. Hash từng archive vẫn có trong manifest JSON và receipt local.
+
+Receipt: [`2026-12-23_wave19_wave20_checkpoint_offload.json`](../results/reports/runs/2026-12-23_wave19_wave20_checkpoint_offload.json). Khôi phục bằng cách tải gói tương ứng rồi chạy `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+
+### 5.10 Đợt 10 — 23/12/2026: Wave21–22 (Run98–109)
+
+Upload vào [archive_checkpoints cũ](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive báo thành công 4 archive và 1 manifest; receipt dựa trên trạng thái upload và Drive ID.
+
+- Wave21: Llama-3.2-1B Flat 4-Logit CE Run98–100; Qwen3-1.7B Loc08 pw1.0 Run101–103.
+- Wave22: Qwen3-1.7B Run104–107 và Llama-3.2-1B Run108–109, seed7.
+- Đã xoá 49 file nặng local, giải phóng **891.09 MiB**; giữ metrics, predictions, config và metadata.
+- Manifest Wave21 riêng từ lần upload bị ngắt đã được thay thế về mặt hồ sơ bằng manifest gộp này.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-23_v39_wave21_llama32_1b_flat4ce_r98_r100.tar.gz` | [Mở](https://drive.google.com/file/d/1Cl1S6QUUjJ0dnusB8Tk6d-c2Bx4--Cvc/view) | 140,643,410 | `1bf7daa6c237f7e96e8395bc392822ebdb709aa70b9432134a744f6995d3a092` |
+| `sudo_student_ckpts_2026-12-23_v39_wave21_qwen17b_loc08_pw10_r101_r103.tar.gz` | [Mở](https://drive.google.com/file/d/1Ks3Zi4MdOwhqyw1sllcbFhiFPGaHWNU5/view) | 213,964,050 | `e835f39afdcbffee56db44dbfabe6f2dc0f0045a2e79edab00f4e240df581917` |
+| `sudo_student_ckpts_2026-12-23_v39_wave22_qwen17b_seed7_r104_r107.tar.gz` | [Mở](https://drive.google.com/file/d/1OclgLClnukL7rs4UyWQOpd-URJATxOYu/view) | 283,341,424 | `b6a478f6474d22d5da6bad34c4e94ee6b52204f91534010e209c43c2df32a177` |
+| `sudo_student_ckpts_2026-12-23_v39_wave22_llama32_1b_seed7_r108_r109.tar.gz` | [Mở](https://drive.google.com/file/d/1cusZsvJvcS8W8GIfZ3TRkG-IMvqw-Orv/view) | 93,759,983 | `fb86e65fcefdea22347222fb1cd609f23f700700d31f25a977d7119a88683671` |
+| `OFFLOAD_MANIFEST_2026-12-23_v39_wave21_wave22_r98_r109.json` | [Mở](https://drive.google.com/file/d/1UAtLhDlIR8QaVwJ1DU34TopkwvAFMqsO/view) | 60,565 | `9db979b3895b7fb113519e6894fd9417250f0d9fbe905a51c3f09a69b78da17e` |
+
+Receipt: [`2026-12-23_wave21_wave22_checkpoint_offload.json`](../results/reports/runs/2026-12-23_wave21_wave22_checkpoint_offload.json). Khôi phục bằng `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+
+### 5.11 Đợt 11 — 24/12/2026: Wave22–23 (Run110–115)
+
+Upload vào [archive_checkpoints cũ](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive báo thành công 3 archive và 1 manifest; receipt dựa trên trạng thái upload và Drive ID.
+
+- Wave22: Llama-3.2-1B Run110–111 và Qwen3-0.6B Run112–114, seed7.
+- Wave23: Qwen3-1.7B Main Run115, seed999.
+- Đã xoá 24 file nặng local, giải phóng **367.65 MiB**; giữ metrics, predictions, config và metadata.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-24_v39_wave22_llama32_1b_seed7_r110_r111.tar.gz` | [Mở](https://drive.google.com/file/d/1AD-aRjGFGkag8hXgrVtw-vKlw4Jqq2On/view) | 91,820,671 | `e69e62f453e97d7c1c38fbe2daa2a1f93c83448883ce50bc32f55c714195f4be` |
+| `sudo_student_ckpts_2026-12-24_v39_wave22_qwen06b_seed7_r112_r114.tar.gz` | [Mở](https://drive.google.com/file/d/1EGaQ78idoQHqfYcYsGArFYhwTMBSVFG3/view) | 128,263,968 | `d74f08d1530db55cc0f721eb5102eb757e0665a1c71caf066511fe8a34e0e704` |
+| `sudo_student_ckpts_2026-12-24_v39_wave23_qwen17b_seed999_r115.tar.gz` | [Mở](https://drive.google.com/file/d/1r-OQWLmByOD3uqzQmhX32zXG3awmnOuV/view) | 71,319,561 | `ef0e5fbf2476ae6d17e48001f544f189c9e47ae651d6ff110911b237ade48458` |
+| `OFFLOAD_MANIFEST_2026-12-24_v39_wave22_wave23_r110_r115.json` | [Mở](https://drive.google.com/file/d/147qfncc-CS_CbtngAjoe2G8zJcX1b1fY/view) | 30,521 | `94b1b8ceb30a1b9317503972f7c19b4b57d698f7fe51816e6e222fdb5aef151e` |
+
+Receipt: [`2026-12-24_wave22_wave23_checkpoint_offload_r110_r115.json`](../results/reports/runs/2026-12-24_wave22_wave23_checkpoint_offload_r110_r115.json). Khôi phục bằng `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+### 5.12 Đợt 12 — 24/12/2026: Wave23 (Run116–120)
+
+Đã upload 2 gói và manifest vào [archive_checkpoints](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive trả ID thành công cho cả 3 file.
+
+- Qwen3-1.7B Run116–118 và Llama-3.2-1B Run119–120, seed 999.
+- Đã xoá 20 file nặng local, giải phóng **371.97 MiB**. Giữ metrics, predictions, config và metadata.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-24_v39_wave23_qwen17b_seed999_r116_r118.tar.gz` | [Mở](https://drive.google.com/file/d/1eUAKfK1QlGfPwdhj3-UPRq-XXUBzGm-i/view) | 212,008,605 | `8ea295861886bb7e7c36d503d8960deafc6f2dbe325ae6f5e5fcb1cc09e2a380` |
+| `sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_seed999_r119_r120.tar.gz` | [Mở](https://drive.google.com/file/d/1GPEIm5y-ygCPdMhyBt-ZapZK1t_fhpfr/view) | 93,762,038 | `12efdddd2e70cb8774ca7ab992f0c8e55ea796f8c4738f00433226d262382608` |
+| `OFFLOAD_MANIFEST_2026-12-24_v39_wave23_r116_r120.json` | [Mở](https://drive.google.com/file/d/1UrPiCuylHsEBvuKUaV0oW8PDrFeNe6EB/view) | 25,569 | `6a26ed75a80f36d6bd0a1d08eab61d3a2f541a4f9769f72fd2e6fd57a3deb52d` |
+
+Receipt: [`2026-12-24_wave23_checkpoint_offload_r116_r120.json`](../results/reports/runs/2026-12-24_wave23_checkpoint_offload_r116_r120.json). Khôi phục bằng `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+### 5.13 Đợt 13 — 24/12/2026: Wave23 (Run121)
+
+Đã upload 1 gói và manifest vào [archive_checkpoints](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive trả ID thành công cho cả 2 file.
+
+- Llama-3.2-1B Flat 4-Logit CE Run121, seed 999.
+- Đã xoá 3 file nặng local, giải phóng **61.45 MiB**. Giữ metrics, predictions, config và metadata.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz` | [Mở](https://drive.google.com/file/d/1ggOerJMzJaxDboRAoPjwCDKqysAiN9a3/view) | 46,881,437 | `96947a63ff793fbabb6edf80ce3ab81a31495582694b28b613d224554b34b7cc` |
+| `OFFLOAD_MANIFEST_2026-12-24_v39_wave23_r121.json` | [Mở](https://drive.google.com/file/d/121mSqWqMiwE1MpmPLPZxK7_0HoYKzANC/view) | 4,976 | `9399eecd0c628dda3cdb65206b2466f40345c487ebf5cb1c2e99fc626ffa3d11` |
+
+Receipt: [`2026-12-24_wave23_checkpoint_offload_r121.json`](../results/reports/runs/2026-12-24_wave23_checkpoint_offload_r121.json). Khôi phục bằng `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+### 5.14 Đợt 14 — 24/12/2026: Wave23 (Run122)
+
+Đã upload 1 gói và manifest vào [archive_checkpoints](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive trả ID thành công cho cả 2 file.
+
+- Llama-3.2-1B Gold-Only Clean Run122, seed 999.
+- Đã xoá 2 file nặng local, giải phóng **59.44 MiB**. Giữ metrics, predictions, config và metadata.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_goldonly_seed999_r122.tar.gz` | [Mở](https://drive.google.com/file/d/1AmJREH1C9KYcKc5gN9FZEO3AuaY5hC4b/view) | 44,938,110 | `835069c33c344ba8336adfe46e5b44477b564c59cc4551b95a4fa156cbeacffd` |
+| `OFFLOAD_MANIFEST_2026-12-24_v39_wave23_r122.json` | [Mở](https://drive.google.com/file/d/1AxZIEZUTSmCCxD8ZmKaZTCg-g00dEHWA/view) | 4,464 | `4f17f721f15586581ef2b567401d66e66493c86a7940a15ea0894ef1ff8db879` |
+
+Receipt: [`2026-12-24_wave23_checkpoint_offload_r122.json`](../results/reports/runs/2026-12-24_wave23_checkpoint_offload_r122.json). Khôi phục bằng `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+### 5.15 Đợt 15 — 25/12/2026: Wave23 (Run123–125)
+
+Đã upload gói checkpoint và manifest vào [archive_checkpoints](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive trả ID cho cả hai file.
+
+- Qwen3-0.6B seed 999, Main Loc08 Run123, Vocab CE Run124 và Gold-Only Clean Run125.
+- Đã xoá 14 file nặng local, giải phóng **163.07 MiB**. Giữ metrics, predictions, config và metadata.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-25_v39_wave23_qwen06b_seed999_r123_r125.tar.gz` | [Mở](https://drive.google.com/file/d/1cQTdcqAGnsfp4fVUt1B8brOfCxgTiG9F/view) | 128,258,945 | `5b40053ab3431a905ebb75fdb0d80471a41e26152cfaa5520463f4f7beae10f0` |
+| `OFFLOAD_MANIFEST_2026-12-25_v39_wave23_r123_r125.json` | [Mở](https://drive.google.com/file/d/1el-X6CTkC-ZAJUyWq9PhRNaIpj0tkhWP/view) | 16,833 | `b0514363457a917cff540f1423dc8d7de68f7d0eb2f459a554db42e9002288ad` |
+
+[Biên nhận upload](../results/reports/runs/2026-12-25_wave23_checkpoint_offload_r123_r125.json). Khôi phục bằng `tar -xzf <ten-goi.tar.gz>` từ repo root.
+
+### 5.16 Đợt 16 — 30/12/2026: checkpoint baseline FastText
+
+Đã upload 4 ZIP của SVM và XGBoost (phase 1–2) trong một gói cùng manifest vào [archive_checkpoints](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Đã xoá 4 ZIP local, giải phóng **33.30 MiB**.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz` | [Mở](https://drive.google.com/file/d/1xTkjS2kBKLyPZ-UG7UljPV1KyS7tHd2q/view) | 34,768,599 | `79dd9ac2948471bad2ceff1a4b6ff5f7557267844c587996826a12dc9205c795` |
+| `OFFLOAD_MANIFEST_2026-12-30_baseline_fasttext.json` | [Mở](https://drive.google.com/file/d/1VWOHGpSmCxP_h50zbqeBcNczKh5QOUBq/view) | 2,188 | `54e985b5fb8890dbef45f5fcc6ae02410e70d41d7556a95e1242ba4c3854a12a` |
+
+[Biên nhận upload](../results/reports/runs/2026-12-30_baseline_fasttext_checkpoint_offload.json). Chạy `tar -xzf sudo_baseline_ckpts_2026-12-30_fasttext_svm_xgboost_phase1_phase2.tar.gz` từ repo root để khôi phục 4 ZIP vào đường dẫn gốc.
+
+### 5.17 Đợt 17 — 30/12/2026: Wave24 (Run126–130)
+
+Đã upload gói checkpoint và manifest vào [archive_checkpoints](https://drive.google.com/drive/folders/1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu). Drive trả ID cho cả hai file.
+
+- Qwen3-0.6B Loc08 Flat 4-Logit CE, seed 42/123/2026/7/999, epoch 3.
+- Đã xoá 25 file nặng local, giải phóng **273.47 MiB**. Giữ metrics, predictions, config và metadata.
+
+| File | Drive | Bytes local | SHA-256 local |
+|---|---|---:|---|
+| `sudo_student_ckpts_2026-12-30_v39_wave24_qwen06b_flat4ce_r126_r130.tar.gz` | [Mở](https://drive.google.com/file/d/1d1rYz-KImNYIuvgAnbFNtuMgCVT3NUGw/view) | 215,404,307 | `55ed8872a25645e05302827098cea867ce079a6cbc5a415d761a534731709e3f` |
+| `OFFLOAD_MANIFEST_2026-12-30_v39_wave24_r126_r130.json` | [Mở](https://drive.google.com/file/d/17Ver1YGNaWALi2j4HYO9YN6vCqmj9XJG/view) | 28,573 | `eb28a3cb820d8e1e4266e0307605db1a93e650470c0a6720cd246cd198e4ea0a` |
+
+[Biên nhận upload](../results/reports/runs/2026-12-30_wave24_checkpoint_offload_r126_r130.json). Khôi phục bằng `tar -xzf sudo_student_ckpts_2026-12-30_v39_wave24_qwen06b_flat4ce_r126_r130.tar.gz` từ repo root.
 
 Các link Colab tại phần 1 là bản lưu trên Drive tại thời điểm ghi index;
 không tự đổi theo notebook local. Recipe Main mới và sáu Wave9 nằm trong

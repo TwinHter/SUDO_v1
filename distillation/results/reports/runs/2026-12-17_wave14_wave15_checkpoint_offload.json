@@ -1,0 +1,922 @@
+{
+  "schema": "sudo-checkpoint-offload-v2",
+  "date": "2026-12-17",
+  "folder_id": "1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu",
+  "runs": 12,
+  "source_files": 138,
+  "source_bytes": 864530850,
+  "total_archive_bytes": 680520981,
+  "prune_target_files": 54,
+  "prune_target_bytes": 864312966,
+  "bundles": [
+    {
+      "name": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "runs": 6,
+      "run_names": [
+        "student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42",
+        "student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123",
+        "student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026",
+        "student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42",
+        "student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123",
+        "student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026"
+      ],
+      "source_files": 66,
+      "source_bytes": 337869990,
+      "archive_bytes": 252604243,
+      "archive_sha256": "642207039c272cc52cbc95f9abfe243f7710f45c47c67df8782c6853b1016771"
+    },
+    {
+      "name": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "runs": 3,
+      "run_names": [
+        "student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42",
+        "student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123",
+        "student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026"
+      ],
+      "source_files": 36,
+      "source_bytes": 263330429,
+      "archive_bytes": 213952497,
+      "archive_sha256": "79b6efc483a6c66edba7d6af21aa2f945c688f18f5a36df835b7b5ad9892a274"
+    },
+    {
+      "name": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "runs": 3,
+      "run_names": [
+        "student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42",
+        "student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123",
+        "student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026"
+      ],
+      "source_files": 36,
+      "source_bytes": 263330431,
+      "archive_bytes": 213964241,
+      "archive_sha256": "47e550f59f9b91e3c9ca5a8edcd907e9bcc3634f432ff38e20f87c2e523ebc35"
+    }
+  ],
+  "files": [
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 40422168,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 909,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 40422168,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 911,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 40422168,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 909,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 40422168,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 911,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 40422168,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 911,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 40422168,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 909,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 69782384,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 909,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/loc_head.pt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 2104929,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_2.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 69782384,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 909,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/loc_head.pt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 2104929,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_2.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 69782384,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 911,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/loc_head.pt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 2104929,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_3.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 69782384,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 911,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/loc_head.pt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 2104929,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42/checkpoints/epoch_3.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 69782384,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 911,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/loc_head.pt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 2104929,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123/checkpoints/epoch_3.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/README.md",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 5184,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/adapter_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 1171,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/adapter_model.safetensors",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 69782384,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/added_tokens.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 707,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/chat_template.jinja",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 4168,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/checkpoint_metadata.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 909,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/loc_head.pt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 2104929,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/merges.txt",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 1671853,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/special_tokens_map.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 613,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/tokenizer.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 11422654,
+      "prune_after_verification": true
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/tokenizer_config.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 5404,
+      "prune_after_verification": false
+    },
+    {
+      "path": "distillation/results/student/student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026/checkpoints/epoch_2.0/vocab.json",
+      "bundle": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "bytes": 2776833,
+      "prune_after_verification": true
+    }
+  ],
+  "verified": true,
+  "verification": "remote_exact_bytes_size_match",
+  "verified_at": "2026-12-17T13:38:35.097863+00:00",
+  "drive_files": [
+    {
+      "name": "sudo_student_ckpts_2026-12-17_v39_wave14_06b_r56_r61.tar.gz",
+      "drive_id": "1F7ZfFboB1VjAd94OTJm2KVrfzk_C8QsE",
+      "bytes": 252604243,
+      "sha256": "642207039c272cc52cbc95f9abfe243f7710f45c47c67df8782c6853b1016771"
+    },
+    {
+      "name": "sudo_student_ckpts_2026-12-17_v39_wave15_loc03_r62_r64.tar.gz",
+      "drive_id": "1752MeXSmaxb87oqz-iZ7Em_KnkRNNx7P",
+      "bytes": 213952497,
+      "sha256": "79b6efc483a6c66edba7d6af21aa2f945c688f18f5a36df835b7b5ad9892a274"
+    },
+    {
+      "name": "sudo_student_ckpts_2026-12-17_v39_wave15_loc08_r65_r67.tar.gz",
+      "drive_id": "17kbpU9UGml9Nif_Z5JDWlZ89TnJFC3fR",
+      "bytes": 213964241,
+      "sha256": "47e550f59f9b91e3c9ca5a8edcd907e9bcc3634f432ff38e20f87c2e523ebc35"
+    },
+    {
+      "name": "OFFLOAD_MANIFEST_2026-12-17_v39_wave14_wave15.json",
+      "drive_id": "1s8wuIAbSjQB4Zi7XktonGOxDE8PwU7an",
+      "bytes": 53396,
+      "sha256": "2b612d2f7e6c4ad74b90b6aff2804c79b128ebf693931b5dfec5d8b51826ed25"
+    },
+    {
+      "name": "SHA256SUMS_2026-12-17_v39_wave14_wave15.txt",
+      "drive_id": "1nBbVxzHVqjxSZHcURMtJ1PAW7Emf00Re",
+      "bytes": 499,
+      "sha256": "7108f890b1645fd1f825c74c61076e2534fd39e1c410492b00006f0b8a66d16f"
+    }
+  ],
+  "local_pruned_files": 54,
+  "local_freed_bytes": 864312966
+}

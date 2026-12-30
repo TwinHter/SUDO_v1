@@ -257,6 +257,7 @@ credentials/
 **/results/**/teacher_priority_selection.json
 # Checkpoint offload receipts are small reproducibility artifacts.
 !/distillation/results/reports/runs/*_checkpoint_offload.json
+!/distillation/results/reports/runs/*_checkpoint_offload_r*.json
 
 # Generated slide exports stay with local reports/Drive.
 /distillation/results/**/*.pptx

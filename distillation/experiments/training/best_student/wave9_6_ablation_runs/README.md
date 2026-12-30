@@ -1,6 +1,6 @@
 # Wave 9 — Hoàn thiện ablation 1.7B, Train Swap OFF
 
-Trạng thái: **đã chuẩn bị lại 6 notebook, chưa chạy training**. Theo yêu cầu mới, Run39 thử **EW=1.0**; Run40 thay thử giảm LR bằng **Main không Swap seed42** để lấp đối chứng còn thiếu. Giữ LR2e-4 cho cả6. Chưa chuyển sang 0.6B vì cấu hình 1.7B hiện tại chưa đủ ablations ba seed.
+Trạng thái 12/12/2026: **đã tải và curate Run35/36/38/39/40; còn Run37 chưa có kết quả**. Run35 s42 chọn epoch2, Val0.6869/Test0.6818/Exact0.3244; Run36 s123 chọn epoch3, Val0.6926/Test0.7081/Exact0.3512. Run39 EW1.0 s2026 chọn epoch2, Val0.6891/Test0.6989/Exact0.3659; đã có đối chứng Run38. [Kết quả và audit](../../../../results/reports/runs/2026-12_v3_9_best_student_ablations.md#13-wave-9--run3536-noformat--noswap-tải-12122026). Theo yêu cầu mới, Run39 thử **EW=1.0**; Run40 thay thử giảm LR bằng **Main không Swap seed42** để lấp đối chứng còn thiếu. Giữ LR2e-4 cho cả6. Chưa chuyển sang 0.6B vì cấu hình 1.7B hiện tại chưa đủ ablations ba seed.
 
 Cố định `pw=0.90`, `p_w=0.5`, nhãn semantic 1-token `First/Second/Same/Missing`, **Train Swap OFF**, **Sym-TTA ON**. EW1.0 là biến thể thăm dò; Main vẫn EW0.5.
 
@@ -13,7 +13,7 @@ Cố định `pw=0.90`, `p_w=0.5`, nhãn semantic 1-token `First/Second/Same/Mis
 | [Run39](Run39_V39_Sem1Tok_NoSwapEW1_PW09_PWeight05_17B_s2026.ipynb) | Tăng evidence weight lên 1.0 | 2026 | 0.05 | 1.0 | 0.0002 | Run38 |
 | [Run40](Run40_V39_Sem1Tok_NoSwapReference_PW09_PWeight05_17B_s42.ipynb) | Bổ sung Main không Swap seed42 | 42 | 0.05 | 0.5 | 0.0002 | — |
 
-Run35 so với Run40 chỉ khác format weight ở seed42. Run37/39 so với Run38 chỉ khác format weight hoặc evidence weight ở seed2026. Các đối chứng này đều mới chuẩn bị, chưa có kết quả. Run36 còn thiếu Main không Swap seed123 ở FTW0.05/EW0.5.
+Run35 so với Run40 chỉ khác format weight ở seed42. Run37/39 so với Run38 chỉ khác format weight hoặc evidence weight ở seed2026. Run35/38/39/40 đã có kết quả; Run37 chưa có kết quả. Run36 còn thiếu Main không Swap seed123 ở FTW0.05/EW0.5.
 
 ## Phạm vi chính xác của ablation format
 
@@ -41,12 +41,11 @@ Giảm LR có thể dùng để khảo sát cập nhật thận trọng hơn ho�
 
 | Nhóm tại pw0.90/p_w0.5, semantic 1-token, Swap OFF | Đã có kết quả | Đã chuẩn bị trong Wave9 | Còn thiếu sau khi chạy thành công Wave9 |
 |---|---|---|---|
-| Main, FTW0.05/EW0.5 | 0/3 seed | Run40 s42, Run38 s2026 | s123 |
-| NoFormat, FTW0/EW0.5 | 0/3 seed | Run35/36/37 s42/s123/s2026 | 0 seed, nếu cả3 hoàn tất |
-| Gold-Only, K0/EW0/FTW0.05 | 0/3 seed | Chưa chuẩn bị trong đợt6 runs | s42/s123/s2026 |
-| EW1.0 thăm dò, K1660/FTW0.05 | 0/3 seed | Run39 s2026 | s42/s123 nếu đưa EW1.0 vào bảng so sánh ba seed |
+| Main, FTW0.05/EW0.5 | 2/3 seed: Run40 s42, Run38 s2026 | — | s123 |
+| NoFormat, FTW0/EW0.5 | 2/3 seed: Run35 s42, Run36 s123 | Run37 s2026 chưa có kết quả | 0 seed nếu Run37 hoàn tất |
+| EW1.0 thăm dò, K1660/FTW0.05 | 1/3 seed: Run39 s2026 | — | s42/s123 nếu đưa EW1.0 vào bảng so sánh ba seed |
 
-Chưa thể coi bảng ablation 1.7B theo recipe mới là hoàn tất. Ưu tiên tiếp sau6 run này: Main NoSwap seed123 và Gold-Only NoSwap ba seed. Với các ablations loss/encoding khác trong họ V3.9 cũ, báo cáo “đủ6/6 runs” chỉ nói đủ một wave lịch sử, không có nghĩa mọi nhánh đều đủ ba seed ở recipe hiện tại. Nhánh nào dùng cho kết luận paper phải được đối chiếu đúng điều kiện và seed; không tự mở lại grid pw/p_w hoặc đổi bộ nhãn đã chốt.
+Chưa thể coi bảng ablation 1.7B theo recipe mới là hoàn tất. Main NoSwap seed123 đã chuẩn bị ở Run41. Gold-Only Swap ON đã đủ ba seed Run33/31/32; không chạy lại Gold-Only, các biến thể NoSwap Run42–44 đã hủy. Với các ablations loss/encoding khác trong họ V3.9 cũ, báo cáo “đủ6/6 runs” chỉ nói đủ một wave lịch sử, không có nghĩa mọi nhánh đều đủ ba seed ở recipe hiện tại. Nhánh nào dùng cho kết luận paper phải được đối chiếu đúng điều kiện và seed; không tự mở lại grid pw/p_w hoặc đổi bộ nhãn đã chốt.
 
 Sym-TTA có thể được so với original-only trên cùng checkpoint thông qua metrics/predictions đã xuất, không nhất thiết tốn thêm một training run; cần kiểm tra artifacts sau khi có kết quả Main mới. Chỉ ưu tiên chuẩn bị scaling0.6B sau khi phần1.7B cần báo cáo đã hoàn tất; chưa tạo hoặc launch0.6B trong đợt này.
 
@@ -85,7 +84,7 @@ Builder: [build_wave9_6_ablation_runs.py](../../../resources/build_wave9_6_ablat
 /opt/anaconda3/bin/python distillation/experiments/resources/build_wave9_6_ablation_runs.py
 ```
 
-Đã compile tĩnh từng code cell và exact exported worker, capture đủ8 roles, đối chiếu settings/nhãn/runtime hashes và output riêng. Outputs rỗng, execution counts=None. Không chạy unit tests, smoke, model hoặc training; chưa ghi kết quả cho các runs chuẩn bị.
+Đã compile tĩnh từng code cell và exact exported worker, capture đủ8 roles, đối chiếu settings/nhãn/runtime hashes và output riêng. Outputs rỗng, execution counts=None. Đây là kiểm tra trước khi chạy; không chạy unit tests, smoke, model hoặc training local. Run35/36/39 hiện đã có kết quả Kaggle như đầu tài liệu.
 
 ## Review độc lập — 12/12/2026
 

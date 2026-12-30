@@ -1,0 +1,751 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{soul}
+\sethlcolor{yellow!35}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{hhline}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% Journal typography and spacing (VNUHCM Journal of Science & Technology Development)
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{topsep=2pt,itemsep=3pt,parsep=0pt,leftmargin=1.5em}
+
+% Section and subsection headings: Arabic numbering with trailing period
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+
+% Table and figure captions: bold label + period, 11pt centered
+\captionsetup[table]{labelfont=bf,labelsep=period,font=small,justification=centering,skip=6pt}
+\captionsetup[figure]{labelfont=bf,labelsep=period,font=small,justification=centering,skip=6pt}
+
+\renewcommand{\refname}{References}
+
+% Domain macros preserved from v2
+\newcommand{\nul}{\textnormal{\textsc{Null}}}
+\newcommand{\asp}[1]{\textit{#1}}
+\newcommand{\promptfont}{\fontsize{7}{9}\selectfont}
+\soulregister\ref7
+\soulregister\cite7
+\soulregister\nul0
+
+\begin{document}
+
+% =============================================================================
+% Title and Author Block (Single-Column Journal Style)
+% =============================================================================
+\begin{center}
+{\fontsize{20}{25}\selectfont
+Question-Guided Prompting with Lexical Knowledge Enrichment for Implicit Comparative Opinion Mining\par}
+\vspace{10pt}
+{\fontsize{14}{18}\selectfont Anonymous Authors\par}
+% If the submission is non-anonymous / camera-ready, replace "Anonymous Authors" above with:
+% {\fontsize{12}{15}\selectfont
+% Dang-Nguyen H. Nguyen\textsuperscript{1}, Huy-Phuoc Nguyen\textsuperscript{1},
+% Van-Thin Dang\textsuperscript{1}\\[4pt]
+% % Note: Section 11 (Author contributions) from the reference journal submission also lists
+% % L.Thuy-Ngan Nguyen as a fourth contributor; add here if included in the author list.
+% \textit{\textsuperscript{1}University of Information Technology, Vietnam National University, Ho Chi Minh City, Viet Nam}\\
+% \texttt{23521045@gm.uit.edu.vn, 23521234@gm.uit.edu.vn, thindv@uit.edu.vn}\par}
+\end{center}
+\vspace{2pt}
+
+% =============================================================================
+% Abstract and Keywords
+% =============================================================================
+\section*{Abstract}
+Implicit comparative opinion mining aims to infer user preferences when comparisons are expressed indirectly across separate product reviews. This study addresses aspect-level pairwise comparison on the SUDO dataset, where each instance consists of two beer reviews written by the same user. The model jointly predicts comparative relations for appearance, aroma, palate, and taste, indicating whether the first product is preferred, the second product is preferred, no clear preference is identified, or sufficient aspect information is unavailable. We propose a structured question-answering (QA) formulation based on T5-large with LoRA fine-tuning. As part of Knowledge Enrichment, candidate words in the reviews are compared with manually defined aspect seed terms using WordNet similarity. The selected lexical cues are then added to the prompt. The original review text remains the main input, while the selected lexical cues are included as supporting information. Experimental results on SUDO show that the proposed method achieves a Micro-F1 of \hl{61.65\% ($\pm$1.04)} and a Macro-F1 of \hl{62.22\% ($\pm$1.00)}, improving Micro-F1 and Macro-F1 by approximately \hl{4.9} percentage points over the fine-tuned T5-large baseline reported in the original SUDO study.
+
+\vspace{6pt}
+\noindent\textcolor{gray!55}{\rule{\linewidth}{0.75pt}}
+\vspace{2pt}
+
+\section*{Keywords}
+Implicit comparative opinion mining, aspect-based sentiment analysis, question answering, prompt engineering, WordNet, LoRA, T5
+
+% =============================================================================
+% 1. Introduction
+% =============================================================================
+\section{Introduction}\label{sec:intro}
+Users often evaluate multiple products over time, but they rarely compare two products directly within the same review. Instead, each product is typically discussed in a separate review, possibly written at a different time and under different usage experiences. Consequently, explicit comparative expressions such as ``better than'' or ``worse than'' are often unavailable. The user's relative preference must therefore be inferred by jointly examining the descriptions, evaluations, and sentiment expressed across the two reviews. This inference becomes more challenging at the aspect level because a user may prefer one product with respect to taste while favoring another in terms of appearance, aroma, or palate. Moreover, the relevant evidence may be expressed through different words in each review and may appear in different parts of the text, making implicit aspect-level comparison more difficult than identifying direct comparative statements.
+
+The SUDO benchmark~\cite{sudo} formulates this problem as implicit pairwise comparison between two reviews written by the same user. Given a pair of beer reviews, a model predicts the comparative relation for four aspects: \asp{appearance}, \asp{aroma}, \asp{palate}, and \asp{taste}. For each aspect, the output indicates whether the first product is preferred, the second product is preferred, the two products are evaluated similarly, or at least one review does not provide sufficient information about that aspect. The task therefore requires the model not only to identify evaluative evidence, but also to distinguish an equal or neutral comparison from the absence of aspect-related information.
+
+Evidence for an aspect may be distributed across two independently written reviews and expressed through different terms. For instance, a user may describe the appearance of one beer through its ``foam'' and that of another through its ``lacing'' without explicitly mentioning the aspect itself. Related aspects may also share vocabulary: terms such as \asp{fruit}, \asp{malt}, \asp{sweetness}, and \asp{bitterness} can describe either aroma or taste, depending on the context. Identifying the relationship between these expressions and their corresponding aspects is therefore important for inferring comparative preferences.
+
+To address this challenge, we formulate implicit comparative opinion mining as a structured question-answering (QA) task. A single comparative question guides the model to jointly predict preferences across four aspects in a predefined order. We further incorporate an aspect-oriented Knowledge Enrichment (KE) mechanism that extracts lexical cues from both reviews using WordNet-based semantic similarity and associates them with their corresponding aspect definitions within the prompt. This design explicitly connects aspect definitions with potentially relevant expressions from the reviews while preserving the original review context for comparative inference. We adopt Low-Rank Adaptation (LoRA) to fine-tune T5-large with a reduced number of trainable parameters.
+
+The main contributions of this work are as follows:
+\begin{itemize}
+\item We propose a question-guided formulation for aspect-level implicit comparative opinion mining that integrates aspect definitions and comparative label descriptions into a unified prompt for joint preference prediction.
+\item We introduce an aspect-oriented lexical knowledge enrichment mechanism that uses WordNet-based semantic similarity to explicitly associate expressions from paired reviews with their corresponding aspect definitions.
+\item We evaluate the proposed framework on the SUDO benchmark~\cite{sudo}, achieving improvements of \hl{4.86 and 4.89} percentage points in Micro-F1 and Macro-F1, respectively, over the previously reported fine-tuned T5 baseline.
+\end{itemize}
+
+% =============================================================================
+% 2. Related Work
+% =============================================================================
+\section{Related Work}\label{sec:related}
+\subsection{Sentiment Analysis and Opinion Mining}\label{sec:related_com}
+Comparative Opinion Mining (COM) originated from the pioneering work of Jindal and Liu~\cite{jindal}, who formalized the task of identifying comparative sentences and extracting comparative relations using class sequential rules and supervised learning. Comparative opinion mining was later extended to identifying preferred entities in comparative sentences~\cite{ganapathi}. Early approaches relied heavily on explicit comparative indicators (e.g., ``better than,'' ``preferred over'') and linguistic syntax trees. However, in real-world scenarios---such as same-user reviews written at different times---explicit comparative keywords are frequently absent. To address this gap, Nguyen et al.~\cite{sudo} introduced the SUDO dataset, shifting the paradigm toward implicit comparative opinion mining. Their benchmark requires models to infer relative preference across separate reviews without relying on explicit comparative patterns.
+
+Aspect-Based Sentiment Analysis (ABSA)~\cite{absa} aims to identify fine-grained aspects and their corresponding sentiments within text. Early ABSA systems relied on feature engineering and traditional machine learning methods. On the SUDO dataset~\cite{sudo}, baseline fine-tuned T5 models demonstrate strong generation capabilities but still struggle to distinguish closely related aspects when evaluative terms overlap significantly.
+
+\subsection{Question-Guided Prompting and Lexical Knowledge Enrichment}\label{sec:related_qa}
+Recent encoder--decoder language models, such as T5, have demonstrated that diverse NLP tasks can be unified under a text-to-text generation framework~\cite{t5}. Building upon this paradigm, instruction-based prompting explicitly describes the task objective and output format using natural language instructions, enabling more effective task guidance for language models~\cite{flan}. Our question-guided formulation draws inspiration from instruction-based prompting in its explicit specification of the task objective, label semantics, and expected output format. However, the proposed formulation expresses the comparative objective directly through a single question without providing explicit procedural instructions on how to identify relevant evidence, compare the two reviews, or derive the final predictions. The model is expected to infer the comparative preferences from the paired reviews, supported by predefined aspect descriptions and instance-specific lexical cues. This formulation allows the model to jointly predict preferences across all four aspects within a unified text-to-text framework.
+
+WordNet~\cite{wordnet} has long been utilized for lexical substitution, query expansion, and semantic similarity measurement. Methods relying on Wu--Palmer similarity~\cite{wup} enable fine-grained measurement of conceptual closeness between candidate words and domain seed terms. In implicit comparative mining, aspect information is often expressed through domain-specific nouns such as ``lacing,'' ``malt,'' and ``mouthfeel,'' rather than explicit aspect names. We use WordNet similarity to select potentially relevant lexical cues from the reviews. Since WordNet does not consider the surrounding review context, the selected words are used only as supporting information.
+
+% =============================================================================
+% 3. Task Summary
+% =============================================================================
+\section{Task Summary}\label{sec:task}
+\subsection{Dataset}\label{sec:dataset}
+This study uses the SUDO dataset~\cite{sudo}, a benchmark for implicit comparative opinion mining in the beer review domain. Each sample contains two reviews, denoted Review~A ($R_A$) and Review~B ($R_B$), written by the same user for two different products. Pairing reviews from the same user helps reduce differences in writing style and individual evaluation criteria.
+
+The dataset provides annotations for four aspects: \asp{appearance}, \asp{aroma}, \asp{palate}, and \asp{taste}. Given a review pair, the model jointly predicts four labels in this fixed aspect order. Each prediction takes one of three comparison labels or a \nul{} label indicating insufficient aspect-related information. Table~\ref{tab:labels} summarizes the label definitions.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Definition of Comparison Labels. [Source: Authors' summary based on~\cite{sudo}]}\label{tab:labels}
+\small
+\begin{tabular}{|l|c|>{\raggedright\arraybackslash}p{9.5cm}|}
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Label}} & \textbf{Token} & \multicolumn{1}{c|}{\textbf{Meaning}}\\
+\hline
+Positive & $1$ & Both reviews mention the aspect, and the product in Review~A is preferred.\\
+\hline
+Negative & $-1$ & Both reviews mention the aspect, and the product in Review~B is preferred.\\
+\hline
+Neutral & $0$ & Both reviews mention the aspect, but they evaluate it about equally or give no basis for ranking the products.\\
+\hline
+\nul & $2$ & At least one review does not mention the target aspect.\\
+\hline
+\end{tabular}
+\end{table}
+
+Formally, the model jointly predicts four comparison labels:
+\begin{equation}\hat{\mathbf y}=f(R_A,R_B),\end{equation}
+where
+\begin{equation}\hat{\mathbf y}=(\hat y_1,\hat y_2,\hat y_3,\hat y_4),\end{equation}
+and each aspect-level label for $j\in\{1,2,3,4\}$ satisfies
+\begin{equation}\hat y_j\in\mathcal Y=\{-1,0,1,\nul\}.\end{equation}
+The four positions correspond to \asp{appearance}, \asp{aroma}, \asp{palate}, and \asp{taste}, respectively. In the generated output, \nul{} is encoded as the token ``2.''
+
+\subsection{Evaluation Metrics}\label{sec:metrics}
+Let $\mathcal C=\{-1,0,1\}$ denote the set of evaluated comparison classes, with ground-truth label $y_i\in\mathcal Y$ and prediction $\hat y_i\in\mathcal Y$ over evaluated instances $i\in\{1,\dots,N\}$. The \nul{} label is excluded from $\mathcal C$: predicting \nul{} for a gold class $c\in\mathcal C$ counts toward $\mathrm{FN}_c$, predicting $c\in\mathcal C$ for a gold \nul{} counts toward $\mathrm{FP}_c$, and correct \nul{} predictions do not contribute to $\mathrm{TP}_c$.
+
+For each class $c\in\mathcal C$, true positives, false positives, and false negatives are defined as
+\begin{equation}\begin{aligned}
+\mathrm{TP}_c&=|\{i\mid y_i=c\wedge\hat y_i=c\}|,\\
+\mathrm{FP}_c&=|\{i\mid y_i\neq c\wedge\hat y_i=c\}|,\\
+\mathrm{FN}_c&=|\{i\mid y_i=c\wedge\hat y_i\neq c\}|.
+\end{aligned}\end{equation}
+Class-level precision, recall, F1, and Macro-F1 are then computed as
+\begin{equation}
+\mathrm{Prec}_c=\frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FP}_c},\qquad
+\mathrm{Rec}_c=\frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FN}_c},\end{equation}
+\begin{equation}
+\mathrm{F1}_c=\frac{2\,\mathrm{Prec}_c\,\mathrm{Rec}_c}{\mathrm{Prec}_c+\mathrm{Rec}_c},\qquad
+\mathrm{F1}_{\text{macro}}=\frac{1}{|\mathcal C|}\sum_{c\in\mathcal C}\mathrm{F1}_c,\end{equation}
+while Micro-F1 aggregates counts across all comparison classes:
+\begin{equation}
+\mathrm{F1}_{\text{micro}}=\frac{2\sum_{c\in\mathcal C}\mathrm{TP}_c}{\sum_{c\in\mathcal C}(2\mathrm{TP}_c+\mathrm{FP}_c+\mathrm{FN}_c)}.\end{equation}
+Overall metrics pool predictions across all four aspects, whereas aspect-level metrics are computed independently per aspect.
+
+% =============================================================================
+% 4. Methodology
+% =============================================================================
+\section{Methodology}\label{sec:method}
+\subsection{Method Overview}\label{sec:overview}
+Figure~\ref{fig:overview} shows the three main stages of the proposed method: lexical cue extraction, QA-based prompt construction, and LoRA-based fine-tuning. Given a pair of reviews written by the same user, the method first selects potentially relevant lexical cues for each aspect and adds them to a structured prompt. T5-large is then adapted with LoRA to generate the four comparison labels defined in Section~\ref{sec:task}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_overview.png}
+\caption{Overview of the proposed framework for aspect-level preference inference from paired reviews using knowledge-enriched QA transformation. [Source: Authors]}\label{fig:overview}
+\end{figure}
+
+\subsection{QA-based Prompt Formulation}\label{sec:prompt}
+We pose a single comparative question over two reviews written by the same user, and the model generates the labels for all four aspects in one output sequence. The prompt specifies what to predict and how to format it, but it does not prescribe intermediate reasoning steps. For example, a procedural instruction could ask the model to ``find the evidence for each aspect in both reviews, compare its sentiment, and then assign a label.'' Our prompt instead asks, ``Which beer review is better for each aspect?''
+
+The prompt also describes each aspect. These descriptions are fixed, while the lexical cues listed under them are extracted from the current review pair. Figure~\ref{fig:prompt} shows the prompt structure, and Appendix~\ref{app:prompt} gives the full template. The structure is represented as
+\begin{equation}P=[Q,R_A,R_B,E,L,F],\end{equation}
+where $Q$ denotes the comparative question, $R_A$ and $R_B$ are the input reviews, $E$ contains the aspect definitions and their associated lexical cues, $L$ specifies the comparative label definitions, and $F$ defines the required output format.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig2_prompt.png}
+\caption{Construction of the QA-based comparison prompt. A comparative question, paired reviews, aspect definitions, extracted lexical cues, label definitions, and a predefined output format are combined into a single structured text-to-text input. [Source: Authors]}\label{fig:prompt}
+\end{figure}
+
+The target sequence contains four aspect--label pairs in the fixed order of \asp{appearance}, \asp{aroma}, \asp{palate}, and \asp{taste}. The same ordering is used to parse the generated predictions during evaluation.
+
+\subsection{WordNet-based Lexical Cue Extraction}\label{sec:wup}
+Figure~\ref{fig:pipeline} summarizes the extraction procedure. We use spaCy~\cite{spacy} to tokenize and lemmatize each review and assign part-of-speech tags. We restrict lexical matching to common nouns (\texttt{NOUN}) and proper nouns (\texttt{PROPN}). Wu--Palmer similarity measures how close two words are in the WordNet hierarchy. The aspects and their seed terms are nouns, so only nouns can be compared with them directly. Verbs and adjectives that often accompany an aspect, such as ``looks'' or ``clear'' for appearance, describe the aspect but are not similar to it in this sense. The filter applies only to cue extraction, so the model still sees the verbs and adjectives in the review text. This design may miss cues expressed only through other parts of speech.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,node distance=8mm,
+ b/.style={draw,rounded corners=3pt,align=center,text width=3.8cm,minimum height=1.6cm,inner sep=5pt}]
+\node[b](a){\textbf{Extract nouns}\\[2pt]\texttt{NOUN}/\texttt{PROPN} from each review};
+\node[b,right=of a](c){\textbf{Check aspects}\\[2pt]Exact seed match or WuP $\geq\theta$};
+\node[b,right=of c](d){\textbf{Merge cues}\\[2pt]Up to four per review; no duplicates};
+\draw[-{Latex[length=2.5mm]}](a)--(c);\draw[-{Latex[length=2.5mm]}](c)--(d);
+\end{tikzpicture}
+\caption{Lexical cue extraction and merging for a pair of reviews. [Source: Authors]}\label{fig:pipeline}
+\end{figure}
+
+We construct each seed set from the aspect name and the words in its definition after lowercasing and removing function words. The resulting sets are \asp{appearance} (appearance, color, clarity, head, foam, lacing), \asp{aroma} (aroma, smell, notes, hops, malt, fruits, spices, alcohol), \asp{palate} (palate, mouthfeel, body, carbonation, smoothness, texture), and \asp{taste} (taste, flavor, sweetness, bitterness, balance, aftertaste).
+
+We check each candidate independently against all four seed sets. An exact match between the lowercase lemma and a seed term qualifies the candidate for that aspect directly. For other candidates, we use Wu--Palmer similarity~\cite{wup}. Let $\mathrm{Syn}(\cdot)$ denote the set of WordNet noun synsets of a word. Because a word may correspond to multiple synsets, we take the highest similarity among all available synset pairs. For a candidate word $w$ and a seed term $s$, we define
+\begin{equation}\mathrm{sim}(w,s)=\max_{\sigma_w\in\mathrm{Syn}(w),\,\sigma_s\in\mathrm{Syn}(s)}\mathrm{WuP}(\sigma_w,\sigma_s),\end{equation}
+and assign a score of zero if no comparable pair exists. The relevance of $w$ to aspect $a\in\mathcal A$ is
+\begin{equation}\mathrm{rel}(w,a)=\max_{s\in S_a}\mathrm{sim}(w,s),\end{equation}
+where $S_a$ is the seed set of aspect $a$ and $\mathcal A$ is the set of four aspects. The set of aspects associated with $w$ is
+\begin{equation}A(w)=\{a\in\mathcal A\mid w\in S_a\ \text{or}\ \mathrm{rel}(w,a)\geq\theta\}.\end{equation}
+A word may qualify for multiple aspects. For each aspect, we rank the qualifying words by $\mathrm{rel}(w,a)$ and keep at most four from each review, which limits the text added to the prompt. Let $C_a(R)$ denote the resulting set for review $R$. We combine the two sets and remove duplicates:
+\begin{equation}E_a=C_a(R_A)\cup C_a(R_B).\end{equation}
+The distinct cues are listed under the corresponding aspect definition. The threshold $\theta$ controls how broadly WordNet expands the seed vocabulary. We use $\theta=0.8$ and examine a more permissive threshold (0.7) and a stricter one (0.9) in Section~\ref{sec:results}.
+
+\subsection{LoRA-based Fine-Tuning}\label{sec:lora}
+T5-large is fine-tuned in a sequence-to-sequence setting. The constructed prompt $P$ is used as the input, and the structured label sequence is used as the target. To limit the number of trainable parameters, we fine-tune the model using LoRA~\cite{lora}. The adapters are applied to the query and value projections ($q,v$) of the attention modules, while the pretrained model parameters remain frozen. We set the rank to $r=16$, the scaling factor to $\alpha=16$, and the dropout rate to 0.05. With this configuration, 4.72M of 737.7M parameters (0.64\%) are trainable.
+
+Let $\mathbf z=(z_1,\dots,z_T)$ denote the tokens in the target sequence. The training objective is the autoregressive cross-entropy loss:
+\begin{equation}\mathcal L=-\sum_{t=1}^{T}\log p(z_t\mid z_{<t},P).\end{equation}
+During inference, the generated sequence is parsed using the output format defined in the prompt.
+
+% =============================================================================
+% 5. Experimental Setup
+% =============================================================================
+\section{Experimental Setup}\label{sec:setup}
+\subsection{Hyperparameter Settings}\label{sec:hyper}
+Table~\ref{tab:hyper} lists our main settings next to those reported for the SUDO fine-tuned T5-large baseline~\cite{sudo}. Both use the same backbone, weight decay, and number of epochs. They differ in learning rate, batch size, and input length. We also use LoRA, which the original paper does not report.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Hyperparameter Settings of the Proposed Method and the SUDO T5-large Baseline~\cite{sudo}. [Source: Authors and~\cite{sudo}]}\label{tab:hyper}
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{6.1cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Setting}} & \multicolumn{1}{c|}{\textbf{Proposed method}} & \multicolumn{1}{c|}{\textbf{SUDO T5-large baseline}}\\
+\hline
+Backbone model & \texttt{google-t5/t5-large} & \texttt{google-t5/t5-large}\\
+\hline
+LoRA configuration & $r=16$, $\alpha=16$, dropout $=0.05$; $q,v$ projections & Not reported\\
+\hline
+Learning rate & $3\times10^{-4}$ & $2\times10^{-4}$\\
+\hline
+Weight decay & 0.01 & 0.01\\
+\hline
+Batch setting & Batch size $=2$; gradient accumulation $=4$ & Batch size $=4$; gradient accumulation $=4$\\
+\hline
+Number of epochs & 15 & 15 (early stopping: 5 epochs)\\
+\hline
+Maximum sequence length & Input $=512$; target $=20$; generation $=40$ tokens & 880 tokens\\
+\hline
+Precision & FP16 & Not reported\\
+\hline
+Checkpoint selection & Best validation Macro-F1 & Not reported\\
+\hline
+Lexical cue extraction & Wu--Palmer $\theta=0.8$; \texttt{NOUN}, \texttt{PROPN}; up to four per review & None\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Implementation Details}\label{sec:impl}
+To ensure a fair comparison, the proposed model and all ablation variants share the same preprocessing pipeline, backbone model, training procedure, and evaluation protocol. Experiments are run on two Kaggle T4 GPUs. Inputs exceeding 512 tokens are right-truncated, and inference uses greedy decoding with at most 40 generated tokens. The checkpoint with the highest validation Macro-F1 is selected for test evaluation. Any aspect that is missing from the output or cannot be parsed is assigned \nul{} (no malformed outputs were observed on the test set).
+
+Table~\ref{tab:stats} summarizes the statistics of the dataset. Following the original benchmark~\cite{sudo}, we use user-level training, validation, and test splits (3,320, 420, and 410 review pairs, respectively), which prevents information leakage across review pairs. Each aspect is assigned one of the four labels defined in Table~\ref{tab:labels}.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Statistics of the SUDO Dataset Used in Our Experiments. [Source: Authors' summary based on~\cite{sudo}]}\label{tab:stats}
+\small
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{|l|c|}
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Statistic}} & \textbf{Value}\\
+\hline
+Training review pairs & 3,320\\
+\hline
+Validation review pairs & 420\\
+\hline
+Test review pairs & 410\\
+\hline
+Total review pairs & 4,150\\
+\hline
+Number of aspects & 4\\
+\hline
+Comparative labels & 4\\
+\hline
+Average words per training review & 95.5\\
+\hline
+Average words per validation review & 93.5\\
+\hline
+Average words per test review & 104.3\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Label Distribution for Each Aspect in the SUDO Dataset. [Source: Authors' summary based on~\cite{sudo}]}\label{tab:dist}
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Aspect}} & \textbf{Negative} & \textbf{Neutral} & \textbf{Positive} & \textbf{\nul}\\
+\hline
+Appearance & 782 & 1,158 & 823 & 1,387\\
+\hline
+Aroma & 629 & 1,087 & 688 & 1,746\\
+\hline
+Palate & 468 & 605 & 452 & 2,625\\
+\hline
+Taste & 1,177 & 1,217 & 1,229 & 527\\
+\hline
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:dist}, the label distribution is moderately imbalanced across aspects. The \nul{} label appears most frequently for every aspect except \asp{taste} because not every review explicitly describes all four sensory aspects. This imbalance increases the difficulty of the task and motivates the use of Macro-F1 together with Micro-F1 for evaluation.
+
+\subsection{Compared Methods}\label{sec:baselines}
+We compare the proposed framework with the methods reported in the original SUDO study~\cite{sudo}. To examine sensitivity to the backbone, we instantiate the same framework using two encoder--decoder backbones, T5~\cite{t5} and FLAN-T5~\cite{flan}, while keeping all other components and training settings unchanged. We also include Qwen2.5-1.5B-Instruct~\cite{qwen}, fine-tuned with LoRA, as an additional baseline. Its prompt gives the aspect definitions, comparison rules, and two fixed examples, and the model returns one label per aspect in JSON format (Appendix~\ref{app:qwen}).
+
+The SUDO baselines include traditional two-stage methods and fine-tuned language models. The traditional methods combine aspect classification and comparative opinion classification using FastText with SVM~\cite{fasttext,svm} or XGBoost~\cite{fasttext,xgb}. The language model baselines include BART~\cite{bart} and T5~\cite{t5}. Their results are taken directly from the original SUDO paper. We omit its zero-shot and few-shot prompting baselines, all of which score below 49\% Micro-F1. Because we cite the T5 scores and did not rerun the baseline, the difference from our method reflects both the proposed formulation and the training configuration in Table~\ref{tab:hyper}.
+
+\subsection{Ablation Study}\label{sec:ablation_setup}
+We evaluate \hl{three} variants using the same T5-large backbone, LoRA configuration, and training settings as the full model. The first (\textit{w/o Knowledge Enrichment}) removes the WordNet-selected lexical cues while retaining the QA-based prompt. \hl{The second (\textit{w/o Question (Direct Prompt)}) replaces only the question-guided header and answer prefix with a direct task instruction (``Task: Compare Review A and Review B for each aspect.'' / ``Output:'') while keeping the aspect definitions, lexical cues, and label rules unchanged.} The \hl{third} (\textit{w/o Structured QA Prompt}) replaces the QA prompt with a standard pairwise prompt (\texttt{Compare [Review A] [SEP] [Review B]}) while retaining the aspect definitions and lexical cues.
+
+\subsection{Evaluation}\label{sec:eval}
+We select the Wu--Palmer threshold on the 420 validation pairs and report final performance on the 410 test pairs. Overall metrics are computed by pooling predictions from all four aspects, while aspect-level metrics are calculated separately. The main metrics are Micro-F1 and Macro-F1 over the three comparison classes in $\mathcal C$. Macro-F1 is used as the primary metric because it gives equal weight to each class and is more informative under class imbalance.
+
+% =============================================================================
+% 6. Results and Analysis
+% =============================================================================
+\section{Results and Analysis}\label{sec:results}
+\subsection{Overall Performance}\label{sec:overall}
+Table~\ref{tab:main} summarizes the overall performance. The proposed method achieves the highest overall Micro-F1 and Macro-F1 among the compared methods. Compared with the fine-tuned T5 baseline, it improves Micro-F1 from 56.79\% to \hl{61.65\% ($\pm$1.04)} and Macro-F1 from 57.33\% to \hl{62.22\% ($\pm$1.00)}, corresponding to gains of \hl{4.86 and 4.89} percentage points, respectively. With FLAN-T5 as the backbone, the same framework reaches a Micro-F1 of only 48.60\%, so its performance depends strongly on the backbone.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Performance Comparison on the SUDO Test Set (\%). [Source: Authors' experiments and results reported in~\cite{sudo}]}\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\rowcolor{gray!15}
+ & \multicolumn{3}{c|}{\textbf{Micro-Averaged}} & \multicolumn{3}{c|}{\textbf{Macro-Averaged}}\\
+\hhline{|>{\arrayrulecolor{gray!15}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|}
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\cellcolor{gray!15}\multirow{-2}{*}{\textbf{Method}}} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
+\hline
+FastText + SVM* & 52.57 & 49.15 & 50.80 & 52.83 & 49.76 & 51.05\\
+\hline
+FastText + XGBoost* & 52.03 & 42.28 & 46.65 & 53.65 & 41.38 & 46.22\\
+\hline
+Fine-tuned BART* & 49.70 & 61.49 & 54.97 & 50.16 & 62.74 & 55.72\\
+\hline
+Fine-tuned T5* & 55.88 & 57.72 & 56.79 & 56.69 & 58.02 & 57.33\\
+\hline
+FLAN-T5 & 47.44 & 49.81 & 48.60 & 49.66 & 50.49 & 49.27\\
+\hline
+\rowcolor{yellow!25}Qwen2.5-1.5B-Instruct & 59.29 & 58.29 & 58.78 & 59.70 & 58.70 & 59.19\\
+\hline\hline
+\rowcolor{yellow!25}Proposed method (Ours) & 60.74 $\pm$ 1.16 & \textbf{62.59 $\pm$ 0.92} & \textbf{61.65 $\pm$ 1.04} & 61.28 $\pm$ 1.34 & \textbf{63.35 $\pm$ 0.63} & \textbf{62.22 $\pm$ 1.00}\\
+\hline
+\rowcolor{yellow!25}-- w/o Question (Direct) & \textbf{60.77 $\pm$ 0.24} & 62.24 $\pm$ 0.57 & 61.50 $\pm$ 0.31 & \textbf{61.75 $\pm$ 0.06} & 62.77 $\pm$ 0.65 & 62.10 $\pm$ 0.30\\
+\hline
+\rowcolor{yellow!25}-- w/o Knowledge Enrichment & 59.53 $\pm$ 0.74 & 61.42 $\pm$ 1.29 & 60.46 $\pm$ 0.98 & 59.96 $\pm$ 0.96 & 62.35 $\pm$ 1.18 & 61.02 $\pm$ 1.01\\
+\hline
+-- w/o Structured QA Prompt & 51.70 & 53.11 & 52.39 & 53.03 & 53.33 & 52.77\\
+\hline
+\end{tabular}
+\par\vspace{4pt}
+{\footnotesize\itshape Results marked with an asterisk are from~\cite{sudo}. \hl{Proposed, direct-prompt, and w/o KE results are reported as mean $\pm$ SD across repeated runs.} Bold indicates the best result per metric.\par}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.2}
+\caption[Aspect-Level Performance on the SUDO Test Set]{Aspect-Level Performance on the SUDO Test Set (\%). Results Marked With an Asterisk Are From~\cite{sudo}. \protect\hl{Mean Values Are Reported for Repeated Runs.} Bold Indicates the Best F1 per Aspect. [Source: Authors' experiments and results reported in~\cite{sudo}]}\label{tab:aspect}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{|>{\centering\arraybackslash}p{2.9cm}|l|c|c|c|c|c|c|}
+\hline
+\rowcolor{gray!15}
+ & & \multicolumn{3}{c|}{\textbf{Micro-Averaged}} & \multicolumn{3}{c|}{\textbf{Macro-Averaged}}\\
+\hhline{|>{\arrayrulecolor{gray!15}}->{\arrayrulecolor{black}}|>{\arrayrulecolor{gray!15}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|}
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\cellcolor{gray!15}\multirow{-2}{*}{\textbf{Method}}} & \multicolumn{1}{c|}{\cellcolor{gray!15}\multirow{-2}{*}{\textbf{Aspect}}} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} & \textbf{F1}\\
+\hline
+\multirow{4}{2.9cm}{\centering Fine-tuned BART*} & Appearance & 57.53 & 62.45 & 59.89 & 58.11 & 64.66 & 60.91\\ \cline{2-8}
+ & Aroma & 50.96 & 67.09 & 57.92 & 56.22 & 66.63 & 60.18\\ \cline{2-8}
+ & Palate & 26.85 & 48.07 & 34.46 & 27.90 & 49.08 & 35.06\\ \cline{2-8}
+ & Taste & 61.92 & 63.73 & 62.81 & 61.93 & 64.75 & 63.16\\
+\hline
+\multirow{4}{2.9cm}{\centering Fine-tuned T5*} & Appearance & 63.54 & 65.43 & 64.47 & 64.78 & 66.02 & 65.33\\ \cline{2-8}
+ & Aroma & 60.17 & 59.92 & 60.04 & 61.38 & 59.21 & 60.08\\ \cline{2-8}
+ & Palate & 44.79 & 47.51 & 46.11 & 45.15 & 46.45 & 45.57\\ \cline{2-8}
+ & Taste & 53.32 & 55.73 & 54.50 & 53.75 & 56.53 & 55.09\\
+\hline
+\rowcolor{yellow!25} & Appearance & 66.09 & 66.91 & \textbf{66.50} & 67.64 & 67.84 & 67.31\\ \hhline{|>{\arrayrulecolor{yellow!25}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|-|}
+\rowcolor{yellow!25} & Aroma & 64.24 & 64.70 & \textbf{64.47} & 65.03 & 64.56 & \textbf{64.68}\\ \hhline{|>{\arrayrulecolor{yellow!25}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|-|}
+\rowcolor{yellow!25} & Palate & 46.21 & 49.54 & 47.82 & 47.05 & 50.48 & 48.51\\ \hhline{|>{\arrayrulecolor{yellow!25}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|-|}
+\rowcolor{yellow!25}\multirow{-4}{2.9cm}{\centering Proposed method (Ours)} & Taste & 62.08 & 64.44 & \textbf{63.24} & 62.36 & 65.08 & \textbf{63.54}\\
+\hline
+\rowcolor{yellow!25} & Appearance & 66.01 & 66.91 & 66.46 & 67.55 & 67.77 & \textbf{67.32}\\ \hhline{|>{\arrayrulecolor{yellow!25}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|-|}
+\rowcolor{yellow!25} & Aroma & 60.30 & 60.34 & 60.31 & 60.41 & 60.78 & 60.53\\ \hhline{|>{\arrayrulecolor{yellow!25}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|-|}
+\rowcolor{yellow!25} & Palate & 48.42 & 53.22 & \textbf{50.70} & 48.91 & 54.12 & \textbf{51.29}\\ \hhline{|>{\arrayrulecolor{yellow!25}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|-|}
+\rowcolor{yellow!25}\multirow{-4}{2.9cm}{\centering -- w/o Knowledge Enrichment} & Taste & 60.26 & 62.13 & 61.18 & 60.41 & 63.02 & 61.46\\
+\hline
+\multirow{4}{2.9cm}{\centering -- w/o Structured QA Prompt} & Appearance & 58.36 & 58.36 & 58.36 & 60.10 & 59.19 & 59.09\\ \cline{2-8}
+ & Aroma & 53.31 & 54.43 & 53.86 & 55.23 & 52.09 & 52.75\\ \cline{2-8}
+ & Palate & 32.98 & 34.81 & 33.87 & 34.63 & 34.00 & 33.39\\ \cline{2-8}
+ & Taste & 55.27 & 57.33 & 56.28 & 55.62 & 58.12 & 56.50\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Ablation Results}\label{sec:ablation}
+Replacing the structured QA prompt causes a large drop in performance, reducing Micro-F1 from \hl{61.65\%} to 52.39\% and Macro-F1 from \hl{62.22\%} to 52.77\%. This indicates that the structured QA prompt accounts for most of the improvement. \hl{To isolate question framing itself, replacing only the question-guided header (``Question: Which beer review is better for each aspect?'' / ``Answer:'') with a direct task instruction (``Task: Compare Review A and Review B for each aspect.'' / ``Output:''), while keeping aspect definitions, WordNet cues, and label rules (including \mbox{\nul}) fixed, slightly lowers mean Micro-F1 to 61.50\% ($\pm$0.31) and Macro-F1 to 62.10\% ($\pm$0.30) (paired $t$-test $p = 0.886$, McNemar $p = 0.439$), primarily due to lower recall (Micro-Recall 62.59\% to 62.24\%; Macro-Recall 63.35\% to 62.77\%).}
+
+\hl{Removing Knowledge Enrichment lowers both precision and recall under micro- and macro-averaged evaluation, reducing mean Micro-F1 from 61.65\% ($\pm$1.04) to 60.46\% ($\pm$0.98) and Macro-F1 from 62.22\% ($\pm$1.00) to 61.02\% ($\pm$1.01). Across pooled paired predictions, Knowledge Enrichment corrects 353 errors while introducing 299 new ones (exact two-sided McNemar test, $p = 0.038$), whereas the overall paired $t$-test is not significant ($p = 0.402$) due to cross-run variance.}
+
+Table~\ref{tab:aspect} reports the performance for the four individual aspects. \asp{Appearance} achieves the highest Micro-F1 (\hl{66.50\%}), indicating that visual attributes are comparatively easier to identify. However, removing Knowledge Enrichment changes \asp{appearance} only from \hl{66.50\% to 66.46\% Micro-F1 (67.31\% to 67.32\% Macro-F1, $p = 0.997$)}, so the lexical cues do not explain this advantage.
+
+\hl{Removing Knowledge Enrichment reduces recall most strongly for \textit{aroma} (64.70\% to 60.34\% Micro-Recall, $p = 0.042$; Macro-F1 64.68\% to 60.53\%, $p = 0.002$) and \textit{taste} (64.44\% to 62.13\% Micro-Recall; Macro-F1 63.54\% to 61.46\%, $p = 0.552$), while leaving \textit{appearance} unchanged (66.91\%).} This suggests that the selected lexical cues may be more useful for aspects expressed through varied vocabulary. However, the variant without lexical cues achieves higher precision, \hl{recall,} and F1 for \asp{palate} (\hl{51.29\% versus 48.51\% Macro-F1, $p = 0.058$; Macro-Recall $p = 0.006$}), which may indicate that some selected words introduce noise because WordNet similarity does not consider their meaning in the review context. In contrast, replacing the structured QA prompt lowers performance across all four aspects, most noticeably on \asp{palate} (\hl{48.51\%} to 33.39\% Macro-F1) and \asp{aroma} (\hl{64.68\%} to 52.75\%).
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{512-Token Truncation Statistics (a) and Test Error Comparison Across Intact and Truncated Inputs (b). [Source: Authors' experiments]}\label{tab:trunc}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.8cm}|c|>{\centering\arraybackslash}p{2.35cm}|>{\centering\arraybackslash}p{2.55cm}|>{\centering\arraybackslash}p{2.55cm}|>{\centering\arraybackslash}p{2.15cm}|}
+\hline
+\rowcolor{gray!8}
+\multicolumn{6}{|l|}{\textbf{(a) Prompt length and truncation by split}}\\
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Split}} & \textbf{Pairs} & \textbf{Mean / max tokens} & \textbf{Truncated ($>$512)} & \textbf{Prompt tail only} & \textbf{Review text cut}\\
+\hline
+Train & 3,320 & 540.6 / 1,671 & 1,566 (47.17\%) & 1,327 (39.97\%) & 239 (7.20\%)\\
+\hline
+Validation & 420 & 534.3 / 1,487 & 214 (50.95\%) & 189 (45.00\%) & 25 (5.95\%)\\
+\hline
+Test & 410 & 577.8 / 1,139 & 273 (66.59\%) & 253 (61.71\%) & 20 (4.88\%)\\
+\hline
+\textbf{Total} & \textbf{4,150} & \textbf{543.7 / 1,671} & \textbf{2,053 (49.47\%)} & \textbf{1,769 (42.63\%)} & \textbf{284 (6.84\%)}\\
+\hline\hline
+\rowcolor{gray!8}
+\multicolumn{6}{|l|}{\textbf{(b) Test error rate by truncation group}}\\
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Test group}} & \textbf{Pairs} & \multicolumn{2}{c|}{\textbf{Error, all labels (\%)}} & \multicolumn{2}{c|}{\textbf{Error, non-\nul{} labels (\%)}}\\
+\hline
+All test pairs (512 tokens) & 410 & \multicolumn{2}{c|}{29.70} & \multicolumn{2}{c|}{37.48}\\
+\hline
+\quad Intact ($\leq$512) & 137 & \multicolumn{2}{c|}{20.44} & \multicolumn{2}{c|}{32.44}\\
+\hline
+\quad Truncated ($>$512) & 273 & \multicolumn{2}{c|}{34.34} & \multicolumn{2}{c|}{39.12}\\
+\hline
+\qquad Prompt tail only & 253 & \multicolumn{2}{c|}{32.91} & \multicolumn{2}{c|}{38.15}\\
+\hline
+\qquad Review text cut & 20 & \multicolumn{2}{c|}{52.50} & \multicolumn{2}{c|}{48.65}\\
+\hline
+All test pairs (1,024 tokens, no retraining) & 410 & \multicolumn{2}{c|}{28.66} & \multicolumn{2}{c|}{36.16}\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Wu--Palmer Threshold Selection}\label{sec:theta}
+We compared three thresholds on the validation set (Table~\ref{tab:theta}). Coverage is the percentage of pair--aspect combinations with at least one cue. Raising $\theta$ from 0.7 to 0.8 lowered coverage by just 1.73 percentage points and gave the highest observed F1 scores, while 0.9 reduced coverage to 89.46\% without improving F1. These scores are not averaged over repeated runs, and the margin over 0.9 is small, so we do not claim that 0.8 is optimal.
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Cue Coverage and F1 on 420 Validation Pairs at Three Wu--Palmer Thresholds (\%). [Source: Authors' experiments]}\label{tab:theta}
+\small
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor{gray!15}
+\textbf{$\theta$} & \textbf{Coverage} & \textbf{Micro-F1} & \textbf{Macro-F1}\\
+\hline
+0.7 & 100.00 & 61.37 & 61.86\\
+\hline
+0.8 & 98.27 & \textbf{62.90} & \textbf{63.66}\\
+\hline
+0.9 & 89.46 & 62.51 & 63.29\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Effect of Knowledge Enrichment on \nul{} Predictions}\label{sec:null_effect}
+We compared two additional runs with the same random seed, one with KE and one without. These runs are separate from the averages in Tables~\ref{tab:main} and~\ref{tab:aspect}. The number of non-\nul{} predictions barely changed (1,070 without KE and 1,071 with KE), while correct comparative predictions increased from 645 to 670 out of 1,062 (Tables~\ref{tab:seed} and~\ref{tab:conf}). In this pair of runs, the gain therefore does not come from predicting non-\nul{} labels more often. Recall improved for Neutral and Positive judgments but fell for Negative judgments, which the enriched model more often classified as Neutral. \hl{KE also raised micro-averaged precision here, consistent with the averaged results in \mbox{Table~\ref{tab:main}}.}
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Test Results Without and With KE for the Paired Runs (\%). Micro and Macro Rows Cover the Three Non-\nul{} Classes. [Source: Authors' experiments]}\label{tab:seed}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{gray!15}
+ & & \multicolumn{3}{c|}{\textbf{Without KE}} & \multicolumn{3}{c|}{\textbf{With KE}}\\
+\hhline{|>{\arrayrulecolor{gray!15}}->{\arrayrulecolor{black}}|>{\arrayrulecolor{gray!15}}->{\arrayrulecolor{black}}|-|-|-|-|-|-|}
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\cellcolor{gray!15}\multirow{-2}{*}{\textbf{Label}}} & \multicolumn{1}{c|}{\cellcolor{gray!15}\multirow{-2}{*}{\textbf{Count}}} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{P} & \textbf{R} & \textbf{F1}\\
+\hline
+Negative & 298 & 58.23 & 64.09 & 61.02 & 62.50 & 60.40 & 61.43\\
+\hline
+Neutral & 438 & 55.36 & 57.76 & 56.54 & 57.11 & 62.33 & 59.61\\
+\hline
+Positive & 326 & 70.53 & 61.66 & 65.79 & 71.15 & 66.56 & 68.78\\
+\hline
+\nul & 578 & 88.77 & 87.54 & 88.15 & 90.16 & 88.75 & 89.45\\
+\hline\hline
+Micro & 1,062 & 60.28 & 60.73 & 60.51 & 62.56 & 63.09 & 62.82\\
+\hline
+Macro & 1,062 & 61.37 & 61.17 & 61.12 & 63.59 & 63.10 & 63.27\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\singlespacing
+\renewcommand{\arraystretch}{1.25}
+\caption{Test Confusion Matrices for the Paired Runs. Rows Are Gold Labels, Columns Are Predictions. Each Cell Gives Counts Without KE / With KE. [Source: Authors' experiments]}\label{tab:conf}
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\rowcolor{gray!15}
+\multicolumn{1}{|c|}{\textbf{Gold}} & \textbf{Negative} & \textbf{Neutral} & \textbf{Positive} & \textbf{\nul}\\
+\hline
+Negative & 191 / 180 & 84 / 92 & 7 / 14 & 16 / 12\\
+\hline
+Neutral & 91 / 73 & 253 / 273 & 64 / 65 & 30 / 27\\
+\hline
+Positive & 16 / 10 & 91 / 82 & 201 / 217 & 18 / 17\\
+\hline
+\nul & 30 / 25 & 29 / 31 & 13 / 9 & 506 / 513\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Audit of WordNet Mappings}\label{sec:audit}
+In the paired runs, KE corrected 119 of the 489 errors made without it (24.3\%) and introduced 87 new ones, which gives the F1 gains in Table~\ref{tab:seed}. To examine mapping quality, we checked 40 mappings from the test prompts in their original sentences. One of the authors reviewed and finalized all labels after automatic pre-annotation. In total, 23 mappings were correct and 17 were not. For example, ``copper'' was correctly mapped to \asp{appearance}, but the ``date'' on a bottle was mapped to \asp{aroma}. The sample is balanced across exact and similarity-based matches. Incorrect mappings are more common in the full prompts, where similarity-based matches dominate. We also checked 15 similarity-based mappings linked to the new errors. None was correct, which suggests that filtering cues by context could increase the benefit of KE. The samples are small, and these figures are rough estimates.
+
+\subsection{Input Length and Truncation}\label{sec:truncation}
+Table~\ref{tab:trunc}(a) summarizes the effect of the 512-token input limit. Across all 4,150 review pairs, 49.47\% of prompts exceed the limit (66.59\% on test). Most truncation affects only the end of the prompt, which holds the lexical cues, label definitions, and output format. The review text itself is cut in 6.84\% of pairs (4.88\% on test). Knowledge Enrichment contributes to this length, raising the number of test pairs over the limit from 117 to 273 out of 410.
+
+Table~\ref{tab:trunc}(b) comes from a separate evaluation, so its error rates do not correspond to the averaged results in Table~\ref{tab:main}. Truncated pairs show a higher error rate than intact pairs (34.34\% vs.\ 20.44\%). Extending inference to 1,024 tokens without retraining lowers the overall error rate from 29.70\% to 28.66\%, which suggests that truncation accounts for part of the errors on long inputs. It is not the only factor. In the paired runs, the 273 longer pairs already had more errors than the 137 shorter ones without KE (34.6\% vs.\ 20.3\%), when only 117 pairs exceeded the limit.
+
+% =============================================================================
+% 7. Conclusion
+% =============================================================================
+\section{Conclusion}\label{sec:conclusion}
+This study proposed a method for implicit comparative opinion mining from pairs of reviews. The method uses a structured question-answering prompt and adds WordNet-based lexical cues through a Knowledge Enrichment step. On the SUDO dataset~\cite{sudo}, the proposed method achieves a Micro-F1 of \hl{61.65\% ($\pm$1.04)} and a Macro-F1 of \hl{62.22\% ($\pm$1.00)}, improving both metrics by approximately \hl{4.9} percentage points over the fine-tuned T5-large baseline reported in the original SUDO study. In the ablation study, replacing the structured prompt caused the largest drop in F1, \hl{while replacing only the question framing with a direct task instruction yielded a smaller reduction.} Knowledge Enrichment \hl{improved both precision and recall overall, with the clearest gains on \textit{aroma} and \textit{taste}, whereas \textit{palate} performed better without lexical cues.} These results show that the complete formulation is effective for implicit comparison between separately written reviews.
+
+% =============================================================================
+% 8. Limitations and Future Work
+% =============================================================================
+\section{Limitations and Future Work}\label{sec:limitations}
+The proposed Knowledge Enrichment step relies on WordNet and spaCy-based linguistic analysis. These resources may not fully represent context-dependent or domain-specific expressions in beer reviews. Moreover, WordNet similarity ignores the review context, so some extracted terms may be irrelevant or assigned to an incorrect aspect. Future work could investigate contextual embeddings or domain-specific semantic resources to improve the extraction of aspect-related terms.
+
+The seed sets used for Knowledge Enrichment are manually defined for the four aspects. Although they provide a simple way to guide the extraction process, adapting the method to a new domain may require new aspect definitions and seed terms. Future work will investigate two approaches to automating seed term selection. The first leverages large language models (LLMs) to identify representative lexical terms for each aspect based on its definition and a collection of domain-specific reviews. The second exploits existing aspect-level annotations by extracting frequently occurring nouns from training samples with non-\nul{} labels for each aspect. Candidate terms can then be ranked according to their frequency and specificity to the target aspect, checked manually, and evaluated on a validation set. For instance, when adapting the framework to hotel reviews, terms such as ``mattress,'' ``pillow,'' and ``bedding'' could be identified as potential seed terms for room comfort. These approaches could reduce the manual effort required to adapt the framework to new domains.
+
+The 512-token limit affected two thirds of the enriched test inputs. Future work could reserve space for the label definitions and compare full reviews with shorter, aspect-specific excerpts.
+
+The current experiments are limited to the SUDO dataset and four beer-related aspects. Further evaluation on reviews from other domains, such as restaurants, hotels, and electronic products, is needed to examine the generalizability of the method. Future experiments could also compare more model architectures while retaining the same input formulation and evaluation protocol.
+
+% =============================================================================
+% 9--11. Journal Back-Matter (VNUHCM Required Sections)
+% Note: If double-blind review is strictly required, anonymize Section 10
+% (Acknowledgments), Section 11 (Author contributions), and the author block.
+% =============================================================================
+\section{Conflict of interest statement}\label{sec:conflict}
+The authors declare that they have no conflicts of interest.
+
+\section{Acknowledgments}\label{sec:acknowledgments}
+% Anonymize or omit during double-blind review if required by the journal.
+The authors sincerely thank the University of Information Technology, Vietnam National University Ho Chi Minh City, for providing the academic environment that supported this research. The authors also sincerely thank Dr. Van-Thin Dang and Dr. L. Thuy-Ngan Nguyen for their valuable guidance and constructive feedback throughout this study.
+
+\section*{Abbreviations}
+{\singlespacing
+\renewcommand{\arraystretch}{1.3}
+\noindent\begin{tabular}{|p{\dimexpr0.35\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|p{\dimexpr0.65\textwidth-2\tabcolsep-1.5\arrayrulewidth\relax}|}
+\hline
+ABSA & Aspect-Based Sentiment Analysis\\
+\hline
+COM & Comparative Opinion Mining\\
+\hline
+KE & Knowledge Enrichment\\
+\hline
+LLM & Large Language Model\\
+\hline
+LoRA & Low-Rank Adaptation\\
+\hline
+NLP & Natural Language Processing\\
+\hline
+POS & Part-of-Speech\\
+\hline
+QA & Question Answering\\
+\hline
+SVM & Support Vector Machine\\
+\hline
+T5 & Text-to-Text Transfer Transformer\\
+\hline
+WuP & Wu--Palmer similarity\\
+\hline
+\end{tabular}\par}
+
+\section{Author contributions}\label{sec:contributions}
+% Anonymize or omit during double-blind review if required by the journal.
+\textbf{Huy-Phuoc Nguyen:} Conceptualization, QA-based Prompt Formulation, Experimental Analysis, Writing -- Original Draft.
+
+\textbf{H.Dang-Nguyen Nguyen:} Visualization, WordNet-based Lexical Cue Extraction, Experiments, Writing -- Original Draft.
+
+\textbf{Van-Thin Dang:} Supervision, Writing -- Review \& Editing.
+
+\textbf{L.Thuy-Ngan Nguyen:} Supervision, Writing -- Review \& Editing.
+
+% =============================================================================
+% References
+% =============================================================================
+{\singlespacing\small
+\begin{thebibliography}{15}
+\setlength{\itemsep}{3pt}
+\bibitem{jindal} N. Jindal and B. Liu, ``Mining Comparative Sentences and Relations,'' in \textit{Proc. 21st AAAI Conf. Artif. Intell. (AAAI)}, Boston, MA, USA, 2006, pp. 1331--1336.
+\bibitem{ganapathi} M. Ganapathibhotla and B. Liu, ``Mining Opinions in Comparative Sentences,'' in \textit{Proc. 22nd Int. Conf. Comput. Linguist. (COLING)}, Manchester, U.K., 2008, pp. 241--248.
+\bibitem{sudo} T.-L. T. Nguyen, N.-Q. Le, Q.-T. Phu, T.-P. Le, N.-H. Pham, P.-N. Nguyen, and H.-Q. Le, ``Comparing Without Saying: A Dataset and Benchmark for Implicit Comparative Opinion Mining from Same-User Reviews,'' \textit{arXiv preprint arXiv:2601.13575}, 2026.
+\bibitem{absa} M. Pontiki et al., ``SemEval-2014 Task 4: Aspect Based Sentiment Analysis,'' in \textit{Proc. 8th Int. Workshop Semantic Eval. (SemEval)}, Dublin, Ireland, 2014, pp. 27--35.
+\bibitem{t5} C. Raffel et al., ``Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,'' \textit{J. Mach. Learn. Res.}, vol. 21, no. 140, pp. 1--67, 2020.
+\bibitem{flan} H. W. Chung et al., ``Scaling Instruction-Finetuned Language Models,'' \textit{J. Mach. Learn. Res.}, vol. 25, no. 70, pp. 1--53, 2024.
+\bibitem{wup} Z. Wu and M. Palmer, ``Verb Semantics and Lexical Selection,'' in \textit{Proc. 32nd Annu. Meeting Assoc. Comput. Linguist. (ACL)}, Las Cruces, NM, USA, 1994, pp. 133--138.
+\bibitem{lora} E. J. Hu et al., ``LoRA: Low-Rank Adaptation of Large Language Models,'' in \textit{Proc. 10th Int. Conf. Learn. Represent. (ICLR)}, 2022.
+\bibitem{wordnet} C. Fellbaum, Ed., \textit{WordNet: An Electronic Lexical Database}. Cambridge, MA, USA: MIT Press, 1998.
+\bibitem{spacy} M. Honnibal and I. Montani, ``spaCy 2: Natural Language Understanding with Bloom Embeddings, Convolutional Neural Networks and Incremental Parsing,'' Explosion AI, 2017. [Online]. Available: \url{https://spacy.io}
+\bibitem{fasttext} A. Joulin, E. Grave, P. Bojanowski, and T. Mikolov, ``Bag of Tricks for Efficient Text Classification,'' in \textit{Proc. 15th Conf. Eur. Chapter Assoc. Comput. Linguist. (EACL)}, Valencia, Spain, 2017, pp. 427--431.
+\bibitem{svm} C. Cortes and V. Vapnik, ``Support-Vector Networks,'' \textit{Mach. Learn.}, vol. 20, no. 3, pp. 273--297, 1995.
+\bibitem{xgb} T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min. (KDD)}, San Francisco, CA, USA, 2016, pp. 785--794.
+\bibitem{bart} M. Lewis et al., ``BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension,'' in \textit{Proc. 58th Annu. Meeting Assoc. Comput. Linguist. (ACL)}, 2020, pp. 7871--7880.
+\bibitem{qwen} A. Yang et al., ``Qwen2.5 Technical Report,'' \textit{arXiv preprint arXiv:2412.15115}, 2024.
+\end{thebibliography}\par}
+
+% =============================================================================
+% Appendices
+% =============================================================================
+\clearpage
+\appendix
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries}{Appendix~\thesection.}{0.5em}{}
+
+\section{Prompt Template}\label{app:prompt}
+Figure~\ref{fig:full} shows the complete prompt template and example output used in our method. The target output follows the fixed order of \asp{appearance}, \asp{aroma}, \asp{palate}, and \asp{taste}, using the tokens in Table~\ref{tab:labels}.
+
+\begin{figure}[htbp]
+\singlespacing
+\begin{Verbatim}[frame=single,framesep=6pt,rulecolor=\color{black},fontsize=\promptfont]
+Question: Which beer review is better for each aspect?
+Review A: <review_A>
+Review B: <review_B>
+Definition of aspects:
+* Appearance: color, clarity, head or foam, lacing. [Words found in the reviews: <appearance-related words>]
+* Aroma: smell notes, hops, malt, fruits, spices, alcohol. [Words found in the reviews: <aroma-related words>]
+* Palate: mouthfeel, body, carbonation, smoothness, texture. [Words found in the reviews: <palate-related words>]
+* Taste: flavor, sweetness, bitterness, balance, aftertaste. [Words found in the reviews: <taste-related words>]
+Score: -1 if product B is preferred, 0 if no clear preference is identified,
+       1 if product A is preferred, and 2 if at least one review does not mention the aspect.
+Answer: appearance <score> aroma <score> palate <score> taste <score>
+
+Example output: appearance 1 aroma 0 palate 2 taste -1
+\end{Verbatim}
+\caption{Prompt template and example output used in the proposed method. [Source: Authors]}\label{fig:full}
+\end{figure}
+
+\section{Qwen2.5-1.5B-Instruct Prompt Template}\label{app:qwen}
+Figure~\ref{fig:qwen} presents the prompt template used for the LoRA fine-tuned Qwen2.5-1.5B-Instruct baseline, consisting of the system instruction, two fixed examples, and the target review pair.
+
+\begin{figure}[htbp]
+\singlespacing
+\begin{Verbatim}[frame=single,framesep=6pt,rulecolor=\color{black},fontsize=\promptfont]
+You are an expert beer reviewer. Compare two beer reviews by the same person and decide which review
+is better on four aspects: appearance, aroma, palate, taste.
+### ASPECT DEFINITIONS
+- Appearance: color, clarity, head or foam, lacing
+- Aroma: smell notes such as hops, malt, fruits, spices, alcohol
+- Palate: mouthfeel such as body, carbonation, smoothness, texture
+- Taste: flavor including sweetness, bitterness, balance, aftertaste
+### COMPARISON RULES
+- Judge ONLY based on explicit descriptive expressions in the reviews.
+- Use sentiment strength of descriptive words (1-5 scale logic):
+  * Strongly positive -> better | Strongly negative -> worse | Neutral / purely descriptive -> equal
+- If both reviews do NOT mention an aspect -> null; if only one review mentions an aspect -> null.
+- Do NOT infer, assume, or hallucinate information beyond the text.
+Respond with a JSON object with exactly these keys: "appearance", "aroma", "palate", "taste".
+Each value must be one of: -1, 0, 1, null.
+
+### EXAMPLE 1
+INPUT:
+Review1: "Pours a beautiful golden color with a thick white head. Aroma is bright with citrus hops
+and light malt sweetness. Taste is crisp and well balanced with a clean finish."
+Review2: "Pours pale yellow with decent foam. Aroma is weak and mostly grainy. Taste is thin and
+slightly bitter."
+OUTPUT: {"appearance": 1, "aroma": 1, "palate": null, "taste": 1}
+
+### EXAMPLE 2
+INPUT:
+Review1: "Dark brown pour with a tan head. Aroma of roasted malt and chocolate. Full-bodied and
+smooth mouthfeel."
+Review2: "Dark brown color. Aroma of roasted malt and chocolate. Full-bodied and smooth."
+OUTPUT: {"appearance": 0, "aroma": 0, "palate": 0, "taste": null}
+
+## NOW PROCESS THE ACTUAL INPUT
+INPUT: Review1: "<review_A>" | Review2: "<review_B>"
+OUTPUT:
+\end{Verbatim}
+\caption{Prompt template for the Qwen2.5-1.5B-Instruct baseline. [Source: Authors]}\label{fig:qwen}
+\end{figure}
+
+\end{document}

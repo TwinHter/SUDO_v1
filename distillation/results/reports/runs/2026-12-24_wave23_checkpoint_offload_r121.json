@@ -1,0 +1,109 @@
+{
+  "schema": "sudo-checkpoint-offload-v4",
+  "date": "2026-12-24",
+  "folder_id": "1zPLoBKnc2Ds17c_07_uBq3puOiX3-mvu",
+  "runs": 1,
+  "verification_policy": "upload_success_and_drive_id_only_no_post_upload_verification",
+  "bundles": [
+    {
+      "name": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "runs": [
+        121
+      ],
+      "source_files": 9,
+      "archive_bytes": 46881437,
+      "sha256": "96947a63ff793fbabb6edf80ce3ab81a31495582694b28b613d224554b34b7cc"
+    }
+  ],
+  "files": [
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/README.md",
+      "bytes": 5212,
+      "sha256": "4158b1a7403d56f439554ae50c62ac079ef6e73ee056dee51a3e307c372591ec",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/adapter_config.json",
+      "bytes": 1185,
+      "sha256": "e01a7ae8850389cf5cbe1f8b4a948d6554d2ec2eeb4647eb26d1e48b43b087e3",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/adapter_model.safetensors",
+      "bytes": 45118424,
+      "sha256": "16f84fb1de45ae3f7b9958d7f087fdbae74917fb0de5f3a87001192e0ab2dc9f",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/chat_template.jinja",
+      "bytes": 3827,
+      "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/checkpoint_metadata.json",
+      "bytes": 925,
+      "sha256": "0b950873f4dd8b0810ae37d1738785c90f3bfde01115ac874bf7985ed6b49f41",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/loc_head.pt",
+      "bytes": 2104929,
+      "sha256": "8e086abdf43e6ef9c37fd58afde41aceaa35800b7044239dec05bae894ac0e9b",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/special_tokens_map.json",
+      "bytes": 454,
+      "sha256": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": false
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/tokenizer.json",
+      "bytes": 17209920,
+      "sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": true
+    },
+    {
+      "path": "distillation/results/student/student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999/checkpoints/epoch_3.0/tokenizer_config.json",
+      "bytes": 50641,
+      "sha256": "56c78f8ac7a814e3f7275cc03127c5628314da1c313e9b08c08e488cfd8a1f38",
+      "bundle": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "prune_after_upload": false
+    }
+  ],
+  "prune_target_files": 3,
+  "prune_target_bytes": 64433273,
+  "uploaded_files": [
+    {
+      "name": "sudo_student_ckpts_2026-12-24_v39_wave23_llama32_1b_flat4ce_seed999_r121.tar.gz",
+      "bytes": 46881437,
+      "sha256": "96947a63ff793fbabb6edf80ce3ab81a31495582694b28b613d224554b34b7cc",
+      "drive_id": "1ggOerJMzJaxDboRAoPjwCDKqysAiN9a3",
+      "upload_success": true,
+      "upload_method": "gdrive CLI"
+    },
+    {
+      "name": "OFFLOAD_MANIFEST_2026-12-24_v39_wave23_r121.json",
+      "bytes": 4976,
+      "sha256": "9399eecd0c628dda3cdb65206b2466f40345c487ebf5cb1c2e99fc626ffa3d11",
+      "drive_id": "121mSqWqMiwE1MpmPLPZxK7_0HoYKzANC",
+      "upload_success": true,
+      "upload_method": "gdrive CLI"
+    }
+  ],
+  "pruned": true,
+  "staging_path": "/private/tmp/sudo-r121-drive.Vw1zYf",
+  "staging_cleaned": true,
+  "upload_receipt": "Drive CLI upload success and ID for each item; no post-upload verification.",
+  "deleted_files": 3,
+  "freed_bytes": 64433273
+}

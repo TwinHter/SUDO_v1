@@ -1,0 +1,649 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{Structured Decisions and Symmetric Decoding for Implicit Preference Inference Across Reviews}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Dang-Nguyen H. Nguyen}
+\IEEEauthorblockA{\textit{University of Information Technology} \\
+\textit{Vietnam National University}\\
+Ho Chi Minh City, Viet Nam \\
+23521045@gm.uit.edu.vn
+}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Huy-Phuoc Nguyen}
+\IEEEauthorblockA{\textit{University of Information Technology} \\
+\textit{Vietnam National University}\\
+Ho Chi Minh City, Viet Nam \\
+23521234@gm.uit.edu.vn}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Van-Thin Dang}
+\IEEEauthorblockA{\textit{University of Information Technology} \\
+\textit{Vietnam National University}\\
+Ho Chi Minh City, Viet Nam \\
+thindv@uit.edu.vn}
+}
+
+\maketitle
+
+\begin{abstract}
+Implicit aspect-level comparative opinion mining infers a user's relative preference between two products across multiple aspects from separate reviews that contain no explicit comparative statements. Pairing two reviews written by the same author reduces variation from writing style and rating standards, but still requires deciding for each aspect whether both reviews discuss it and, if so, which product is preferred or whether neither is clearly favored. Standard full-vocabulary fine-tuning treats availability and preference decisions identically, and single-order autoregressive decoding is sensitive to the order of the two reviews. We propose a LoRA fine-tuning framework with three components. First, we represent the four aspects as fixed output slots with single-token semantic labels and factorize each four-label distribution into aspect availability and conditional preference with separate training weights. Second, a lightweight token classifier trained on teacher-selected aspect phrases guides representations during training and is removed at test time. Third, lockstep symmetric decoding averages aligned four-label logits across both review orders and updates each branch history with its order-aligned label after every aspect. Across five training runs on the SUDO benchmark with three compact models from the Qwen3 and Llama-3.2 families, Qwen3-1.7B reaches 69.57\% Macro-F1, compared with 67.96\% for full-vocabulary cross-entropy on the same backbone. This beats the published fine-tuned T5-large baseline by 12.24 points and zero-shot commercial LLMs by over 22 points. Error analysis across all three backbones shows that 71.60\%--74.01\% of remaining errors are confusions between no-preference (\textit{Same}) and directional labels.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Consumers often review several products over time without comparing them directly in a single post. A reviewer may describe two items in separate reviews without using explicit comparative markers such as ``better than'' or ``preferred over.'' Comparing reviews from different users is also noisy because writers differ in style and personal grading standards. \textit{Implicit aspect-level comparative opinion mining from same-user reviews} pairs two separate reviews written by the same author for two different products and infers the author's relative preference for each aspect. Unlike single-document sentiment analysis or explicit comparative extraction, this task requires combining opinions scattered across two texts with different wording and tracking preferences that can flip across aspects. A model must also separate comparable evaluations with no clear preference (\textit{Same}) from cases where at least one review omits the aspect (\textit{Missing}).
+
+The SUDO benchmark~\cite{sudo} defines this same-user pairwise task on beer reviews across four sensory aspects and evaluates two-stage pipelines, LLM prompting, and fine-tuned encoder--decoder models that generate aspect labels directly. Adapting small autoregressive language models to this setting raises three difficulties. Each aspect involves a two-level decision (whether both reviews mention the aspect and, if so, which product is preferred), but standard full-vocabulary cross-entropy normalizes over the whole vocabulary and weights all four classes equally. In addition, individual reviews mix remarks about multiple aspects with overlapping vocabulary, so label-only supervision provides no direct cue about which phrases support each aspect. Finally, swapping the two reviews must exchange directional preferences (\textit{First} $\leftrightarrow$ \textit{Second}) and keep \textit{Same} and \textit{Missing} unchanged. Under sequential decoding across aspects, an early order flip changes the prefix for all remaining aspects.
+
+We organize this study around three research questions:
+\begin{itemize}
+\item \textbf{RQ1:} How does exploiting the two-level structure of the four-label space affect implicit preference inference compared with full-vocabulary cross-entropy?
+\item \textbf{RQ2:} How can input-order consistency be maintained during multi-aspect autoregressive decoding, and how does symmetric decoding affect prediction behavior?
+\item \textbf{RQ3:} Which decision types remain most challenging for small language models, even when auxiliary training supervision from aspect-specific text spans is added?
+\end{itemize}
+
+Our main contributions are:
+\begin{itemize}
+\item \textbf{Structured multi-aspect formulation and hierarchical objective:} We assign each aspect a fixed output position with single-token semantic labels and factorize each four-label distribution into availability and conditional preference terms with separate training weights.
+\item \textbf{Lockstep symmetric decoding:} At each aspect, we average aligned four-label logits from both review orders and append the matching label to each branch history. Under deterministic scoring with unique maxima, this guarantees step-level order consistency.
+\item \textbf{Auxiliary span supervision study and cross-backbone error analysis:} We evaluate a lightweight, training-only token localization head across two model families (Qwen3 and Llama-3.2) and compare error types across all tested backbones and objectives, showing that confusions between \textit{Same} and directional preferences account for the majority of errors.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Comparative Opinion Mining}
+Aspect-based sentiment analysis identifies discussed aspects and their associated sentiment~\cite{absa}. Classic comparative opinion mining focused on detecting explicit comparative sentences, extracting comparative relations, and determining preferred entities~\cite{com,ganapathi,panchenko}. Comparative Opinion Quintuple Extraction (COQE) jointly extracts both entities, aspect, opinion expression, and preference direction~\cite{coqe}, and UniCOQE reformulates extraction as unordered set generation~\cite{unicoqe}. Unlike sentence-level comparative tasks, SUDO requires integrating evaluative evidence distributed across two separate reviews without explicit comparative markers~\cite{sudo}.
+
+\subsection{Structured Prediction and Textual Evidence Supervision}
+On SUDO, Nguyen et al.~\cite{sudo} showed that direct label generation outperforms two-stage pipelines. We build on direct generation by mapping each class to a single semantic label token~\cite{labelwords} and adapting hierarchical cross-entropy~\cite{hxe} to weight availability and conditional preference separately within one four-label distribution.
+
+For textual evidence supervision, Lei et al.~\cite{lei} learned to select review excerpts for aspect-level rating prediction, and Hsieh et al.~\cite{hsieh} used teacher-generated rationales as auxiliary multi-task targets during training while querying only labels at inference. Instead of training the student to generate free-form rationales, we train a lightweight token classifier on short teacher-selected source phrases and discard it at inference.
+
+\subsection{Order Effects in Pairwise Prediction}
+Position bias in language models comparing pairs of texts is well documented~\cite{zheng}. Qin et al.~\cite{qin} score document pairs in both orders and treat disagreements as ties, and Wang et al.~\cite{balanced} average scores across orders for a single comparison. In SUDO, \textit{Same} reflects comparable evaluations rather than inter-order disagreement, and four aspects are predicted sequentially. We therefore align and average logits from both orders and synchronize the two histories after each aspect.
+
+\section{Methodology}
+\label{sec:methodology}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_method_overview.pdf}
+\caption{Overview of training and lockstep symmetric decoding. During training, teacher-selected spans supervise an auxiliary localization head that is discarded at test time. During inference, the decoder aligns and averages four-label logits from both review orders, then updates both branch histories after each aspect.}
+\label{fig:method_overview}
+\end{figure*}
+
+\subsection{Problem Formulation and Label Representation}
+\label{sec:formulation}
+
+Given an ordered pair of reviews $(r_1, r_2)$ written by the same user for two different products, the model predicts one label for each aspect in a fixed sequence $\mathcal{A}$. On SUDO, $\mathcal{A} = (\text{app}, \text{aro}, \text{pal}, \text{tas})$ corresponds to \textit{appearance}, \textit{aroma}, \textit{palate}, and \textit{taste}, giving $\hat{\mathbf{y}} = f(r_1, r_2) = (\hat{y}_{\text{app}}, \hat{y}_{\text{aro}}, \hat{y}_{\text{pal}}, \hat{y}_{\text{tas}}) \in \mathcal{Y}^4$. Here $\mathcal{C} = \{\text{First}, \text{Second}, \text{Same}\}$ is the set of evaluated comparison classes and $\mathcal{Y} = \mathcal{C} \cup \{\text{Missing}\}$. Tables~\ref{tab:aspect_def} and~\ref{tab:label_def} summarize the aspect and label definitions following SUDO~\cite{sudo} and distinguish \textit{palate} (physical mouthfeel) from \textit{taste} (flavor and aftertaste). Reversing $(r_1, r_2)$ to $(r_2, r_1)$ must exchange \textit{First} and \textit{Second} and keep \textit{Same} and \textit{Missing} fixed. We denote this self-inverse label permutation by $\pi$.
+
+\begin{table}[t]
+\centering
+\caption{Definitions of the four sensory aspects in SUDO.}
+\label{tab:aspect_def}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.23\columnwidth}p{0.71\columnwidth}@{}}
+\hline
+\textbf{Aspect} & \textbf{Description} \\
+\hline
+Appearance & Visual characteristics, including color, clarity, head/foam, and lacing. \\
+Aroma & Scent and aroma notes perceived through smell. \\
+Palate & Mouthfeel, including body, texture, smoothness, and carbonation. \\
+Taste & Flavor characteristics, including sweetness, bitterness, balance, and aftertaste. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Comparison label definitions and mapping to SUDO~\cite{sudo}.}
+\label{tab:label_def}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.18\columnwidth}cp{0.62\columnwidth}@{}}
+\hline
+\textbf{Label} & \textbf{SUDO} & \textbf{Meaning} \\
+\hline
+\textit{First} & $+1$ & The product in Review 1 is preferred for the aspect. \\
+\textit{Second} & $-1$ & The product in Review 2 is preferred for the aspect. \\
+\textit{Same} & $0$ & Both reviews mention the aspect, but descriptions are comparable or show no clear preference. \\
+\textit{Missing} & null & At least one review does not mention the aspect. \\
+\hline
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:method_overview} outlines the framework. We freeze a small autoregressive language model and fine-tune it with Low-Rank Adaptation (LoRA)~\cite{lora}. The prompt supplies task instructions, aspect and label definitions, and the two reviews $(r_1, r_2)$, as shown in Appendix~\ref{app:prompt}. The target sequence follows a fixed format:
+\begin{quote}
+\small\ttfamily
+appearance= First aroma= Second palate= Same taste= Missing
+\end{quote}
+Unlike multi-token tags (such as \texttt{Review 1} or \texttt{MISSING}) that split unevenly across subwords, the four space-prefixed words (\texttt{\ First}, \texttt{\ Second}, \texttt{\ Same}, \texttt{\ Missing}) keep natural label wording and map to single tokens in both the Qwen3 and Llama-3.2 tokenizers used here. Because the aspect prefixes are fixed, each aspect occupies a single decision position during both training and decoding.
+
+\subsection{Structured Four-Label Objective}
+\label{sec:structured_loss}
+
+Standard full-vocabulary cross-entropy normalizes over the entire vocabulary even though decoding selects only among four valid labels, and it weights the availability decision ($y_a \in \mathcal{C}$ vs.\ \textit{Missing}) equally with the three-way preference decision among $\mathcal{C}$. At the label position of aspect $a \in \mathcal{A}$, we extract the four label token logits $\mathbf{z}_a = (z_{a,\text{First}}, z_{a,\text{Second}}, z_{a,\text{Same}}, z_{a,\text{Missing}}) \in \mathbb{R}^4$ from the language modeling head and factorize the four-class probabilities as $P(y_a = \text{Missing}) = 1 - q_a$ and $P(y_a = c) = q_a p_{a,c}$ for $c \in \mathcal{C}$, where:
+\begin{equation}
+q_a = \frac{\sum_{c \in \mathcal{C}} e^{z_{a,c}}}{\sum_{c' \in \mathcal{Y}} e^{z_{a,c'}}},
+\qquad
+p_{a,c} = \frac{e^{z_{a,c}}}{\sum_{c' \in \mathcal{C}} e^{z_{a,c'}}} \quad (c \in \mathcal{C}).
+\label{eq:prob_decomp}
+\end{equation}
+Both terms are computed from the same four logits. Let $w_{\mathrm{pres}} > 0$ weight the availability term relative to the conditional three-way term, and let $w_{+} > 0$ weight comparable examples inside the availability term:
+\begin{equation}
+\ell_a(\mathbf{z}_a, y_a) =
+\begin{cases}
+-w_{\mathrm{pres}}\log(1 - q_a), & y_a = \text{Missing}, \\[3pt]
+-w_{\mathrm{pres}} w_{+}\log q_a - \log p_{a,y_a}, & y_a \in \mathcal{C}.
+\end{cases}
+\label{eq:hier_slot}
+\end{equation}
+The pair-level decision loss averages uniformly over the four aspects, $\mathcal{L}_{\mathrm{decision}} = \frac{1}{4}\sum_{a \in \mathcal{A}} \ell_a(\mathbf{z}_a, y_a)$, with no loss on fixed prefix tokens. Setting $w_{\mathrm{pres}} = w_{+} = 1$ yields $-\log(1 - q_a)$ for \textit{Missing} and $-\log(q_a p_{a,y_a})$ for $y_a \in \mathcal{C}$, recovering flat four-class cross-entropy. In our main configuration, we fix $w_{\mathrm{pres}} = 0.5$ and $w_{+} = 0.9$ (Appendix~\ref{app:impl}) to lower the weight on availability relative to preference comparison. Decoding still chooses the maximum over all four logits directly, with no separate binary threshold.
+
+\subsection{Auxiliary Aspect Span Localization}
+\label{sec:span_loc}
+
+Product reviews often mix remarks about multiple aspects in one passage and reuse overlapping words across aspects (for example, ``fruit'' or ``bitterness'' can describe either \textit{aroma} or \textit{taste}). Distilling free-form rationales can guide small models~\cite{hsieh}, but generating lengthy explanations adds training targets and, when generated before labels, adds inference latency and potential error propagation. We instead use short teacher-selected source phrases to supervise a training-only token classifier and keep inference label-only.
+
+We run \texttt{GPT-6.1 Sol} (high reasoning) offline on training pairs to extract short verbatim phrases for each aspect, capped at 12 words per review and aspect to isolate aspect-specific cues, followed by a consistency check. We attach spans to half of the training set (1,660 of 3,320 pairs, stratified to match the training aspect-label distribution) and align each phrase to token indices in the original review text. No teacher text enters the prompt at test time.
+
+For each review token $t$ in review $r \in \{r_1, r_2\}$ and each aspect $a \in \mathcal{A}$, a lightweight two-layer MLP predicts a scalar score $u_{t,a}$ from the token's final hidden state, the final prompt-token state (for full-pair context), and a learned aspect embedding. Let $\mathbf{u}_{r,a} = \{u_{t,a}\}_{t \in R_r}$ collect these scores over review token set $R_r$. For any review-aspect unit $(r, a)$ with nonempty aligned span tokens $P_{r,a} \subseteq R_r$, the auxiliary loss combines a balanced binary term and a span probability mass term:
+\begin{equation}
+\ell_{\mathrm{loc}}(r, a)
+= \ell_{\mathrm{BCE}}^{\mathrm{bal}}(\mathbf{u}_{r,a}, P_{r,a})
+- \gamma \log \frac{\sum_{t \in P_{r,a}} e^{u_{t,a}}}{\sum_{j \in R_r} e^{u_{j,a}}}.
+\label{eq:loc_loss}
+\end{equation}
+Here $\ell_{\mathrm{BCE}}^{\mathrm{bal}}$ averages binary cross-entropy separately over span tokens ($P_{r,a}$) and background tokens ($R_r \setminus P_{r,a}$), using background weight $\rho$ and logit offset $-\log\rho$ to down-weight the much larger background set. The second term rewards assigning higher softmax mass to the matched span tokens, and $\mathcal{L}_{\mathrm{loc}}$ averages $\ell_{\mathrm{loc}}(r, a)$ over all valid units in the pair (or equals $0$ when no spans are attached).
+
+Training uses the original order of each review pair under the combined objective:
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\mathrm{decision}} + \lambda\,\mathcal{L}_{\mathrm{loc}},
+\label{eq:total_loss}
+\end{equation}
+implemented with overall scale $3.0\,\mathcal{L}_{\mathrm{decision}} + 0.8\,\mathcal{L}_{\mathrm{loc}}$ ($\lambda = 0.8/3.0 \approx 0.27$; Appendix~\ref{app:impl}). Localization gradients update the shared LoRA adapters during training, and the localization head is removed at inference.
+
+\subsection{Constrained Decoding and Lockstep Symmetric Inference}
+\label{sec:sym_decoding}
+
+Free-form generation on small models risks formatting errors, and single-order autoregressive decoding shows position bias when $(r_1, r_2)$ is reversed to $(r_2, r_1)$~\cite{zheng}. Because the four aspects are decoded sequentially, an early order disagreement changes the prefix for all remaining aspects.
+
+We combine constrained decoding over fixed aspect prefixes (scoring only the four tokens in $\mathcal{Y}$ and stopping after \textit{taste}) with parallel scoring of $(r_1, r_2)$ and $(r_2, r_1)$. Let $\pi(\mathbf{z})$ swap the \textit{First} and \textit{Second} entries of a four-label logit vector $\mathbf{z}$. At aspect $a \in \mathcal{A}$, the original branch conditions on $\hat{\mathbf{y}}_{<a}$ to produce $\mathbf{z}_a^{(1,2)}$, and the reversed branch conditions on $\pi(\hat{\mathbf{y}}_{<a})$ to produce $\mathbf{z}_a^{(2,1)}$. We align the reversed logits back to the original order, average both logit vectors (giving the normalized geometric mean of the two aligned class distributions), and choose the highest-scoring class:
+\begin{equation}
+\bar{\mathbf{z}}_a = \frac{1}{2}\!\left(\mathbf{z}_a^{(1,2)} + \pi\!\left(\mathbf{z}_a^{(2,1)}\right)\right),
+\qquad
+\hat{y}_a = \arg\max_{c \in \mathcal{Y}} \bar{z}_{a,c}.
+\label{eq:sym_inference}
+\end{equation}
+Before moving to the next aspect, we append $\hat{y}_a$ to the $(r_1, r_2)$ history and $\pi(\hat{y}_a)$ to the $(r_2, r_1)$ history.
+
+By induction across steps, reversing the input exchanges the two branches and maps $\bar{\mathbf{z}}_a$ to $\pi(\bar{\mathbf{z}}_a)$. Under deterministic scoring with a unique maximum at every step, the output satisfies $\hat{\mathbf{y}}(r_2, r_1) = \pi(\hat{\mathbf{y}}(r_1, r_2))$ across all four aspects, at the cost of scoring two parallel branches.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Dataset}
+\label{sec:dataset}
+
+All experiments use the SUDO benchmark~\cite{sudo}, consisting of 4,150 beer review pairs written by 415 distinct users (10 pairs per user). Following the official user-disjoint split, the training and validation sets contain 3,320 pairs (332 users) and 420 pairs (42 users). The test split contains 410 pairs from 41 users; its 1,640 aspect slots comprise 326 \textit{First}, 298 \textit{Second}, 438 \textit{Same}, and 578 \textit{Missing}. As shown in Table~\ref{tab:labels}, \textit{Missing} accounts for 37.9\% of all slots, ranging from 12.7\% for \textit{taste} to 63.3\% for \textit{palate}, and \textit{Same} is the largest comparison class.
+
+\begin{table}[t]
+\centering
+\caption{Gold label counts across all 4,150 review pairs in SUDO.}
+\label{tab:labels}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline
+\textbf{Aspect} & \textbf{First} & \textbf{Second} & \textbf{Same} & \textbf{Missing} \\
+\hline
+Appearance & 823 & 782 & 1,158 & 1,387 \\
+Aroma & 688 & 629 & 1,087 & 1,746 \\
+Palate & 452 & 468 & 605 & 2,625 \\
+Taste & 1,229 & 1,177 & 1,217 & 527 \\
+\hline
+\textbf{Total} & \textbf{3,192} & \textbf{3,056} & \textbf{4,067} & \textbf{6,285} \\
+\hline
+\end{tabular*}
+\end{table}
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+
+Following SUDO~\cite{sudo}, primary evaluation covers the three comparison classes $\mathcal{C} = \{\text{First}, \text{Second}, \text{Same}\}$. Correct \textit{Missing} predictions do not contribute to true positives ($TP_c$); predicting \textit{Missing} for a gold class $c \in \mathcal{C}$ counts as a false negative ($FN_c$), and predicting $c \in \mathcal{C}$ on a gold \textit{Missing} slot counts as a false positive ($FP_c$). For each class $c \in \mathcal{C}$, precision, recall, and F1 are defined as:
+\begin{equation}
+P_c = \frac{TP_c}{TP_c + FP_c},
+\qquad
+R_c = \frac{TP_c}{TP_c + FN_c},
+\label{eq:pr}
+\end{equation}
+\begin{equation}
+F1_c = \frac{2TP_c}{2TP_c + FP_c + FN_c}.
+\label{eq:f1c}
+\end{equation}
+The primary metric is Macro-F1, reported alongside Micro-F1 and the corresponding macro/micro Precision and Recall:
+\begin{equation}
+\mathrm{Macro\text{-}F1} = \frac{1}{|\mathcal{C}|} \sum_{c \in \mathcal{C}} F1_c,
+\qquad
+\mathrm{Micro\text{-}F1} = \frac{2\sum_{c \in \mathcal{C}} TP_c}{\sum_{c \in \mathcal{C}} (2TP_c + FP_c + FN_c)}.
+\label{eq:metrics}
+\end{equation}
+Overall metrics pool $TP_c$, $FP_c$, and $FN_c$ across all four aspects before computing scores, whereas aspect metrics restrict counts to one aspect.
+
+\subsection{Baselines and Evaluation Protocol}
+\label{sec:baselines}
+
+We compare against published baselines from each category in the original SUDO study~\cite{sudo} on the same test split:
+\begin{itemize}
+\item \textbf{Prompted LLMs (no fine-tuning):} Gemini-2.5-Flash (zero-shot) and ChatGPT-5.1 (zero-shot), as well as Qwen3-4B-Instruct (3-shot)~\cite{qwen3} as an unadapted Qwen-family reference.
+\item \textbf{Two-stage pipeline:} FastText~\cite{fasttext} with SVM~\cite{svm}, using \texttt{bert-base-uncased} for aspect sentence classification followed by 300-dimensional FastText features and aspect-tuned SVMs.
+\item \textbf{Fine-tuned encoder--decoder models:} Full fine-tuning of BART (\texttt{facebook/bart-large})~\cite{bart} and T5 (\texttt{google-t5/t5-large})~\cite{t5} for direct label generation.
+\end{itemize}
+Appendix~\ref{app:baselines} summarizes the default baseline settings reported in~\cite{sudo}. The published BART and T5 defaults cap input length at 880 tokens, but our models process full review pairs without truncation.
+
+We fine-tuned three backbones from two model families: \textbf{Qwen3-1.7B}, \textbf{Qwen3-0.6B}~\cite{qwen3}, and \textbf{Llama-3.2-1B-Instruct}~\cite{llama3}. All trained variants share the same prompt, LoRA setup, and label-only loss positions. Each trained configuration is repeated across five random seeds (listed in Appendix~\ref{app:impl}), selecting its best validation checkpoint and evaluating on all 410 test pairs. Original-order decoding uses those same Full Model checkpoints.
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Main Results}
+\label{sec:main_results}
+
+\begin{table*}[t]
+\centering
+\caption{Overall SUDO test performance (\%). Starred rows reproduce values verbatim as published in Table 3 of~\cite{sudo} (averaged over 10 runs, including Qwen3-4B-Instruct's reported Micro-F1). The bottom three rows report five-run means of our full framework, with sample SDs on Micro-F1 and Macro-F1 (per-seed scores appear in Appendix~\ref{app:seeds}). Bold marks the highest mean per column.}
+\label{tab:overall_results}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l|ccc|ccc}
+\hline
+\multirow{2}{*}{\textbf{Method}} &
+\multicolumn{3}{c|}{\textbf{Micro-Averaged}} &
+\multicolumn{3}{c}{\textbf{Macro-Averaged}} \\
+\cline{2-7}
+& Precision & Recall & F1 & Precision & Recall & F1 \\
+\hline
+Qwen3-4B-Instruct (3-shot)* & 27.43 & 36.90 & 31.81 & 28.12 & 37.54 & 29.49 \\
+Gemini-2.5-Flash (zero-shot)* & 46.06 & 48.96 & 47.47 & 48.97 & 53.39 & 44.94 \\
+ChatGPT-5.1 (zero-shot)* & 47.28 & 50.33 & 48.76 & 47.61 & 54.33 & 47.24 \\
+\hline
+FastText + SVM* & 52.57 & 49.15 & 50.80 & 52.83 & 49.76 & 51.05 \\
+Fine-tuned BART-large* & 49.70 & 61.49 & 54.97 & 50.16 & 62.74 & 55.72 \\
+Fine-tuned T5-large* & 55.88 & 57.72 & 56.79 & 56.69 & 58.02 & 57.33 \\
+\hline
+Ours (Qwen3-0.6B) & 65.09 & 66.50 & $65.79\pm0.31$ & 66.52 & 66.47 & $66.36\pm0.34$ \\
+Ours (Llama-3.2-1B-Instruct) & 67.78 & 65.99 & $66.87\pm0.93$ & \textbf{69.72} & 65.78 & $67.46\pm0.95$ \\
+\textbf{Ours (Qwen3-1.7B)} & \textbf{68.79} & \textbf{68.93} & $\mathbf{68.86\pm0.74}$ & 69.70 & \textbf{69.60} & $\mathbf{69.57\pm0.72}$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Test Macro-F1 (\%) by aspect on SUDO. Starred rows are from~\cite{sudo}. Our rows report five-run means (Llama-3.2-1B denotes Llama-3.2-1B-Instruct).}
+\label{tab:aspect_results}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+\textbf{Method} & \textbf{App.} & \textbf{Aro.} & \textbf{Pal.} & \textbf{Tas.} & \textbf{Overall} \\
+\hline
+FastText + SVM* & 54.49 & 55.99 & 48.78 & 44.02 & 51.05 \\
+Fine-tuned BART-large* & 60.91 & 60.18 & 35.06 & 63.16 & 55.72 \\
+Fine-tuned T5-large* & 65.33 & 60.08 & 45.57 & 55.09 & 57.33 \\
+\hline
+Ours (Qwen3-0.6B) & 66.55 & 71.36 & 59.62 & 66.04 & 66.36 \\
+Ours (Llama-3.2-1B) & 65.39 & \textbf{73.27} & \textbf{61.98} & 67.81 & 67.46 \\
+\textbf{Ours (Qwen3-1.7B)} & \textbf{70.83} & 72.91 & 61.61 & \textbf{70.19} & \textbf{69.57} \\
+\hline
+\end{tabular*}
+\end{table}
+
+In Table~\ref{tab:overall_results}, unadapted LLMs score well below supervised models: Qwen3-4B-Instruct (3-shot) obtains 29.49 Macro-F1, and zero-shot Gemini-2.5-Flash and ChatGPT-5.1 obtain 44.94 and 47.24. Among published supervised baselines, FastText + SVM scores 51.05, BART-large scores 55.72, and T5-large scores 57.33.
+
+All three fine-tuned backbones score much higher: Qwen3-0.6B averages 66.36, Llama-3.2-1B-Instruct averages 67.46, and Qwen3-1.7B reaches 69.57 Macro-F1 and 68.86 Micro-F1, which is 12.24 points above T5-large and 22.33 points above zero-shot ChatGPT-5.1. External baselines differ in model family, context limit (880 vs.\ full length), and training setup. For example, even full-vocabulary CE on Qwen3-1.7B averages 67.96 Macro-F1. To isolate each component, Table~\ref{tab:ablation} compares variants on matched backbones.
+
+Table~\ref{tab:aspect_results} breaks down test Macro-F1 by aspect. Qwen3-1.7B scores highest on \textit{appearance} (70.83) and \textit{taste} (70.19), while Llama-3.2-1B-Instruct averages slightly higher on \textit{aroma} (73.27 vs.\ 72.91) and \textit{palate} (61.98 vs.\ 61.61). All three of our models score lowest on \textit{palate} (59.62--61.98), the aspect with the highest overall \textit{Missing} rate (63.3\%).
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+
+\begin{table*}[t]
+\centering
+\caption{Test ablation results on SUDO (five-run means in \%; Macro-F1 and Micro-F1 include sample SD; Acc.\ is four-class slot accuracy over all 1,640 test slots; $\Delta$ F1 is Full Model minus each variant computed before rounding). Bold marks the highest mean per column within each backbone.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{ll|ccccc|c}
+\hline
+\textbf{Backbone} & \textbf{Variant} & \textbf{Macro-P} & \textbf{Macro-R} & \textbf{Macro-F1} & \textbf{Micro-F1} & \textbf{Acc.} & \textbf{$\Delta$ F1} \\
+\hline
+\multirow{5}{*}{Qwen3-1.7B}
+ & \textbf{Full Model (Ours)} & \textbf{69.70} & \textbf{69.60} & $\mathbf{69.57\pm0.72}$ & $\mathbf{68.86\pm0.74}$ & \textbf{76.85} & --- \\
+ & Full-vocabulary CE & 67.52 & 68.53 & $67.96\pm1.06$ & $67.32\pm1.12$ & 75.82 & $+1.61$ \\
+ & Flat 4-label CE ($w_{\mathrm{pres}}=w_{+}=1$) & 68.71 & 69.11 & $68.79\pm1.01$ & $68.19\pm1.02$ & 76.23 & $+0.79$ \\
+ & w/o Span Localization ($\lambda=0$) & 68.95 & 69.02 & $68.91\pm1.54$ & $68.23\pm1.57$ & 76.29 & $+0.66$ \\
+ & Original-order decoding & 69.39 & 69.08 & $69.17\pm0.50$ & $68.51\pm0.52$ & 76.48 & $+0.40$ \\
+\hline
+\multirow{5}{*}{Llama-3.2-1B}
+ & \textbf{Full Model (Ours)} & \textbf{69.72} & 65.78 & $\mathbf{67.46\pm0.95}$ & $\mathbf{66.87\pm0.93}$ & \textbf{76.02} & --- \\
+ & Full-vocabulary CE & 68.50 & 65.52 & $66.70\pm1.06$ & $66.22\pm1.04$ & 75.67 & $+0.76$ \\
+ & Flat 4-label CE ($w_{\mathrm{pres}}=w_{+}=1$) & 67.67 & 65.40 & $66.33\pm0.84$ & $65.77\pm0.84$ & 75.26 & $+1.12$ \\
+ & w/o Span Localization ($\lambda=0$) & 68.60 & 64.62 & $66.31\pm0.58$ & $65.72\pm0.63$ & 75.38 & $+1.15$ \\
+ & Original-order decoding & 68.92 & \textbf{65.93} & $67.17\pm0.84$ & $66.56\pm0.79$ & 75.77 & $+0.28$ \\
+\hline
+\multirow{5}{*}{Qwen3-0.6B}
+ & \textbf{Full Model (Ours)} & 66.52 & 66.47 & $66.36\pm0.34$ & $65.79\pm0.31$ & 74.85 & --- \\
+ & Full-vocabulary CE & 65.66 & 64.81 & $64.80\pm1.19$ & $64.33\pm1.17$ & 73.68 & $+1.56$ \\
+ & Flat 4-label CE ($w_{\mathrm{pres}}=w_{+}=1$) & 65.52 & 65.03 & $65.12\pm1.04$ & $64.57\pm1.09$ & 74.22 & $+1.23$ \\
+ & w/o Span Localization ($\lambda=0$) & \textbf{66.90} & 65.81 & $66.25\pm1.04$ & $65.52\pm1.13$ & 74.85 & $+0.11$ \\
+ & Original-order decoding & 66.73 & \textbf{66.95} & $\mathbf{66.71\pm0.63}$ & $\mathbf{66.21\pm0.61}$ & \textbf{74.94} & $-0.36$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:ablation} compares variants on matched backbones (per-seed scores appear in Appendix~\ref{app:seeds}).
+
+\textbf{Structured four-label objective (RQ1).}
+Holding span localization and symmetric decoding fixed, the weighted four-label objective beats full-vocabulary CE on all three backbones: $+1.61$ points on Qwen3-1.7B (69.57 vs.\ 67.96, 5/5 runs), $+1.56$ on Qwen3-0.6B (66.36 vs.\ 64.80, 4/5 runs), and $+0.76$ on Llama-3.2-1B-Instruct (67.46 vs.\ 66.70, 3/5 runs). Comparing against flat four-label CE separates the effect of hierarchical reweighting. On Qwen3-1.7B, mean Macro-F1 moves from 67.96 with vocabulary CE to 68.79 with flat four-label CE and 69.57 with weighting ($+0.79$, 4/5 runs). On Llama-3.2-1B-Instruct, flat four-label CE drops to 66.33 (below vocabulary CE), and hierarchical weighting raises it by $+1.12$ points to 67.46 (5/5 runs). On Qwen3-0.6B, flat four-label CE reaches 65.12 (just $+0.33$ above vocabulary CE), and hierarchical weighting adds $+1.23$ points to reach 66.36 (5/5 runs) with sample SD dropping from 1.04 to 0.34.
+
+\textbf{Lockstep symmetric decoding (RQ2).}
+Compared with original-order decoding on the same checkpoints, symmetric decoding gains $0.40$ Macro-F1 on Qwen3-1.7B (69.17 to 69.57, 5/5 runs) and $0.28$ on Llama-3.2-1B-Instruct (67.17 to 67.46, 3/5 runs), but drops $0.36$ on Qwen3-0.6B (66.71 to 66.36). Section~\ref{sec:disc_sym} examines these differences.
+
+\textbf{Auxiliary span localization (RQ3).}
+With the same decision weights, span supervision raises mean Macro-F1 on all three backbones: $+1.15$ on Llama-3.2-1B-Instruct (67.46 vs.\ 66.31, 5/5 runs), $+0.66$ on Qwen3-1.7B (69.57 vs.\ 68.91, 4/5 runs), and $+0.11$ on Qwen3-0.6B (66.36 vs.\ 66.25, 3/5 runs). On both Qwen3 models, it also cuts run-to-run variance, reducing sample SD from 1.54 to 0.72 on Qwen3-1.7B and from 1.04 to 0.34 on Qwen3-0.6B. By aspect, the largest gains appear on \textit{aroma} ($+1.33$) and \textit{palate} ($+1.20$) for Qwen3-1.7B, and on \textit{taste} ($+1.98$) and \textit{aroma} ($+1.38$) for Llama-3.2-1B-Instruct.
+
+\section{Discussion and Error Analysis}
+\label{sec:discussion}
+
+\subsection{Distinguishing Same from Directional Preferences (RQ3)}
+\label{sec:disc_same}
+
+\begin{table*}[t]
+\centering
+\caption{Average test confusion matrix (counts across 1,640 aspect slots) and per-class performance (\%) of our highest-scoring backbone, Qwen3-1.7B (counts and P/R/F1 are each averaged across five runs). \textit{Missing*} is excluded from SUDO's three-class Macro average.}
+\label{tab:confusion_perclass}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l|rrrr|rccc}
+\hline
+\textbf{Gold $\backslash$ Pred} & \textbf{First} & \textbf{Second} & \textbf{Same} & \textbf{Missing} & \textbf{Support} & \textbf{P (\%)} & \textbf{R (\%)} & \textbf{F1 (\%)} \\
+\hline
+\textbf{First} & 235.6 & 5.0 & 75.4 & 10.0 & 326 & 74.38 & 72.27 & 73.25 \\
+\textbf{Second} & 5.8 & 216.2 & 66.8 & 9.2 & 298 & 71.60 & 72.55 & 72.00 \\
+\textbf{Same} & 66.0 & 63.6 & 280.2 & 28.2 & 438 & 63.12 & 63.97 & 63.47 \\
+\textbf{Missing*} & 9.8 & 17.8 & 22.0 & 528.4 & 578 & 91.79 & 91.42 & 91.60 \\
+\hline
+\textbf{Macro (Active)} & --- & --- & --- & --- & \textbf{1,062} & \textbf{69.70} & \textbf{69.60} & \textbf{69.57} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Test error composition across our three full backbones over five runs. Same$\leftrightarrow$Dir (Dir = First or Second) and First$\leftrightarrow$Second are percentages of total erroneous slots pooled over five runs; Same/Active is the pooled percentage of errors where both gold and prediction are in $\mathcal{C}$; Missing F1 is the five-run mean.}
+\label{tab:error_cross}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\hline
+\textbf{Backbone} & \textbf{Same$\leftrightarrow$Dir} & \textbf{First$\leftrightarrow$Second} & \textbf{Same/Active} & \textbf{Missing F1} \\
+\hline
+Qwen3-0.6B & 74.01\% & 4.12\% & 94.72\% & 92.03\% \\
+Llama-3.2-1B & 73.09\% & 3.51\% & 95.42\% & 92.23\% \\
+Qwen3-1.7B & 71.60\% & 2.85\% & 96.18\% & 91.60\% \\
+\hline
+\end{tabular*}
+\end{table}
+
+On Qwen3-1.7B (Table~\ref{tab:confusion_perclass}), F1 is balanced across \textit{First} (73.25) and \textit{Second} (72.00) and reaches 91.60 on \textit{Missing} (528.4 of 578 slots), but falls to 63.47 on \textit{Same}. Across five runs, 29.59\% of gold \textit{Same} slots are predicted as directional and 22.79\% of gold directional slots are predicted as \textit{Same}. Only 1.73\% of gold directional slots flip between \textit{First} and \textit{Second}.
+
+Across all three full backbones (Table~\ref{tab:error_cross}), confusions between directional preferences and \textit{Same} account for \textbf{71.60\%--74.01\%} of all prediction errors, and direct \textit{First}$\leftrightarrow$\textit{Second} reversals make up only \textbf{2.85\%--4.12\%}. When both the gold label and prediction lie in $\mathcal{C}$, \textbf{94.72\%--96.18\%} of errors involve \textit{Same}. Across every variant in Table~\ref{tab:ablation}, the \textit{Same}$\leftrightarrow$directional share stays within 70.30\%--71.91\% on Qwen3-1.7B, 73.09\%--74.64\% on Llama-3.2-1B-Instruct, and 71.97\%--75.21\% on Qwen3-0.6B. Because SUDO does not report test-set inter-annotator agreement, these numbers cannot separate model limitations from label subjectivity.
+
+Error counts also explain how the structured objective helps (RQ1). On Qwen3-1.7B, moving from full-vocabulary CE to flat four-label CE lifts \textit{Same} recall from 60.50\% to 67.03\% ($+2.61$ \textit{Same} F1), but increases false positives on gold \textit{Missing} slots from 52.2 to 59.0. Hierarchical weighting ($w_{\mathrm{pres}}=0.5, w_{+}=0.9$) brings those false positives down to 49.6 and raises \textit{First} and \textit{Second} F1 by $+1.32$ and $+1.76$, with a $0.73$-point drop on \textit{Same} F1. On Llama-3.2-1B-Instruct, flat four-label CE raises false positives on gold \textit{Missing} slots from 36.0 to 39.4 as \textit{Same} F1 slips from 63.65 to 62.62. Hierarchical weighting cuts those false positives to 32.0 and lifts all three comparison classes over flat CE ($+0.94$ \textit{First}, $+1.28$ \textit{Second}, and $+1.15$ \textit{Same} F1). On Qwen3-0.6B, hierarchical weighting also lifts all three comparison classes over flat CE ($+1.12$ \textit{First}, $+1.49$ \textit{Second}, and $+1.08$ \textit{Same} F1).
+
+\subsection{Effects of Auxiliary Span Supervision on Error Types}
+\label{sec:disc_loc}
+
+\begin{table}[t]
+\centering
+\caption{Average test error counts across five runs with and without auxiliary span localization (1,640 slots; M = Missing, A = comparison classes $\mathcal{C}$, Dir = First or Second).}
+\label{tab:loc_errors}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\hline
+\textbf{Backbone} & \textbf{Variant} & \textbf{M$\to$A} & \textbf{A$\to$M} & \textbf{Same$\leftrightarrow$Dir} & \textbf{First$\leftrightarrow$Second} \\
+\hline
+\multirow{2}{*}{Qwen3-1.7B}
+ & w/o Loc & 55.0 & 44.4 & 278.6 & 10.8 \\
+ & Full & 49.6 & 47.4 & 271.8 & 10.8 \\
+\hline
+\multirow{2}{*}{Llama-3.2-1B}
+ & w/o Loc & 30.4 & 58.8 & 301.4 & 13.2 \\
+ & Full & 32.0 & 60.0 & 287.4 & 13.8 \\
+\hline
+\multirow{2}{*}{Qwen3-0.6B}
+ & w/o Loc & 47.6 & 43.6 & 306.6 & 14.6 \\
+ & Full & 56.6 & 33.6 & 305.2 & 17.0 \\
+\hline
+\end{tabular*}
+\end{table}
+
+In Table~\ref{tab:loc_errors}, auxiliary span localization changes availability errors differently across backbones. On Qwen3-1.7B, \textbf{M$\to$A} drops from 55.0 to 49.6 and \textbf{A$\to$M} rises from 44.4 to 47.4, trimming total availability errors from 99.4 to 97.0. Qwen3-0.6B shows the opposite split, reducing total availability errors from 91.2 to 90.2 as \textbf{First$\leftrightarrow$Second} rises from 14.6 to 17.0. On Llama-3.2-1B-Instruct, total availability errors rise from 89.2 to 92.0. Across all three backbones, however, average \textbf{Same$\leftrightarrow$Dir} counts fall: by 6.8 on Qwen3-1.7B, 14.0 on Llama-3.2-1B-Instruct, and 1.4 on Qwen3-0.6B.
+
+Even with these reductions, \textbf{Same$\leftrightarrow$Dir} exceeds 70\% of all errors in every tested variant, and without held-out span annotations, localization accuracy on unseen reviews cannot be verified independently. Two positive remarks about the same aspect can differ slightly in strength without showing a clear preference, so locating aspect mentions alone does not resolve borderline preference errors.
+
+\subsection{Order Consistency and Symmetric Decoding Behavior (RQ2)}
+\label{sec:disc_sym}
+
+Before averaging at each aspect step, we align the reversed-branch prediction back to the original order and check whether the two branches agree (over steps with a unique maximum in each branch). They disagree on \textbf{13.72\%} of slots on Qwen3-1.7B, \textbf{12.24\%} on Llama-3.2-1B-Instruct, and \textbf{14.44\%} on Qwen3-0.6B. Even when both branches share the same synchronized prefix history, single-order scoring remains sensitive to review order.
+
+On Llama-3.2-1B-Instruct, original-order decoding favors \textit{Second} over \textit{First} (284.4 vs.\ 277.8 on average, opposite the gold split of 298 vs.\ 326). Symmetric decoding shifts the average counts to 279.8 \textit{First} vs.\ 264.6 \textit{Second} and raises \textit{palate} Macro-F1 by $+2.29$ points. Because all models train only on the original review order, equal averaging with the unseen reversed order costs 0.36 Macro-F1 on the smallest backbone (Qwen3-0.6B), but gains $+0.40$ on Qwen3-1.7B and $+0.28$ on Llama-3.2-1B-Instruct. Exact ties after averaging are rare (14 of 8,200 slots on Qwen3-1.7B, with none between \textit{First} and \textit{Second}).
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We proposed a structured training and symmetric decoding framework for implicit aspect-level preference inference across separate same-user reviews using small autoregressive language models. On SUDO, our framework outperforms published fine-tuned encoder--decoder baselines and zero-shot commercial LLMs across three backbones from the Qwen3 and Llama-3.2 families. On matched backbones over five runs, the weighted four-label objective improves mean Macro-F1 over both full-vocabulary cross-entropy and flat four-label cross-entropy on all three models. Auxiliary span localization also improves mean Macro-F1 and reduces errors between \textit{Same} and directional labels, and lockstep symmetric decoding guarantees step-level order consistency under unique maxima with small backbone-dependent Macro-F1 trade-offs. Across every tested backbone and objective, distinguishing comparable evaluations (\textit{Same}) from directional preferences remains the main source of error.
+
+\textbf{Limitations and future work.}
+Our evaluation covers one product domain (41 test reviewers in SUDO beer reviews) across five training seeds per configuration, so testing on other domains is needed to assess generalization. SUDO also lacks held-out human evidence spans and test-set inter-annotator agreement scores, so we cannot measure localization accuracy on unseen reviews or separate model errors from annotation subjectivity. Future work includes combining order-swap training augmentation with symmetric decoding, testing truncation-matched baselines, and addressing small differences in preference strength.
+
+\appendices
+
+\section{Implementation Details and Hyperparameters}
+\label{app:impl}
+
+We used three checkpoints: \texttt{Qwen/Qwen3-1.7B} and \texttt{Qwen/Qwen3-0.6B} (both with \texttt{enable\_thinking=False}), and \texttt{unsloth/Llama-3.2-1B-Instruct} (an ungated mirror of Meta Llama-3.2-1B-Instruct, with a fixed chat-template date string). All models are trained with 4-bit NF4 QLoRA~\cite{qlora} on two NVIDIA T4 GPUs (micro-batch size 1 per GPU, 4 gradient accumulation steps, effective batch size 8) and merged into FP16 weights for evaluation. Each run selects the epoch with the highest validation Macro-F1 under symmetric decoding (breaking ties within 0.10 points by pair exact match). Table~\ref{tab:app_hyper} lists the shared hyperparameters. Maximum training input length is 1,362 tokens (Qwen3) and 1,369 tokens (Llama-3.2), and all train, validation, and test prompts stay below the 2,048-token limit with zero truncation.
+
+\begin{table}[t]
+\centering
+\caption{Detailed training hyperparameters shared across backbones.}
+\label{tab:app_hyper}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.34\columnwidth}p{0.60\columnwidth}@{}}
+\hline
+\textbf{Setting} & \textbf{Value} \\
+\hline
+LoRA adapters & $r=16$, $\alpha_{\mathrm{LoRA}}=32$, dropout $0.05$ on \texttt{q,k,v,o,gate,up,down} \\
+Optimizer & 8-bit PagedAdamW, weight decay $0.01$, grad clip $1.0$ \\
+Schedule & LR $2\times10^{-4}$ (LoRA), $5\times10^{-4}$ (loc head), linear decay, 3\% warmup, 3 epochs \\
+Decision weights & $w_{\mathrm{pres}}=0.5$, $w_{+}=0.9$ (implemented as $3.0\,\mathcal{L}_{\mathrm{decision}} + 0.8\,\mathcal{L}_{\mathrm{loc}}$) \\
+Localization head & MLP width $d_{\mathrm{loc}}=128$, $\lambda \approx 0.27$ ($0.8/3.0$), $\rho=0.1$, $\gamma=0.25$ \\
+Span subset & 1,660 balanced pairs (50\% of train; $\le 12$ words/review/aspect) \\
+Training seeds & $7, 42, 123, 999, 2026$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Subset selection and span alignment.}
+Offline spans were extracted with \texttt{GPT-6.1 Sol} (high reasoning) followed by a consistency pass. Each review pair contains eight review-aspect units (2 reviews $\times$ 4 aspects). We select half of the training set (1,660 pairs) via mixed-integer programming (selection seed 42) to favor pairs that pass verification on all eight units while keeping every aspect-label marginal gap between selected and unselected pairs at most 0.05. Alignment prefers a unique exact match at word boundaries, or else a unique normalized contiguous match, and skips missing, ambiguous, or subword-crossing units. Across all three backbones, 1,655/1,660 pairs align at least one unit, for a total of 9,713 valid units. When a valid unit contains no background tokens ($R_r = P_{r,a}$), the auxiliary loss computes binary cross-entropy over the span tokens alone (without the logit offset).
+
+\section{Reported Default Settings for SUDO Baselines}
+\label{app:baselines}
+
+Table~\ref{tab:app_sudo} summarizes the default baseline hyperparameters reported in Appendices D and H of~\cite{sudo}.
+
+\begin{table}[t]
+\centering
+\caption{Reported default baseline hyperparameters from~\cite{sudo}.}
+\label{tab:app_sudo}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.38\columnwidth}p{0.56\columnwidth}@{}}
+\hline
+\textbf{Setting} & \textbf{Published Default in~\cite{sudo}} \\
+\hline
+BART / T5 models & \texttt{facebook/bart-large}, \texttt{google-t5/t5-large} (full fine-tuning) \\
+Optimizer & AdamW, LR $2\times10^{-4}$, weight decay $0.01$ \\
+Batch and schedule & Batch $4$, grad accum $4$ (eff.\ $16$), 500 warmup steps, linear decay \\
+Epochs and length & Up to 15 epochs (early stopping patience 5), \texttt{max\_length} 880 \\
+Prompted LLMs & Zero-shot (Gemini-2.5-Flash, ChatGPT-5.1) and 3-shot (Qwen3-4B), JSON output \\
+FastText + SVM & Stage 1: \texttt{bert-base-uncased} (max 128); Stage 2: FastText 300d + per-aspect grid-searched SVM \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Per-Seed Test Results}
+\label{app:seeds}
+
+Table~\ref{tab:app_seeds} lists individual test Macro-F1 scores across all five seeds ($42, 123, 2026, 7, 999$) corresponding to Table~\ref{tab:ablation}.
+
+\begin{table*}[t]
+\centering
+\caption{Per-seed test Macro-F1 (\%) for all trained variants. Means and sample SDs are computed before rounding per-seed values.}
+\label{tab:app_seeds}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{ll|rrrrr|c}
+\hline
+\textbf{Backbone} & \textbf{Variant} & \textbf{s42} & \textbf{s123} & \textbf{s2026} & \textbf{s7} & \textbf{s999} & \textbf{Mean $\pm$ SD} \\
+\hline
+\multirow{5}{*}{Qwen3-1.7B}
+ & Full Model & 70.49 & 68.62 & 69.85 & 69.77 & 69.13 & $69.57\pm0.72$ \\
+ & Full-vocabulary CE & 68.37 & 66.94 & 68.75 & 69.03 & 66.72 & $67.96\pm1.06$ \\
+ & Flat 4-label CE & 69.17 & 67.54 & 70.10 & 68.02 & 69.10 & $68.79\pm1.01$ \\
+ & w/o Span Localization & 68.59 & 67.26 & 69.70 & 71.13 & 67.88 & $68.91\pm1.54$ \\
+ & Original-order decoding & 69.50 & 68.58 & 69.51 & 69.60 & 68.67 & $69.17\pm0.50$ \\
+\hline
+\multirow{5}{*}{Llama-3.2-1B}
+ & Full Model & 66.84 & 68.75 & 66.48 & 67.10 & 68.13 & $67.46\pm0.95$ \\
+ & Full-vocabulary CE & 68.37 & 66.96 & 66.50 & 66.04 & 65.63 & $66.70\pm1.06$ \\
+ & Flat 4-label CE & 66.76 & 66.86 & 65.21 & 65.69 & 67.16 & $66.33\pm0.84$ \\
+ & w/o Span Localization & 66.41 & 66.65 & 65.41 & 66.12 & 66.93 & $66.31\pm0.58$ \\
+ & Original-order decoding & 66.17 & 68.29 & 66.51 & 67.50 & 67.40 & $67.17\pm0.84$ \\
+\hline
+\multirow{5}{*}{Qwen3-0.6B}
+ & Full Model & 66.69 & 65.84 & 66.50 & 66.19 & 66.56 & $66.36\pm0.34$ \\
+ & Full-vocabulary CE & 64.34 & 66.42 & 65.30 & 63.18 & 64.76 & $64.80\pm1.19$ \\
+ & Flat 4-label CE & 65.34 & 65.62 & 65.49 & 65.88 & 63.29 & $65.12\pm1.04$ \\
+ & w/o Span Localization & 67.33 & 64.72 & 66.19 & 65.92 & 67.09 & $66.25\pm1.04$ \\
+ & Original-order decoding & 66.90 & 66.17 & 67.46 & 65.97 & 67.07 & $66.71\pm0.63$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Exact Input Prompt Template}
+\label{app:prompt}
+
+All backbones and variants share the same chat prompt consisting of a \textit{system prompt} and a \textit{user prompt}:
+
+\textbf{System prompt:}
+\begin{quote}
+\scriptsize\ttfamily
+You are an expert beer-review analyst comparing two reviews written by the same person.\\
+\#\#\# ASPECTS\\
+appearance: color, clarity, head/foam, lacing\\
+aroma: smell, nose, and aroma notes\\
+palate: mouthfeel, body, carbonation, smoothness, texture\\
+taste: flavor, sweetness, bitterness, aftertaste, finish\\
+\#\#\# LABELS\\
+First = Review 1 is better (preferred) for the aspect.\\
+Second = Review 2 is better (preferred) for the aspect.\\
+Same = both reviews contain evidence and are equal without clear preference.\\
+Missing = not mentioned in both reviews (at least one review lacks sufficient evidence).\\
+\#\#\# RULES\\
+Use only explicit, aspect-specific evidence. If either review lacks sufficient aspect evidence, choose Missing. Do not infer details or use external beer knowledge.\\
+Return the first line exactly as: appearance= First aroma= Second palate= Same taste= Missing\\
+The words above illustrate the format; choose the correct label (First, Second, Same, or Missing) for each aspect. Include one space after each equals sign. If evidence follows, write <EVIDENCE> on its own line, then four lines in aspect order, each formatted as aspect: Review 1: <source chunks or NONE> | Review 2: <source chunks or NONE>. Separate chunks with semicolons. Use source words and preserve meaning; at most 14 words per review/aspect.
+\end{quote}
+The trailing conditional evidence clause was retained verbatim from our shared prompt template and is never triggered because training targets and constrained decoding emit only the four aspect labels.
+
+\textbf{User prompt:}
+\begin{quote}
+\scriptsize\ttfamily
+Review 1:\\
+<verbatim text of Review 1>\\[3pt]
+Review 2:\\
+<verbatim text of Review 2>\\[3pt]
+Return appearance, aroma, palate, and taste labels first.
+\end{quote}
+
+\begin{thebibliography}{99}
+\bibitem{sudo}
+T.-L. T. Nguyen, N.-Q. Le, Q.-T. Phu, T.-P. Le, N.-H. Pham, P.-N. Nguyen, and H.-Q. Le, ``Comparing Without Saying: A Dataset and Benchmark for Implicit Comparative Opinion Mining from Same-User Reviews,'' arXiv preprint arXiv:2601.13575v1, 2026.
+\bibitem{absa}
+M. Pontiki et al., ``SemEval-2014 Task 4: Aspect Based Sentiment Analysis,'' in \emph{Proc. 8th Int. Workshop on Semantic Evaluation (SemEval)}, Dublin, Ireland, 2014, pp. 27--35.
+\bibitem{com}
+N. Jindal and B. Liu, ``Mining Comparative Sentences and Relations,'' in \emph{Proc. 21st AAAI Conf. Artificial Intelligence (AAAI)}, Boston, MA, USA, 2006, pp. 1331--1336.
+\bibitem{ganapathi}
+M. Ganapathibhotla and B. Liu, ``Mining Opinions in Comparative Sentences,'' in \emph{Proc. 22nd Int. Conf. Computational Linguistics (COLING)}, Manchester, U.K., 2008, pp. 241--248.
+\bibitem{panchenko}
+A. Panchenko, A. Bondarenko, M. Franzek, M. Hagen, and C. Biemann, ``Categorizing Comparative Sentences,'' in \emph{Proc. 6th Workshop on Argument Mining}, Florence, Italy, 2019, pp. 136--145.
+\bibitem{coqe}
+Z. Liu, R. Xia, and J. Yu, ``Comparative Opinion Quintuple Extraction from Product Reviews,'' in \emph{Proc. 2021 Conf. Empirical Methods in Natural Language Processing (EMNLP)}, Online and Punta Cana, Dominican Republic, 2021, pp. 3955--3965.
+\bibitem{unicoqe}
+Z. Yang, F. Xu, J. Yu, and R. Xia, ``UniCOQE: Unified Comparative Opinion Quintuple Extraction As A Set,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}, Toronto, Canada, 2023, pp. 12229--12240.
+\bibitem{labelwords}
+T. Schick, H. Schmid, and H. Sch\"utze, ``Automatically Identifying Words That Can Serve as Labels for Few-Shot Text Classification,'' in \emph{Proc. 28th Int. Conf. Computational Linguistics (COLING)}, Barcelona, Spain (Online), 2020, pp. 5569--5578.
+\bibitem{hxe}
+L. Bertinetto, R. Mueller, K. Tertikas, S. Samangooei, and N. A. Lord, ``Making Better Mistakes: Leveraging Class Hierarchies with Deep Networks,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, Seattle, WA, USA, 2020, pp. 12506--12515.
+\bibitem{lei}
+T. Lei, R. Barzilay, and T. Jaakkola, ``Rationalizing Neural Predictions,'' in \emph{Proc. 2016 Conf. Empirical Methods in Natural Language Processing (EMNLP)}, Austin, TX, USA, 2016, pp. 107--117.
+\bibitem{hsieh}
+C.-Y. Hsieh et al., ``Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}, Toronto, Canada, 2023, pp. 8003--8017.
+\bibitem{zheng}
+L. Zheng et al., ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 36, 2023, pp. 46595--46623.
+\bibitem{qin}
+Z. Qin et al., ``Large Language Models are Effective Text Rankers with Pairwise Ranking Prompting,'' in \emph{Findings of the Association for Computational Linguistics: NAACL 2024}, Mexico City, Mexico, 2024, pp. 1504--1518.
+\bibitem{balanced}
+P. Wang et al., ``Large Language Models are not Fair Evaluators,'' in \emph{Proc. 62nd Annual Meeting of the Association for Computational Linguistics (ACL)}, vol. 1, Bangkok, Thailand, 2024, pp. 9440--9450.
+\bibitem{lora}
+E. J. Hu et al., ``LoRA: Low-Rank Adaptation of Large Language Models,'' in \emph{Proc. 10th Int. Conf. Learning Representations (ICLR)}, 2022.
+\bibitem{qwen3}
+A. Yang et al., ``Qwen3 Technical Report,'' arXiv preprint arXiv:2505.09388, 2025.
+\bibitem{fasttext}
+A. Joulin, E. Grave, P. Bojanowski, and T. Mikolov, ``Bag of Tricks for Efficient Text Classification,'' in \emph{Proc. 15th Conf. European Chapter of the Association for Computational Linguistics (EACL)}, Valencia, Spain, 2017, pp. 427--431.
+\bibitem{svm}
+C. Cortes and V. Vapnik, ``Support-Vector Networks,'' \emph{Machine Learning}, vol. 20, no. 3, pp. 273--297, 1995.
+\bibitem{bart}
+M. Lewis et al., ``BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension,'' in \emph{Proc. 58th Annual Meeting of the Association for Computational Linguistics (ACL)}, 2020, pp. 7871--7880.
+\bibitem{t5}
+C. Raffel et al., ``Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,'' \emph{J. Mach. Learn. Res.}, vol. 21, no. 140, pp. 1--67, 2020.
+\bibitem{llama3}
+A. Grattafiori et al., ``The Llama 3 Herd of Models,'' arXiv preprint arXiv:2407.21783, 2024.
+\bibitem{qlora}
+T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient Finetuning of Quantized LLMs,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 36, 2023, pp. 10088--10115.
+\end{thebibliography}
+
+\end{document}

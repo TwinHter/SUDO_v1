@@ -1,0 +1,221 @@
+{
+  "source_kernel": "nguynnguynhung/run71-v39-sem1tok-loc15-noformatnoswap-pw09-pweigh",
+  "source_url": "https://www.kaggle.com/code/nguynnguynhung/run71-v39-sem1tok-loc15-noformatnoswap-pw09-pweigh",
+  "script_version_id": null,
+  "download_date_local": "2026-12-18",
+  "status": "complete",
+  "selected_checkpoint": "epoch_2.0",
+  "checkpoint_selection": {
+    "rule": "max_f1_with_exact_tiebreak",
+    "primary_metric": "f1_macro_class",
+    "tie_tolerance": 0.001,
+    "tie_breakers": [
+      "pair_exact_match_accuracy",
+      "later_epoch"
+    ],
+    "max_f1_macro_class": 0.6836340062663518,
+    "tie_band_candidates": [
+      "epoch_2.0"
+    ],
+    "tie_break_applied": false,
+    "selected_candidate": "epoch_2.0",
+    "selected_f1_macro_class": 0.6836340062663518,
+    "selected_pair_exact_match_accuracy": 0.36666666666666664
+  },
+  "jsonl_audit": {
+    "val_epoch_3.0_predictions.jsonl": {
+      "records": 420,
+      "parse_errors": 0,
+      "unique_ids": 420,
+      "invalid_count": 0,
+      "gold_sample_map_matches_reference": true
+    },
+    "val_epoch_2.0_predictions.jsonl": {
+      "records": 420,
+      "parse_errors": 0,
+      "unique_ids": 420,
+      "invalid_count": 0,
+      "gold_sample_map_matches_reference": true
+    },
+    "val_epoch_1.0_predictions.jsonl": {
+      "records": 420,
+      "parse_errors": 0,
+      "unique_ids": 420,
+      "invalid_count": 0,
+      "gold_sample_map_matches_reference": true
+    },
+    "test_best_predictions.jsonl": {
+      "records": 410,
+      "parse_errors": 0,
+      "unique_ids": 410,
+      "invalid_count": 0,
+      "gold_sample_map_matches_reference": true
+    },
+    "source_spans.jsonl": {
+      "records": 1660,
+      "parse_errors": 0
+    }
+  },
+  "adapter_sha256_verified": true,
+  "adapter_config_sha256_verified": true,
+  "loc_head_sha256": "52a377116fdef8b60cb91376e50676ffe7c1183a983f1a893855379d9a604c99",
+  "source_hashes_match_prepared_notebook": true,
+  "runtime_hashes_match_reference_run": 67,
+  "payload_file_count": 38,
+  "payload_total_bytes": 101636730,
+  "staging_cleaned": true,
+  "files": {
+    "val_epoch_3.0_predictions.jsonl": {
+      "bytes": 1021571,
+      "sha256": "2c8129f2a881b16e4d662b7d948a64d09a5fe1c33c814f1d27cc9e5508e9365f"
+    },
+    "val_epoch_2.0_predictions.jsonl": {
+      "bytes": 1015862,
+      "sha256": "f423374d802201bfb342220fb615ecb814f4e70c43915071ba28c0de55e10245"
+    },
+    "training_started.json": {
+      "bytes": 111,
+      "sha256": "8d5404c56f6a2ccdb9e86ca3bbf219c4c2cc53307d341b9bdd9b115c77ec2819"
+    },
+    "val_epoch_1.0_predictions.jsonl": {
+      "bytes": 1018098,
+      "sha256": "ed6c07a58daaa0d4ea64b7fa00dc55d8d4a5a772ad1b545ed6bf5c4bc511b381"
+    },
+    "k5_audit.json": {
+      "bytes": 42,
+      "sha256": "281d965622ff5ac40d15821e35e3a0c9a92dcd48f25549c9d63e341f6f087f64"
+    },
+    "val_epoch_2.0_reviewer_bootstrap.json": {
+      "bytes": 373,
+      "sha256": "40477acbcf84f82828fa26f314723672c69cfd7bae3a0cf54b7dff0a042baa67"
+    },
+    "training_finished.json": {
+      "bytes": 3344,
+      "sha256": "9a5de0e67aa035442c937bdc32f8cf118357437356922e374afcd71586fde6ba"
+    },
+    "provenance.json": {
+      "bytes": 36325,
+      "sha256": "7a89873244c99a7d51df1735c9401ba27f61e63d1a4a90bc8547cf0aa62f8951"
+    },
+    "lengths.json": {
+      "bytes": 44,
+      "sha256": "5dac9568d43c0f7741c24671cf0bb6c7bb97447bb7ad1adf54887669e62f7264"
+    },
+    "test_best_predictions.jsonl": {
+      "bytes": 989427,
+      "sha256": "ff6eb9e8e46100e4c368853e847da07727714faaca7f151ed5029262fa84c68e"
+    },
+    "training_audit.json": {
+      "bytes": 3065,
+      "sha256": "4beabe9f214ebc8efa7e97c7234a26bb3216c269f9731b6ec2397b42c88a49d0"
+    },
+    "teacher_priority_selection.json": {
+      "bytes": 27746,
+      "sha256": "bc3b6ee369b389e009aa7ef7d3740526be855227b5e307f3e05e55600213786b"
+    },
+    "history.json": {
+      "bytes": 69239,
+      "sha256": "24c21fcf267a791f4dadf0bcaf5814fcf675eaa22e697c5801dc34dacb51545e"
+    },
+    "alignment_examples.json": {
+      "bytes": 580,
+      "sha256": "f985c0fe5d0e4882d67d6ed9425559e5e1169ba32fa17a24409ecdb094bf6c88"
+    },
+    "source_spans.jsonl": {
+      "bytes": 9291687,
+      "sha256": "784e8e1cb893d0133b5c92e00ae61c7fb8dfa447e5e9c59da31f8dfb26bc3576"
+    },
+    "gating_audit.json": {
+      "bytes": 76,
+      "sha256": "9b49db5f32cf2a066e5a2bef8feb9017fe02d4ffd886086561e36a9272fb7283"
+    },
+    "val_epoch_1.0_metrics.json": {
+      "bytes": 21685,
+      "sha256": "ad35910c58d76ba5c510e10d3be08bedfb8a72baa209118f21299f8817e82034"
+    },
+    "completed.json": {
+      "bytes": 136669,
+      "sha256": "69a7231e8b31804960b067578d9dea8a5248cfc469b78b939324f93c6d0e4bc8"
+    },
+    "val_epoch_1.0_reviewer_bootstrap.json": {
+      "bytes": 323,
+      "sha256": "fc23f51a6e53dd1a7e509ff3852d44daa7db843ccaaf8b8664f0feef016e4aa6"
+    },
+    "budget.json": {
+      "bytes": 300,
+      "sha256": "078a1649ac6f5c60d11a3653bb980737a634a2d1a986fd9eda965bfc14bf63c7"
+    },
+    "manifest.json": {
+      "bytes": 136669,
+      "sha256": "69a7231e8b31804960b067578d9dea8a5248cfc469b78b939324f93c6d0e4bc8"
+    },
+    "test_best_metrics.json": {
+      "bytes": 21566,
+      "sha256": "67903c3ed81a92827e007bdb5c0cd292a07742e996809013222da8f0ab58e39b"
+    },
+    "train.log": {
+      "bytes": 21479,
+      "sha256": "01cc30724f11820db91ab4195ab637f27f1c3f62cfbf4a9b14d00ba99c70c79f"
+    },
+    "val_epoch_2.0_metrics.json": {
+      "bytes": 21669,
+      "sha256": "f833ca44d0d951f0d040275c1173d31f3b5db10f0e4c64e21ed830ce63edd1e4"
+    },
+    "val_epoch_3.0_reviewer_bootstrap.json": {
+      "bytes": 372,
+      "sha256": "bc77f15c1f85f962a2ca1c5169be14117087f4a839315d22a3736c40b83427a0"
+    },
+    "val_epoch_3.0_metrics.json": {
+      "bytes": 21599,
+      "sha256": "e603c4b71da11bf913de328bdda5b9da08102aa631c7154f66b0032e3090b6d8"
+    },
+    "checkpoints/epoch_2.0/adapter_model.safetensors": {
+      "bytes": 69782384,
+      "sha256": "22d698fbaa900a7c6d07e8212940922f40ed17b3d16b79acafb50861edfb732b"
+    },
+    "checkpoints/epoch_2.0/checkpoint_metadata.json": {
+      "bytes": 909,
+      "sha256": "5848b02185c1fece9e865585c7913fe04b29691c7a54c8d84104eeab7d5b32ca"
+    },
+    "checkpoints/epoch_2.0/added_tokens.json": {
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    "checkpoints/epoch_2.0/tokenizer_config.json": {
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+    },
+    "checkpoints/epoch_2.0/special_tokens_map.json": {
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    "checkpoints/epoch_2.0/tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "checkpoints/epoch_2.0/README.md": {
+      "bytes": 5184,
+      "sha256": "7580bf8de69547f09962e6e9ac8f70b2d0dcfb140bbdc2e97aa6237e950ff449"
+    },
+    "checkpoints/epoch_2.0/merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "checkpoints/epoch_2.0/adapter_config.json": {
+      "bytes": 1171,
+      "sha256": "5a2dcd249703599aaecaac0a54e2fdd5004cf27248f24bad2577ccfce14958cd"
+    },
+    "checkpoints/epoch_2.0/chat_template.jinja": {
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "checkpoints/epoch_2.0/vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "checkpoints/epoch_2.0/loc_head.pt": {
+      "bytes": 2104929,
+      "sha256": "52a377116fdef8b60cb91376e50676ffe7c1183a983f1a893855379d9a604c99"
+    }
+  }
+}

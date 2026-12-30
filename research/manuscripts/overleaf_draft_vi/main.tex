@@ -1,0 +1,666 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf
+  ]
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\title{Ra quyết định có cấu trúc và giải mã đối xứng cho bài toán suy luận sở thích ngầm từ hai bài đánh giá}
+
+\author{\IEEEauthorblockN{\textsuperscript{1} Dang-Nguyen H. Nguyen}
+\IEEEauthorblockA{\textit{Trường Đại học Công nghệ Thông tin} \\
+\textit{Đại học Quốc gia Thành phố Hồ Chí Minh}\\
+Thành phố Hồ Chí Minh, Việt Nam \\
+23521045@gm.uit.edu.vn
+}
+\and
+\IEEEauthorblockN{\textsuperscript{2} Huy-Phuoc Nguyen}
+\IEEEauthorblockA{\textit{Trường Đại học Công nghệ Thông tin} \\
+\textit{Đại học Quốc gia Thành phố Hồ Chí Minh}\\
+Thành phố Hồ Chí Minh, Việt Nam \\
+23521234@gm.uit.edu.vn}
+\and
+\IEEEauthorblockN{\textsuperscript{3} Van-Thin Dang}
+\IEEEauthorblockA{\textit{Trường Đại học Công nghệ Thông tin} \\
+\textit{Đại học Quốc gia Thành phố Hồ Chí Minh}\\
+Thành phố Hồ Chí Minh, Việt Nam \\
+thindv@uit.edu.vn}
+}
+
+\maketitle
+
+\begin{abstract}
+Khai thác ý kiến so sánh ngầm theo khía cạnh suy luận sở thích tương đối của người dùng giữa hai sản phẩm trên nhiều khía cạnh từ hai bài đánh giá riêng rẽ không chứa câu so sánh tường minh. Ghép cặp hai bài viết của cùng một tác giả giúp giảm khác biệt từ văn phong và tiêu chuẩn đánh giá cá nhân, nhưng đòi hỏi mô hình xác định cho từng khía cạnh xem cả hai bài có cùng đề cập hay không và, nếu có, sản phẩm nào được ưa thích hơn hay cả hai không thể hiện ưu tiên rõ rệt. Tinh chỉnh tiêu chuẩn bằng entropy chéo trên toàn bộ từ vựng đánh đồng hai tầng quyết định này, còn giải mã tự hồi quy theo một thứ tự lại nhạy cảm với vị trí trình bày của hai bài đánh giá. Chúng tôi đề xuất khung tinh chỉnh LoRA gồm ba thành phần. Thứ nhất, bài toán được đưa về dạng chuỗi có vị trí khía cạnh cố định với nhãn ngữ nghĩa đơn token và phân rã phân phối bốn nhãn thành hai tầng (khả năng so sánh và sở thích có điều kiện) với trọng số huấn luyện riêng. Thứ hai, một bộ phân loại token nhẹ huấn luyện từ các cụm từ theo khía cạnh do mô hình giáo viên trích xuất giúp định hướng biểu diễn lúc huấn luyện và bị loại bỏ hoàn toàn khi suy luận. Thứ ba, giải mã đối xứng đồng bộ lấy trung bình các logit bốn nhãn đã quy đổi từ hai thứ tự đầu vào và cập nhật lịch sử từng nhánh bằng nhãn tương ứng với thứ tự của nhánh đó sau mỗi khía cạnh. Đánh giá qua năm lần chạy trên bộ chuẩn SUDO với ba mô hình nền cỡ nhỏ thuộc hai họ Qwen3 và Llama-3.2, Qwen3-1.7B đạt trung bình 69.57\% Macro-F1 (so với 67.96\% khi dùng entropy chéo toàn bộ từ vựng trên cùng mô hình nền), vượt T5-large tinh chỉnh 12.24 điểm và vượt các mô hình ngôn ngữ thương mại zero-shot hơn 22 điểm. Phân tích lỗi trên cả ba mô hình nền cũng cho thấy 71.60\%--74.01\% lỗi còn lại là nhầm lẫn giữa nhãn không rõ ưu tiên (\textit{Same}) và các nhãn có hướng.
+\end{abstract}
+
+\section{Giới thiệu}
+\label{sec:intro}
+
+Người dùng thường nhận xét nhiều sản phẩm theo thời gian nhưng hiếm khi so sánh trực tiếp hai sản phẩm trong cùng một bài viết. Một tác giả có thể mô tả hai sản phẩm trong hai bài đánh giá tách biệt mà không dùng các từ ngữ so sánh tường minh như ``tốt hơn'' hay ``thích hơn''. Đối chiếu bài viết của hai người khác nhau lại bị nhiễu bởi khác biệt về văn phong và mức độ khắt khe cá nhân. Bài toán \textit{khai thác ý kiến so sánh ngầm theo khía cạnh từ các bài đánh giá cùng người dùng} ghép cặp hai bài viết độc lập của cùng một tác giả cho hai sản phẩm khác nhau để suy luận ưu tiên tương đối trên từng khía cạnh. Khác với phân tích cảm xúc đơn văn bản hay trích xuất câu so sánh tường minh, bài toán đòi hỏi tổng hợp các nhận xét phân tán ở hai văn bản có cách diễn đạt khác nhau và theo dõi sở thích có thể trái chiều giữa các khía cạnh. Đồng thời, mô hình phải phân biệt rõ giữa hai đánh giá tương đương không thể hiện ưu tiên rõ rệt (\textit{Same}) với việc thiếu thông tin khía cạnh ở ít nhất một bài (\textit{Missing}).
+
+Bộ chuẩn SUDO~\cite{sudo} chuẩn hóa bài toán so sánh cặp bài viết cùng người dùng này (cụ thể hóa trên đánh giá bia với bốn khía cạnh cảm quan) và đánh giá các quy trình hai giai đoạn, prompting trên mô hình ngôn ngữ lớn và các mô hình mã hóa--giải mã tinh chỉnh để sinh trực tiếp chuỗi nhãn. Khi áp dụng mô hình ngôn ngữ tự hồi quy cỡ nhỏ vào bài toán này, ba khó khăn thực tế nổi lên. Mỗi khía cạnh đòi hỏi quyết định hai tầng (cả hai bài có đề cập hay không và, nếu có, sản phẩm nào được ưa thích hơn), nhưng entropy chéo chuẩn trên toàn bộ từ vựng lại chuẩn hóa qua cả từ vựng và đặt trọng số ngang nhau cho cả bốn nhãn. Bên cạnh đó, mỗi bài đánh giá thường trộn lẫn nhận xét của nhiều khía cạnh với vốn từ chồng lấn, nên chỉ giám sát bằng nhãn cuối không chỉ rõ cụm từ nào hỗ trợ khía cạnh nào. Cuối cùng, đảo vị trí hai bài viết phải hoán đổi hai nhãn có hướng (\textit{First} $\leftrightarrow$ \textit{Second}) và giữ nguyên \textit{Same} cùng \textit{Missing}. Khi giải mã tuần tự từng khía cạnh, một thay đổi sớm do thứ tự đầu vào sẽ làm biến đổi tiền tố của mọi khía cạnh đứng sau.
+
+Chúng tôi tổ chức nghiên cứu xoay quanh ba câu hỏi:
+\begin{itemize}
+\item \textbf{RQ1:} Việc khai thác cấu trúc hai tầng của không gian bốn nhãn tác động thế nào đến suy luận sở thích ngầm so với entropy chéo trên toàn bộ từ vựng?
+\item \textbf{RQ2:} Làm thế nào để duy trì tính nhất quán theo thứ tự đầu vào trong quá trình giải mã tự hồi quy đa khía cạnh, và giải mã đối xứng ảnh hưởng ra sao đến hành vi dự đoán?
+\item \textbf{RQ3:} Những loại quyết định nào vẫn gây khó khăn nhất cho mô hình ngôn ngữ cỡ nhỏ, ngay cả khi bổ sung giám sát phụ từ các đoạn văn bản theo khía cạnh lúc huấn luyện?
+\end{itemize}
+
+Các đóng góp chính của bài báo gồm:
+\begin{itemize}
+\item \textbf{Biểu diễn đa khía cạnh có cấu trúc và hàm mục tiêu phân cấp:} Gán mỗi khía cạnh một vị trí đầu ra cố định với nhãn ngữ nghĩa đơn token và phân rã phân phối bốn nhãn thành hai tầng (khả năng so sánh và sở thích có điều kiện) với trọng số huấn luyện tách biệt.
+\item \textbf{Giải mã đối xứng đồng bộ:} Lấy trung bình các logit bốn nhãn đã quy đổi từ hai thứ tự đầu vào tại mỗi khía cạnh và nối nhãn tương ứng theo thứ tự vào lịch sử từng nhánh, bảo đảm tính nhất quán thứ tự ở từng bước khi tính điểm tất định và cực đại là duy nhất.
+\item \textbf{Khảo sát giám sát đoạn trích phụ và phân tích lỗi xuyên kiến trúc:} Đánh giá đầu định vị token nhẹ chỉ dùng lúc huấn luyện trên hai họ mô hình (Qwen3 và Llama-3.2) và đối chiếu cấu trúc lỗi trên toàn bộ mô hình nền cùng các hàm mục tiêu, chỉ ra rằng nhầm lẫn giữa \textit{Same} và nhãn có hướng chiếm phần lớn tổng số lỗi.
+\end{itemize}
+
+\section{Các nghiên cứu liên quan}
+\label{sec:related}
+
+\subsection{Khai thác ý kiến so sánh}
+Phân tích cảm xúc theo khía cạnh xác định các khía cạnh được nhắc đến và thái độ tương ứng trong văn bản~\cite{absa}. Các nghiên cứu kinh điển về khai thác ý kiến so sánh tập trung nhận diện câu so sánh tường minh, trích xuất quan hệ và suy luận thực thể được ưa thích hơn~\cite{com,ganapathi,panchenko}. Bài toán trích xuất bộ năm thành phần ý kiến so sánh (COQE) biểu diễn đồng thời hai thực thể, khía cạnh, biểu thức đánh giá và hướng ưu tiên~\cite{coqe}, còn UniCOQE giải bài toán này dưới dạng sinh tập hợp không có thứ tự~\cite{unicoqe}. Khác với các bài toán trong phạm vi một câu, SUDO đòi hỏi tổng hợp và so sánh thông tin phân tán trên hai văn bản độc lập không có từ khóa so sánh trực tiếp~\cite{sudo}.
+
+\subsection{Dự đoán có cấu trúc và học từ bằng chứng văn bản}
+Trên SUDO, Nguyen và cộng sự~\cite{sudo} cho thấy các mô hình sinh trực tiếp chuỗi nhãn vượt quy trình hai giai đoạn. Chúng tôi tiếp nối hướng dự đoán trực tiếp này bằng cách ánh xạ từng lớp thành một từ nhãn đơn token~\cite{labelwords} và vận dụng nguyên lý entropy chéo phân cấp~\cite{hxe} để tách trọng số giữa khả năng so sánh và sở thích có điều kiện trên cùng một phân phối bốn nhãn.
+
+Liên quan đến giám sát bằng chứng văn bản, Lei và cộng sự~\cite{lei} học cách chọn đoạn trích phục vụ dự đoán điểm đánh giá theo khía cạnh, còn Hsieh và cộng sự~\cite{hsieh} dùng lời giải thích do mô hình lớn sinh ra làm mục tiêu đa nhiệm phụ khi huấn luyện (trong khi lúc suy luận chỉ truy vấn nhãn). Thay vì huấn luyện mô hình học sinh sinh lời giải thích tự do, chúng tôi giám sát một bộ phân loại token nhẹ chỉ dùng lúc huấn luyện để định vị các cụm từ nguyên văn ngắn do mô hình giáo viên chọn.
+
+\subsection{Ảnh hưởng thứ tự trong so sánh theo cặp}
+Thiên lệch vị trí của mô hình ngôn ngữ khi đánh giá cặp văn bản đã được ghi nhận rộng rãi~\cite{zheng}. Qin và cộng sự~\cite{qin} chấm điểm cặp tài liệu theo hai thứ tự và xem bất đồng là kết quả hòa; Wang và cộng sự~\cite{balanced} lấy trung bình điểm qua hai thứ tự cho một quyết định đơn lẻ. Trong SUDO, \textit{Same} phản ánh các đánh giá tương đương chứ không phải sự bất đồng giữa hai chiều, đồng thời bốn khía cạnh được dự đoán nối tiếp nhau. Do đó, chúng tôi quy đổi và lấy trung bình logit từ hai thứ tự, rồi đồng bộ hai lịch sử dự đoán qua phép hoán đổi nhãn sau mỗi khía cạnh.
+
+\section{Phương pháp}
+\label{sec:methodology}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_method_overview_vi.pdf}
+\caption{Tổng quan quá trình huấn luyện và giải mã đối xứng đồng bộ. Trong lúc huấn luyện, đầu định vị phụ chỉ tiếp nhận tín hiệu giám sát từ đoạn trích của mô hình giáo viên và bị loại bỏ khi suy luận. Khi giải mã, bộ giải mã quy đổi và lấy trung bình các logit bốn nhãn từ hai thứ tự bài đánh giá rồi cập nhật lịch sử hai nhánh sau mỗi khía cạnh.}
+\label{fig:method_overview}
+\end{figure*}
+
+\subsection{Phát biểu bài toán và biểu diễn nhãn}
+\label{sec:formulation}
+
+Cho cặp bài đánh giá có thứ tự $(r_1, r_2)$ do cùng một người dùng viết cho hai sản phẩm khác nhau, mô hình dự đoán một nhãn cho từng khía cạnh theo chuỗi cố định $\mathcal{A}$. Trên bộ chuẩn SUDO, $\mathcal{A} = (\text{app}, \text{aro}, \text{pal}, \text{tas})$ tương ứng với \textit{ngoại quan} (appearance), \textit{mùi hương} (aroma), \textit{cảm giác trong miệng} (palate) và \textit{hương vị} (taste), tạo thành vector dự đoán $\hat{\mathbf{y}} = f(r_1, r_2) = (\hat{y}_{\text{app}}, \hat{y}_{\text{aro}}, \hat{y}_{\text{pal}}, \hat{y}_{\text{tas}}) \in \mathcal{Y}^4$. Tập ba lớp so sánh được chấm điểm là $\mathcal{C} = \{\text{First}, \text{Second}, \text{Same}\}$ và toàn bộ tập nhãn là $\mathcal{Y} = \mathcal{C} \cup \{\text{Missing}\}$. Bảng~\ref{tab:aspect_def} và Bảng~\ref{tab:label_def} tóm tắt định nghĩa khía cạnh và nhãn theo SUDO~\cite{sudo}, tách riêng \textit{palate} (cảm giác vật lý trong miệng) với \textit{taste} (hương vị và hậu vị). Khi đảo $(r_1, r_2)$ thành $(r_2, r_1)$, hai nhãn có hướng phải hoán đổi cho nhau (\textit{First} $\leftrightarrow$ \textit{Second}) còn \textit{Same} và \textit{Missing} giữ nguyên; chúng tôi ký hiệu phép hoán đổi tự nghịch đảo này là $\pi$.
+
+\begin{table}[t]
+\centering
+\caption{Định nghĩa bốn khía cạnh cảm quan trong SUDO.}
+\label{tab:aspect_def}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.23\columnwidth}p{0.71\columnwidth}@{}}
+\hline
+\textbf{Khía cạnh} & \textbf{Nội dung mô tả} \\
+\hline
+Appearance & Đặc điểm ngoại quan gồm màu sắc, độ trong, lớp bọt và vệt bọt. \\
+Aroma & Mùi hương và các nốt hương cảm nhận qua khứu giác. \\
+Palate & Cảm giác trong miệng gồm độ đậm (body), kết cấu, độ mượt và cảm giác sủi bọt. \\
+Taste & Hương vị gồm vị ngọt, vị đắng, độ cân bằng và hậu vị. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Định nghĩa bốn nhãn so sánh và ánh xạ sang nhãn gốc của SUDO~\cite{sudo}.}
+\label{tab:label_def}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.18\columnwidth}cp{0.62\columnwidth}@{}}
+\hline
+\textbf{Nhãn} & \textbf{SUDO} & \textbf{Ý nghĩa} \\
+\hline
+\textit{First} & $+1$ & Xét khía cạnh này, sản phẩm trong bài đánh giá thứ nhất được ưa thích hơn. \\
+\textit{Second} & $-1$ & Xét khía cạnh này, sản phẩm trong bài đánh giá thứ hai được ưa thích hơn. \\
+\textit{Same} & $0$ & Cả hai bài đều nhắc tới khía cạnh nhưng mô tả tương đương hoặc không thể hiện rõ ưu tiên. \\
+\textit{Missing} & null & Ít nhất một trong hai bài không đề cập đến khía cạnh này. \\
+\hline
+\end{tabular}
+\end{table}
+
+Hình~\ref{fig:method_overview} minh họa kiến trúc tổng thể. Chúng tôi cố định trọng số của mô hình ngôn ngữ tự hồi quy cỡ nhỏ và tinh chỉnh bằng các bộ điều hợp hạng thấp LoRA~\cite{lora}. Đầu vào gồm hướng dẫn nhiệm vụ, định nghĩa khía cạnh--nhãn và cặp bài viết $(r_1, r_2)$ (Phụ lục~\ref{app:prompt}), còn chuỗi mục tiêu có dạng cố định:
+\begin{quote}
+\small\ttfamily
+appearance= First aroma= Second palate= Same taste= Missing
+\end{quote}
+Khác với các thẻ nhiều token (như \texttt{Review 1} hay \texttt{MISSING}) bị tách không đều theo subword, bốn từ kèm khoảng trắng đứng đầu (\texttt{\ First}, \texttt{\ Second}, \texttt{\ Same}, \texttt{\ Missing}) giữ cách diễn đạt nhãn tự nhiên và ánh xạ thành đúng một token trên cả hai bộ tách từ Qwen3 và Llama-3.2 được sử dụng ở đây. Nhờ các tiền tố khía cạnh cố định, mỗi khía cạnh tương ứng với đúng một vị trí quyết định trong cả huấn luyện lẫn suy luận.
+
+\subsection{Hàm mục tiêu bốn nhãn có cấu trúc}
+\label{sec:structured_loss}
+
+Entropy chéo chuẩn trên toàn bộ từ vựng chuẩn hóa xác suất qua toàn bộ từ vựng dù lúc suy luận chỉ chọn trong bốn nhãn hợp lệ, đồng thời đặt trọng số ngang nhau giữa quyết định khả năng so sánh ($y_a \in \mathcal{C}$ so với \textit{Missing}) và quyết định ưu tiên giữa ba lớp so sánh $\mathcal{C}$. Tại vị trí nhãn của khía cạnh $a \in \mathcal{A}$, chúng tôi trích vector bốn logit $\mathbf{z}_a = (z_{a,\text{First}}, z_{a,\text{Second}}, z_{a,\text{Same}}, z_{a,\text{Missing}}) \in \mathbb{R}^4$ từ đầu ngôn ngữ (LM head) và phân rã xác suất bốn lớp thành $P(y_a = \text{Missing}) = 1 - q_a$ và $P(y_a = c) = q_a p_{a,c}$ ($c \in \mathcal{C}$), với:
+\begin{equation}
+q_a = \frac{\sum_{c \in \mathcal{C}} e^{z_{a,c}}}{\sum_{c' \in \mathcal{Y}} e^{z_{a,c'}}},
+\qquad
+p_{a,c} = \frac{e^{z_{a,c}}}{\sum_{c' \in \mathcal{C}} e^{z_{a,c'}}} \quad (c \in \mathcal{C}).
+\label{eq:prob_decomp}
+\end{equation}
+Cả hai số hạng đều tính từ cùng bốn logit này. Gọi $w_{\mathrm{pres}} > 0$ là trọng số của nhánh khả năng so sánh so với nhánh ba lớp có điều kiện, và $w_{+} > 0$ là trọng số của lớp dương (cặp có thể so sánh) trong nhánh khả năng so sánh:
+\begin{equation}
+\ell_a(\mathbf{z}_a, y_a) =
+\begin{cases}
+-w_{\mathrm{pres}}\log(1 - q_a), & y_a = \text{Missing}, \\[3pt]
+-w_{\mathrm{pres}} w_{+}\log q_a - \log p_{a,y_a}, & y_a \in \mathcal{C}.
+\end{cases}
+\label{eq:hier_slot}
+\end{equation}
+Mất mát quyết định của mỗi cặp là trung bình đều trên bốn khía cạnh, $\mathcal{L}_{\mathrm{decision}} = \frac{1}{4}\sum_{a \in \mathcal{A}} \ell_a(\mathbf{z}_a, y_a)$, không tính mất mát trên các token tiền tố cố định. Khi đặt $w_{\mathrm{pres}} = w_{+} = 1$, hai nhánh lần lượt thu về $-\log(1 - q_a)$ với \textit{Missing} và $-\log(q_a p_{a,y_a})$ với $y_a \in \mathcal{C}$, tức đúng entropy chéo phẳng bốn lớp. Trong cấu hình chính, chúng tôi cố định $w_{\mathrm{pres}} = 0.5$ và $w_{+} = 0.9$ (Phụ lục~\ref{app:impl}) để giảm tỷ trọng của phần nhận diện hiện diện so với phần so sánh ưu tiên. Khi giải mã, mô hình vẫn chọn trực tiếp cực đại trên cả bốn logit mà không dùng ngưỡng nhị phân riêng.
+
+\subsection{Giám sát phụ định vị đoạn trích theo khía cạnh}
+\label{sec:span_loc}
+
+Các bài đánh giá sản phẩm thường đan xen nhận xét của nhiều khía cạnh trong cùng một đoạn văn và dùng chung nhiều từ vựng giữa các khía cạnh (chẳng hạn ``trái cây'' hay ``đắng'' có thể mô tả cả \textit{aroma} lẫn \textit{taste}). Chưng cất chuỗi lý giải tự do có thể hỗ trợ mô hình nhỏ~\cite{hsieh}, nhưng việc huấn luyện sinh các đoạn giải thích dài thêm mục tiêu đầu ra và, khi sinh trước nhãn, làm tăng độ trễ suy luận cùng nguy cơ lan truyền lỗi. Thay vào đó, chúng tôi dùng các cụm từ nguyên văn ngắn do mô hình giáo viên chọn để giám sát một bộ phân loại token chỉ hoạt động lúc huấn luyện, giữ bước suy luận thuần nhãn.
+
+Chúng tôi dùng \texttt{GPT-6.1 Sol} (mức suy luận \textit{high}) ngoại tuyến trên tập huấn luyện để trích các cụm từ nguyên văn ngắn cho từng khía cạnh (tối đa 12 từ cho mỗi đơn vị bài viết--khía cạnh nhằm cô lập đúng cụm bằng chứng), kèm một lượt hậu kiểm tính nhất quán. Tín hiệu đoạn trích được gắn cho đúng một nửa tập huấn luyện (1,660/3,320 cặp chọn phân tầng khớp phân bố khía cạnh--nhãn của tập huấn luyện) rồi căn chỉnh về chỉ số token trong bài đánh giá gốc. Không có văn bản nào từ mô hình giáo viên xuất hiện trong đầu vào khi kiểm thử.
+
+Với mỗi token $t$ thuộc bài đánh giá $r \in \{r_1, r_2\}$ và mỗi khía cạnh $a \in \mathcal{A}$, một mạng MLP hai lớp nhẹ tính điểm $u_{t,a}$ từ trạng thái ẩn cuối của token $t$, trạng thái ẩn ở token cuối prompt (cung cấp ngữ cảnh cả cặp bài viết) và vector nhúng được học của khía cạnh; gọi $\mathbf{u}_{r,a} = \{u_{t,a}\}_{t \in R_r}$ là tập điểm trên các token $R_r$ của bài $r$. Với mỗi đơn vị $(r, a)$ có tập token bằng chứng $P_{r,a} \subseteq R_r$ khác rỗng, mất mát phụ kết hợp một số hạng nhị phân cân bằng và một số hạng khối xác suất đoạn trích:
+\begin{equation}
+\ell_{\mathrm{loc}}(r, a)
+= \ell_{\mathrm{BCE}}^{\mathrm{bal}}(\mathbf{u}_{r,a}, P_{r,a})
+- \gamma \log \frac{\sum_{t \in P_{r,a}} e^{u_{t,a}}}{\sum_{j \in R_r} e^{u_{j,a}}}.
+\label{eq:loc_loss}
+\end{equation}
+Trong đó $\ell_{\mathrm{BCE}}^{\mathrm{bal}}$ tính entropy chéo nhị phân lấy trung bình riêng trên tập token bằng chứng ($P_{r,a}$) và tập token nền ($R_r \setminus P_{r,a}$), dùng trọng số phần nền $\rho$ cùng độ dịch logit $-\log\rho$ để giảm ảnh hưởng của tập token nền chiếm đa số. Số hạng thứ hai khuyến khích phân bổ khối xác suất softmax cao hơn vào các token thuộc đoạn trích; $\mathcal{L}_{\mathrm{loc}}$ lấy trung bình $\ell_{\mathrm{loc}}(r, a)$ trên mọi đơn vị hợp lệ của cặp bài viết (hoặc bằng $0$ với cặp không gắn đoạn trích).
+
+Quá trình huấn luyện sử dụng thứ tự gốc của từng cặp bài đánh giá dưới hàm mục tiêu tổng hợp:
+\begin{equation}
+\mathcal{L} = \mathcal{L}_{\mathrm{decision}} + \lambda\,\mathcal{L}_{\mathrm{loc}},
+\label{eq:total_loss}
+\end{equation}
+được cài đặt ở thang tổng $3.0\,\mathcal{L}_{\mathrm{decision}} + 0.8\,\mathcal{L}_{\mathrm{loc}}$ ($\lambda = 0.8/3.0 \approx 0.27$; Phụ lục~\ref{app:impl}). Gradient từ đầu định vị cập nhật vào các bộ điều hợp LoRA dùng chung lúc huấn luyện và đầu định vị bị loại bỏ hoàn toàn khi suy luận.
+
+\subsection{Giải mã ràng buộc và suy luận đối xứng đồng bộ}
+\label{sec:sym_decoding}
+
+Sinh tự do trên mô hình nhỏ dễ gây lỗi định dạng, còn giải mã tự hồi quy theo một thứ tự cố định chịu thiên lệch vị trí khi đảo $(r_1, r_2)$ thành $(r_2, r_1)$~\cite{zheng}. Vì bốn khía cạnh được giải mã tuần tự, một bất đồng sớm theo thứ tự đầu vào sẽ thay đổi tiền tố cho mọi khía cạnh còn lại.
+
+Chúng tôi kết hợp giải mã ràng buộc theo tiền tố khía cạnh cố định (chỉ chấm điểm bốn token trong $\mathcal{Y}$ và dừng sau \textit{taste}) với chấm điểm song song cả $(r_1, r_2)$ và $(r_2, r_1)$. Gọi $\pi(\mathbf{z})$ là phép hoán đổi hai thành phần \textit{First} và \textit{Second} của vector logit bốn chiều $\mathbf{z}$. Tại khía cạnh $a \in \mathcal{A}$, nhánh gốc điều kiện trên lịch sử $\hat{\mathbf{y}}_{<a}$ sinh ra $\mathbf{z}_a^{(1,2)}$, còn nhánh đảo điều kiện trên lịch sử $\pi(\hat{\mathbf{y}}_{<a})$ sinh ra $\mathbf{z}_a^{(2,1)}$. Chúng tôi quy đổi logit nhánh đảo về thứ tự gốc, lấy trung bình hai vector logit (cho phân phối trung bình nhân đã chuẩn hóa của hai phân phối đã căn nhãn) rồi chọn lớp có điểm cao nhất:
+\begin{equation}
+\bar{\mathbf{z}}_a = \frac{1}{2}\!\left(\mathbf{z}_a^{(1,2)} + \pi\!\left(\mathbf{z}_a^{(2,1)}\right)\right),
+\qquad
+\hat{y}_a = \arg\max_{c \in \mathcal{Y}} \bar{z}_{a,c}.
+\label{eq:sym_inference}
+\end{equation}
+Trước khi sang khía cạnh kế tiếp, chúng tôi nối $\hat{y}_a$ vào lịch sử nhánh $(r_1, r_2)$ và nối $\pi(\hat{y}_a)$ vào lịch sử nhánh $(r_2, r_1)$.
+
+Bằng quy nạp theo từng bước, khi đảo đầu vào hai nhánh đổi vai trò cho nhau và ánh xạ $\bar{\mathbf{z}}_a$ thành $\pi(\bar{\mathbf{z}}_a)$. Khi phép tính là tất định và mỗi bước có cực đại duy nhất, đầu ra thỏa mãn $\hat{\mathbf{y}}(r_2, r_1) = \pi(\hat{\mathbf{y}}(r_1, r_2))$ trên cả bốn khía cạnh, với chi phí chấm điểm hai nhánh song song.
+
+\section{Thiết lập thực nghiệm}
+\label{sec:setup}
+
+\subsection{Bộ dữ liệu}
+\label{sec:dataset}
+
+Toàn bộ thực nghiệm sử dụng bộ chuẩn SUDO~\cite{sudo} gồm 4,150 cặp bài đánh giá bia từ 415 người viết khác nhau (mỗi người 10 cặp; các tập huấn luyện, xác thực và kiểm thử không có người viết chung). Theo cách chia chính thức, tập huấn luyện có 3,320 cặp (332 người viết) và tập xác thực có 420 cặp (42 người viết). Tập kiểm thử gồm 410 cặp từ 41 người viết; 1,640 vị trí khía cạnh của tập này gồm 326 \textit{First}, 298 \textit{Second}, 438 \textit{Same} và 578 \textit{Missing}. Như Bảng~\ref{tab:labels} cho thấy, \textit{Missing} chiếm 37.9\% tổng số vị trí, dao động từ 12.7\% ở \textit{taste} đến 63.3\% ở \textit{palate}, còn \textit{Same} là lớp so sánh lớn nhất.
+
+\begin{table}[t]
+\centering
+\caption{Phân bố nhãn chuẩn trên toàn bộ 4,150 cặp bài đánh giá của SUDO.}
+\label{tab:labels}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\hline
+\textbf{Khía cạnh} & \textbf{First} & \textbf{Second} & \textbf{Same} & \textbf{Missing} \\
+\hline
+Appearance & 823 & 782 & 1,158 & 1,387 \\
+Aroma & 688 & 629 & 1,087 & 1,746 \\
+Palate & 452 & 468 & 605 & 2,625 \\
+Taste & 1,229 & 1,177 & 1,217 & 527 \\
+\hline
+\textbf{Tổng} & \textbf{3,192} & \textbf{3,056} & \textbf{4,067} & \textbf{6,285} \\
+\hline
+\end{tabular*}
+\end{table}
+
+\subsection{Độ đo đánh giá}
+\label{sec:metrics}
+
+Theo giao thức của SUDO~\cite{sudo}, đánh giá chính xét ba lớp so sánh $\mathcal{C} = \{\text{First}, \text{Second}, \text{Same}\}$. Dự đoán đúng \textit{Missing} không cộng vào true positive ($TP_c$); dự đoán \textit{Missing} cho nhãn chuẩn $c \in \mathcal{C}$ tính là false negative ($FN_c$); dự đoán $c \in \mathcal{C}$ trên vị trí có nhãn chuẩn \textit{Missing} tính là false positive ($FP_c$). Với từng lớp $c \in \mathcal{C}$, độ chuẩn xác, độ bao phủ và F1 được tính như sau:
+\begin{equation}
+P_c = \frac{TP_c}{TP_c + FP_c},
+\qquad
+R_c = \frac{TP_c}{TP_c + FN_c},
+\label{eq:pr}
+\end{equation}
+\begin{equation}
+F1_c = \frac{2TP_c}{2TP_c + FP_c + FN_c}.
+\label{eq:f1c}
+\end{equation}
+Độ đo chính là Macro-F1, báo cáo cùng Micro-F1 và các giá trị Macro/Micro Precision, Recall tương ứng:
+\begin{equation}
+\mathrm{Macro\text{-}F1} = \frac{1}{|\mathcal{C}|} \sum_{c \in \mathcal{C}} F1_c,
+\qquad
+\mathrm{Micro\text{-}F1} = \frac{2\sum_{c \in \mathcal{C}} TP_c}{\sum_{c \in \mathcal{C}} (2TP_c + FP_c + FN_c)}.
+\label{eq:metrics}
+\end{equation}
+Các độ đo tổng thể gộp $TP_c, FP_c, FN_c$ trên cả bốn khía cạnh trước khi tính điểm, còn độ đo theo khía cạnh giới hạn số đếm trong từng khía cạnh riêng lẻ.
+
+\subsection{Các mô hình cơ sở và giao thức đánh giá}
+\label{sec:baselines}
+
+Chúng tôi đối chiếu với các mô hình cơ sở thuộc từng nhóm đã công bố trong bài báo SUDO gốc~\cite{sudo} trên cùng tập kiểm thử:
+\begin{itemize}
+\item \textbf{Mô hình ngôn ngữ lớn không tinh chỉnh (prompting):} Gemini-2.5-Flash (zero-shot) và ChatGPT-5.1 (zero-shot), cùng Qwen3-4B-Instruct (3-shot)~\cite{qwen3} làm mốc tham chiếu cùng họ Qwen không tinh chỉnh.
+\item \textbf{Quy trình hai giai đoạn:} FastText~\cite{fasttext} kết hợp SVM~\cite{svm}, dùng \texttt{bert-base-uncased} phân loại câu theo khía cạnh rồi trích biểu diễn FastText 300 chiều và phân loại bằng SVM tối ưu theo từng khía cạnh.
+\item \textbf{Mô hình mã hóa--giải mã tinh chỉnh:} BART (\texttt{facebook/bart-large})~\cite{bart} và T5 (\texttt{google-t5/t5-large})~\cite{t5} tinh chỉnh toàn bộ trọng số để sinh trực tiếp chuỗi nhãn.
+\end{itemize}
+Phụ lục~\ref{app:baselines} tóm tắt thiết lập mặc định của các mô hình cơ sở công bố trong~\cite{sudo}; thiết lập mặc định của BART và T5 giới hạn đầu vào ở 880 token, trong khi các mô hình của chúng tôi xử lý toàn bộ cặp bài đánh giá không cắt ngắn.
+
+Chúng tôi tinh chỉnh ba mô hình nền thuộc hai họ kiến trúc: \textbf{Qwen3-1.7B}, \textbf{Qwen3-0.6B}~\cite{qwen3} và \textbf{Llama-3.2-1B-Instruct}~\cite{llama3}. Mọi biến thể đều dùng chung prompt, cấu hình LoRA và chỉ tính mất mát tại bốn vị trí nhãn. Mỗi cấu hình huấn luyện được lặp lại qua năm seed ngẫu nhiên (liệt kê ở Phụ lục~\ref{app:impl}), chọn checkpoint tốt nhất trên tập xác thực rồi đánh giá trên toàn bộ 410 cặp kiểm thử; giải mã theo thứ tự gốc dùng lại đúng các checkpoint của Mô hình đầy đủ.
+
+\section{Kết quả thực nghiệm}
+\label{sec:results}
+
+\subsection{Kết quả chính}
+\label{sec:main_results}
+
+\begin{table*}[t]
+\centering
+\caption{Kết quả tổng thể trên tập kiểm thử SUDO (\%). Các dòng * sao chép nguyên văn từ Bảng 3 của~\cite{sudo} (trung bình 10 lần chạy, giữ nguyên Micro-F1 đã công bố của Qwen3-4B-Instruct). Ba dòng cuối báo cáo trung bình năm lần chạy độc lập của phương pháp đầy đủ, kèm độ lệch chuẩn mẫu (SD) ở Micro-F1 và Macro-F1 (điểm từng seed trình bày ở Phụ lục~\ref{app:seeds}). Chữ đậm đánh dấu giá trị trung bình cao nhất theo từng cột.}
+\label{tab:overall_results}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l|ccc|ccc}
+\hline
+\multirow{2}{*}{\textbf{Phương pháp}} &
+\multicolumn{3}{c|}{\textbf{Trung bình Micro}} &
+\multicolumn{3}{c}{\textbf{Trung bình Macro}} \\
+\cline{2-7}
+& Precision & Recall & F1 & Precision & Recall & F1 \\
+\hline
+Qwen3-4B-Instruct (3-shot)* & 27.43 & 36.90 & 31.81 & 28.12 & 37.54 & 29.49 \\
+Gemini-2.5-Flash (zero-shot)* & 46.06 & 48.96 & 47.47 & 48.97 & 53.39 & 44.94 \\
+ChatGPT-5.1 (zero-shot)* & 47.28 & 50.33 & 48.76 & 47.61 & 54.33 & 47.24 \\
+\hline
+FastText + SVM* & 52.57 & 49.15 & 50.80 & 52.83 & 49.76 & 51.05 \\
+BART-large tinh chỉnh* & 49.70 & 61.49 & 54.97 & 50.16 & 62.74 & 55.72 \\
+T5-large tinh chỉnh* & 55.88 & 57.72 & 56.79 & 56.69 & 58.02 & 57.33 \\
+\hline
+Đề xuất (Qwen3-0.6B) & 65.09 & 66.50 & $65.79\pm0.31$ & 66.52 & 66.47 & $66.36\pm0.34$ \\
+Đề xuất (Llama-3.2-1B-Instruct) & 67.78 & 65.99 & $66.87\pm0.93$ & \textbf{69.72} & 65.78 & $67.46\pm0.95$ \\
+\textbf{Đề xuất (Qwen3-1.7B)} & \textbf{68.79} & \textbf{68.93} & $\mathbf{68.86\pm0.74}$ & 69.70 & \textbf{69.60} & $\mathbf{69.57\pm0.72}$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Macro-F1 (\%) theo từng khía cạnh trên tập kiểm thử SUDO. Các dòng * lấy từ~\cite{sudo}. Ba dòng cuối là trung bình năm lần chạy (Llama-3.2-1B viết gọn cho Llama-3.2-1B-Instruct).}
+\label{tab:aspect_results}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\hline
+\textbf{Phương pháp} & \textbf{App.} & \textbf{Aro.} & \textbf{Pal.} & \textbf{Tas.} & \textbf{Chung} \\
+\hline
+FastText + SVM* & 54.49 & 55.99 & 48.78 & 44.02 & 51.05 \\
+BART-large tinh chỉnh* & 60.91 & 60.18 & 35.06 & 63.16 & 55.72 \\
+T5-large tinh chỉnh* & 65.33 & 60.08 & 45.57 & 55.09 & 57.33 \\
+\hline
+Đề xuất (Qwen3-0.6B) & 66.55 & 71.36 & 59.62 & 66.04 & 66.36 \\
+Đề xuất (Llama-3.2-1B) & 65.39 & \textbf{73.27} & \textbf{61.98} & 67.81 & 67.46 \\
+\textbf{Đề xuất (Qwen3-1.7B)} & \textbf{70.83} & 72.91 & 61.61 & \textbf{70.19} & \textbf{69.57} \\
+\hline
+\end{tabular*}
+\end{table}
+
+Trong Bảng~\ref{tab:overall_results}, các mô hình ngôn ngữ lớn không tinh chỉnh đạt điểm thấp hơn nhiều so với các mô hình có giám sát: Qwen3-4B-Instruct (3-shot) đạt 29.49 Macro-F1, còn Gemini-2.5-Flash và ChatGPT-5.1 zero-shot đạt 44.94 và 47.24. Trong nhóm có giám sát công bố ở~\cite{sudo}, FastText + SVM đạt 51.05, BART-large đạt 55.72 và T5-large đạt 57.33.
+
+Cả ba mô hình tinh chỉnh của chúng tôi đều đạt điểm cao hơn rõ rệt: Qwen3-0.6B trung bình 66.36, Llama-3.2-1B-Instruct trung bình 67.46 và Qwen3-1.7B trung bình 69.57 Macro-F1 cùng 68.86 Micro-F1, vượt T5-large 12.24 điểm và vượt ChatGPT-5.1 zero-shot 22.33 điểm Macro-F1. Do các mô hình cơ sở bên ngoài khác biệt về họ mô hình, giới hạn độ dài đầu vào (880 so với không cắt ngắn) và thiết lập huấn luyện (ngay cả CE toàn bộ từ vựng trên Qwen3-1.7B đạt trung bình 67.96 Macro-F1), Bảng~\ref{tab:ablation} so sánh từng thành phần trên cùng mô hình nền.
+
+Bảng~\ref{tab:aspect_results} phân rã kết quả theo từng khía cạnh. Qwen3-1.7B đạt điểm cao nhất ở \textit{appearance} (70.83) và \textit{taste} (70.19), trong khi Llama-3.2-1B-Instruct đạt trung bình nhỉnh nhẹ hơn ở \textit{aroma} (73.27 so với 72.91) và \textit{palate} (61.98 so với 61.61). Cả ba mô hình của chúng tôi đều đạt điểm thấp nhất ở \textit{palate} (59.62--61.98), khía cạnh có tỷ lệ \textit{Missing} chung cao nhất (63.3\%).
+
+\subsection{Thí nghiệm loại bỏ thành phần}
+\label{sec:ablation}
+
+\begin{table*}[t]
+\centering
+\caption{Kết quả thí nghiệm loại bỏ thành phần trên tập kiểm thử SUDO (trung bình năm lần chạy, \%; Macro-F1 và Micro-F1 kèm độ lệch chuẩn mẫu SD; Acc.\ là độ chính xác bốn lớp trên toàn bộ 1,640 vị trí kiểm thử; $\Delta$ F1 lấy Macro-F1 của Mô hình đầy đủ trừ Macro-F1 từng biến thể trước khi làm tròn). Chữ đậm đánh dấu giá trị trung bình cao nhất theo cột trong từng mô hình nền.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{ll|ccccc|c}
+\hline
+\textbf{Mô hình nền} & \textbf{Biến thể} & \textbf{Macro-P} & \textbf{Macro-R} & \textbf{Macro-F1} & \textbf{Micro-F1} & \textbf{Acc.} & \textbf{$\Delta$ F1} \\
+\hline
+\multirow{5}{*}{Qwen3-1.7B}
+ & \textbf{Mô hình đầy đủ (Đề xuất)} & \textbf{69.70} & \textbf{69.60} & $\mathbf{69.57\pm0.72}$ & $\mathbf{68.86\pm0.74}$ & \textbf{76.85} & --- \\
+ & CE toàn bộ từ vựng & 67.52 & 68.53 & $67.96\pm1.06$ & $67.32\pm1.12$ & 75.82 & $+1.61$ \\
+ & CE phẳng 4 nhãn ($w_{\mathrm{pres}}=w_{+}=1$) & 68.71 & 69.11 & $68.79\pm1.01$ & $68.19\pm1.02$ & 76.23 & $+0.79$ \\
+ & Bỏ định vị đoạn trích ($\lambda=0$) & 68.95 & 69.02 & $68.91\pm1.54$ & $68.23\pm1.57$ & 76.29 & $+0.66$ \\
+ & Giải mã theo thứ tự gốc & 69.39 & 69.08 & $69.17\pm0.50$ & $68.51\pm0.52$ & 76.48 & $+0.40$ \\
+\hline
+\multirow{5}{*}{Llama-3.2-1B}
+ & \textbf{Mô hình đầy đủ (Đề xuất)} & \textbf{69.72} & 65.78 & $\mathbf{67.46\pm0.95}$ & $\mathbf{66.87\pm0.93}$ & \textbf{76.02} & --- \\
+ & CE toàn bộ từ vựng & 68.50 & 65.52 & $66.70\pm1.06$ & $66.22\pm1.04$ & 75.67 & $+0.76$ \\
+ & CE phẳng 4 nhãn ($w_{\mathrm{pres}}=w_{+}=1$) & 67.67 & 65.40 & $66.33\pm0.84$ & $65.77\pm0.84$ & 75.26 & $+1.12$ \\
+ & Bỏ định vị đoạn trích ($\lambda=0$) & 68.60 & 64.62 & $66.31\pm0.58$ & $65.72\pm0.63$ & 75.38 & $+1.15$ \\
+ & Giải mã theo thứ tự gốc & 68.92 & \textbf{65.93} & $67.17\pm0.84$ & $66.56\pm0.79$ & 75.77 & $+0.28$ \\
+\hline
+\multirow{5}{*}{Qwen3-0.6B}
+ & \textbf{Mô hình đầy đủ (Đề xuất)} & 66.52 & 66.47 & $66.36\pm0.34$ & $65.79\pm0.31$ & 74.85 & --- \\
+ & CE toàn bộ từ vựng & 65.66 & 64.81 & $64.80\pm1.19$ & $64.33\pm1.17$ & 73.68 & $+1.56$ \\
+ & CE phẳng 4 nhãn ($w_{\mathrm{pres}}=w_{+}=1$) & 65.52 & 65.03 & $65.12\pm1.04$ & $64.57\pm1.09$ & 74.22 & $+1.23$ \\
+ & Bỏ định vị đoạn trích ($\lambda=0$) & \textbf{66.90} & 65.81 & $66.25\pm1.04$ & $65.52\pm1.13$ & 74.85 & $+0.11$ \\
+ & Giải mã theo thứ tự gốc & 66.73 & \textbf{66.95} & $\mathbf{66.71\pm0.63}$ & $\mathbf{66.21\pm0.61}$ & \textbf{74.94} & $-0.36$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+Bảng~\ref{tab:ablation} so sánh các biến thể trên cùng mô hình nền (điểm từng seed trình bày ở Phụ lục~\ref{app:seeds}).
+
+\textbf{Hàm mục tiêu bốn nhãn có cấu trúc (RQ1).}
+Khi giữ nguyên giám sát đoạn trích và giải mã đối xứng, hàm mục tiêu bốn nhãn có trọng số nâng Macro-F1 trung bình so với entropy chéo toàn bộ từ vựng trên cả ba mô hình nền: tăng $+1.61$ điểm trên Qwen3-1.7B (69.57 so với 67.96, cao hơn ở 5/5 lần chạy), $+1.56$ điểm trên Qwen3-0.6B (66.36 so với 64.80, 4/5 lần chạy) và $+0.76$ điểm trên Llama-3.2-1B-Instruct (67.46 so với 66.70, 3/5 lần chạy). Đối chiếu với CE phẳng bốn nhãn làm rõ vai trò của trọng số phân cấp: trên Qwen3-1.7B, Macro-F1 trung bình tăng từ 67.96 (CE toàn bộ từ vựng) lên 68.79 (CE phẳng bốn nhãn) và 69.57 (có trọng số, $+0.79$, 4/5 lần chạy). Trên Llama-3.2-1B-Instruct, CE phẳng bốn nhãn giảm xuống 66.33 (thấp hơn CE toàn bộ từ vựng), còn trọng số phân cấp nâng Macro-F1 thêm $+1.12$ điểm lên 67.46 (5/5 lần chạy). Trên Qwen3-0.6B, CE phẳng bốn nhãn đạt 65.12 (chỉ cao hơn CE toàn bộ từ vựng $+0.33$ điểm), còn trọng số phân cấp tăng thêm $+1.23$ điểm lên 66.36 (5/5 lần chạy) và giảm độ lệch chuẩn mẫu từ 1.04 xuống 0.34.
+
+\textbf{Giải mã đối xứng đồng bộ (RQ2).}
+So với giải mã theo thứ tự gốc trên cùng các checkpoint, giải mã đối xứng tăng Macro-F1 trung bình 0.40 điểm trên Qwen3-1.7B (69.17 lên 69.57, 5/5 lần chạy) và 0.28 điểm trên Llama-3.2-1B-Instruct (67.17 lên 67.46, 3/5 lần chạy), nhưng giảm 0.36 điểm trên Qwen3-0.6B (66.71 xuống 66.36). Mục~\ref{sec:disc_sym} phân tích các khác biệt này giữa các mô hình nền.
+
+\textbf{Giám sát định vị đoạn trích (RQ3).}
+Với cùng trọng số mất mát quyết định, các mô hình có giám sát đoạn trích đạt Macro-F1 trung bình cao hơn trên cả ba mô hình nền: $+1.15$ điểm trên Llama-3.2-1B-Instruct (67.46 so với 66.31, 5/5 lần chạy), $+0.66$ trên Qwen3-1.7B (69.57 so với 68.91, 4/5 lần chạy) và $+0.11$ trên Qwen3-0.6B (66.36 so với 66.25, 3/5 lần chạy). Trên cả hai mô hình Qwen3, tín hiệu này còn thu hẹp độ biến động giữa các lần chạy, giảm độ lệch chuẩn mẫu từ 1.54 xuống 0.72 trên Qwen3-1.7B và từ 1.04 xuống 0.34 trên Qwen3-0.6B. Theo từng khía cạnh, mức cải thiện lớn nhất tập trung ở \textit{aroma} ($+1.33$) và \textit{palate} ($+1.20$) trên Qwen3-1.7B, và ở \textit{taste} ($+1.98$) cùng \textit{aroma} ($+1.38$) trên Llama-3.2-1B-Instruct.
+
+\section{Thảo luận và phân tích lỗi}
+\label{sec:discussion}
+
+\subsection{Phân biệt Same với ưu tiên có hướng (RQ3)}
+\label{sec:disc_same}
+
+\begin{table*}[t]
+\centering
+\caption{Ma trận nhầm lẫn trung bình (số vị trí trên 1,640 ô khía cạnh) và kết quả theo lớp (\%) của mô hình đạt điểm cao nhất Qwen3-1.7B (số đếm và P/R/F1 đều lấy trung bình qua năm lần chạy). Lớp \textit{Missing*} không tính vào trung bình Macro ba lớp của SUDO.}
+\label{tab:confusion_perclass}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{l|rrrr|rccc}
+\hline
+\textbf{Chuẩn $\backslash$ Dự đoán} & \textbf{First} & \textbf{Second} & \textbf{Same} & \textbf{Missing} & \textbf{Số mẫu} & \textbf{P (\%)} & \textbf{R (\%)} & \textbf{F1 (\%)} \\
+\hline
+\textbf{First} & 235.6 & 5.0 & 75.4 & 10.0 & 326 & 74.38 & 72.27 & 73.25 \\
+\textbf{Second} & 5.8 & 216.2 & 66.8 & 9.2 & 298 & 71.60 & 72.55 & 72.00 \\
+\textbf{Same} & 66.0 & 63.6 & 280.2 & 28.2 & 438 & 63.12 & 63.97 & 63.47 \\
+\textbf{Missing*} & 9.8 & 17.8 & 22.0 & 528.4 & 578 & 91.79 & 91.42 & 91.60 \\
+\hline
+\textbf{Macro (3 lớp so sánh)} & --- & --- & --- & --- & \textbf{1,062} & \textbf{69.70} & \textbf{69.60} & \textbf{69.57} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Cấu trúc lỗi trên tập kiểm thử SUDO của ba mô hình đầy đủ qua năm lần chạy. Same$\leftrightarrow$Dir (Dir = First hoặc Second) và First$\leftrightarrow$Second chia cho tổng số vị trí đoán sai gộp năm lần chạy; Same/Active chia cho tổng số lỗi gộp năm lần chạy mà cả nhãn chuẩn và dự đoán đều thuộc nhóm Active ($\mathcal{C}$); Missing F1 là trung bình năm lần chạy.}
+\label{tab:error_cross}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\hline
+\textbf{Mô hình nền} & \textbf{Same$\leftrightarrow$Dir} & \textbf{First$\leftrightarrow$Second} & \textbf{Same/Active} & \textbf{Missing F1} \\
+\hline
+Qwen3-0.6B & 74.01\% & 4.12\% & 94.72\% & 92.03\% \\
+Llama-3.2-1B & 73.09\% & 3.51\% & 95.42\% & 92.23\% \\
+Qwen3-1.7B & 71.60\% & 2.85\% & 96.18\% & 91.60\% \\
+\hline
+\end{tabular*}
+\end{table}
+
+Trên mô hình đạt điểm cao nhất Qwen3-1.7B (Bảng~\ref{tab:confusion_perclass}), hiệu năng cân bằng giữa hai lớp có hướng (\textit{First}: 73.25 F1; \textit{Second}: 72.00 F1) và đạt 91.60 F1 ở nhận diện \textit{Missing} (528.4/578 vị trí). Ngược lại, lớp \textit{Same} thấp hơn rõ rệt ở mức 63.47 F1. Xét theo từng hàng qua năm lần chạy, 29.59\% vị trí chuẩn \textit{Same} bị đoán có hướng và 22.79\% vị trí có hướng bị đoán \textit{Same}, trong khi chỉ 1.73\% vị trí có hướng bị đảo ngược giữa \textit{First} và \textit{Second}.
+
+Trên cả ba mô hình đầy đủ (Bảng~\ref{tab:error_cross}), nhầm lẫn giữa ưu tiên có hướng và \textit{Same} chiếm \textbf{71.60\%--74.01\%} tổng số dự đoán sai, còn đảo ngược trực tiếp \textit{First}$\leftrightarrow$\textit{Second} chỉ chiếm \textbf{2.85\%--4.12\%}. Trong nhóm lỗi nằm trọn trong ba lớp so sánh $\mathcal{C}$, \textbf{94.72\%--96.18\%} liên quan đến \textit{Same}. Trên mọi biến thể ở Bảng~\ref{tab:ablation}, tỷ trọng lỗi \textit{Same}$\leftrightarrow$có hướng nằm trong khoảng 70.30\%--71.91\% ở Qwen3-1.7B, 73.09\%--74.64\% ở Llama-3.2-1B-Instruct và 71.97\%--75.21\% ở Qwen3-0.6B. Vì SUDO không công bố độ đồng thuận giữa người gán nhãn trên tập kiểm thử, các số liệu này chưa thể tách rạch ròi hạn chế của mô hình khỏi độ mơ hồ chủ quan của nhãn.
+
+Số đếm lỗi cũng làm rõ cơ chế của hàm mục tiêu có cấu trúc (RQ1). Trên Qwen3-1.7B, chuyển từ CE toàn bộ từ vựng sang CE phẳng bốn nhãn nâng độ bao phủ của \textit{Same} từ 60.50\% lên 67.03\% ($+2.61$ F1 cho \textit{Same}), đi kèm tăng số lỗi đoán nhầm \textit{Missing} thành lớp so sánh (52.2 lên 59.0 vị trí). Thêm trọng số phân cấp ($w_{\mathrm{pres}}=0.5, w_{+}=0.9$) giảm các lỗi đoán nhầm này (59.0 xuống 49.6) đồng thời nâng F1 của \textit{First} ($+1.32$) và \textit{Second} ($+1.76$), kèm mức giảm $0.73$ điểm ở \textit{Same} F1. Trên Llama-3.2-1B-Instruct, CE phẳng bốn nhãn làm tăng lỗi đoán nhầm \textit{Missing} thành lớp so sánh (36.0 lên 39.4) mà không cải thiện \textit{Same} (63.65 xuống 62.62), trong khi trọng số phân cấp giảm lỗi đoán nhầm này (39.4 xuống 32.0) và nâng đồng loạt cả ba lớp so sánh ($+0.94$ \textit{First}, $+1.28$ \textit{Second}, $+1.15$ \textit{Same} F1 so với CE phẳng). Trên Qwen3-0.6B, trọng số phân cấp cũng nâng đồng loạt cả ba lớp so sánh so với CE phẳng ($+1.12$ \textit{First}, $+1.49$ \textit{Second} và $+1.08$ \textit{Same} F1).
+
+\subsection{Tác động của giám sát đoạn trích lên các nhóm lỗi}
+\label{sec:disc_loc}
+
+\begin{table}[t]
+\centering
+\caption{Số lỗi trung bình qua năm lần chạy trên tập kiểm thử khi bỏ và khi dùng giám sát định vị đoạn trích (1,640 vị trí; M = Missing, A = ba lớp so sánh $\mathcal{C}$, Dir = First hoặc Second).}
+\label{tab:loc_errors}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\hline
+\textbf{Mô hình} & \textbf{Biến thể} & \textbf{M$\to$A} & \textbf{A$\to$M} & \textbf{Same$\leftrightarrow$Dir} & \textbf{First$\leftrightarrow$Second} \\
+\hline
+\multirow{2}{*}{Qwen3-1.7B}
+ & Bỏ định vị & 55.0 & 44.4 & 278.6 & 10.8 \\
+ & Đầy đủ & 49.6 & 47.4 & 271.8 & 10.8 \\
+\hline
+\multirow{2}{*}{Llama-3.2-1B}
+ & Bỏ định vị & 30.4 & 58.8 & 301.4 & 13.2 \\
+ & Đầy đủ & 32.0 & 60.0 & 287.4 & 13.8 \\
+\hline
+\multirow{2}{*}{Qwen3-0.6B}
+ & Bỏ định vị & 47.6 & 43.6 & 306.6 & 14.6 \\
+ & Đầy đủ & 56.6 & 33.6 & 305.2 & 17.0 \\
+\hline
+\end{tabular*}
+\end{table}
+
+Trong Bảng~\ref{tab:loc_errors}, giám sát định vị đoạn trích tác động khác nhau tới các lỗi hiện diện giữa các mô hình. Trên Qwen3-1.7B, \textbf{M$\to$A} giảm từ 55.0 xuống 49.6 còn \textbf{A$\to$M} tăng từ 44.4 lên 47.4, đưa tổng lỗi hiện diện giảm từ 99.4 xuống 97.0. Qwen3-0.6B dịch chuyển theo chiều ngược lại, giảm tổng lỗi hiện diện từ 91.2 xuống 90.2 khi \textbf{First$\leftrightarrow$Second} tăng từ 14.6 lên 17.0. Trên Llama-3.2-1B-Instruct, tổng lỗi hiện diện tăng từ 89.2 lên 92.0. Tuy nhiên, trên cả ba mô hình nền, số lỗi \textbf{Same$\leftrightarrow$Dir} trung bình đều giảm: 6.8 trên Qwen3-1.7B, 14.0 trên Llama-3.2-1B-Instruct và 1.4 trên Qwen3-0.6B.
+
+Ngay cả khi đã giảm bớt, \textbf{Same$\leftrightarrow$Dir} vẫn vượt quá 70\% tổng lỗi ở mọi biến thể khảo sát, và do thiếu nhãn đoạn trích trên tập kiểm thử, độ chính xác định vị trên văn bản mới chưa thể đo độc lập. Hai nhận xét tích cực về cùng một khía cạnh có thể khác nhau rất nhẹ về mức độ mà chưa tạo ra ưu tiên rõ rệt, nên riêng việc định vị cụm từ khía cạnh chưa đủ giải quyết các lỗi tại ranh giới ưu tiên.
+
+\subsection{Tính nhất quán theo thứ tự và hành vi của giải mã đối xứng (RQ2)}
+\label{sec:disc_sym}
+
+Trước khi lấy trung bình ở từng bước khía cạnh, chúng tôi quy đổi dự đoán của nhánh đảo về thứ tự gốc và kiểm tra xem hai nhánh có đồng thuận không (trên các bước mà mỗi nhánh có cực đại duy nhất). Hai nhánh bất đồng ở \textbf{13.72\%} vị trí trên Qwen3-1.7B, \textbf{12.24\%} trên Llama-3.2-1B-Instruct và \textbf{14.44\%} trên Qwen3-0.6B. Ngay cả khi cả hai nhánh dùng chung lịch sử tiền tố đã đồng bộ, chấm điểm theo một thứ tự vẫn nhạy cảm với vị trí hai bài viết.
+
+Trên Llama-3.2-1B-Instruct, giải mã theo thứ tự gốc dự đoán \textit{Second} nhiều hơn \textit{First} (trung bình 284.4 so với 277.8, ngược với tỷ lệ nhãn chuẩn 298 so với 326). Giải mã đối xứng đưa số đếm trung bình về 279.8 \textit{First} so với 264.6 \textit{Second} và tăng Macro-F1 của \textit{palate} thêm $+2.29$ điểm. Vì các mô hình chỉ được huấn luyện theo thứ tự bài viết gốc, việc lấy trung bình đều với thứ tự đảo chưa từng thấy lúc huấn luyện làm giảm 0.36 điểm Macro-F1 trên mô hình nhỏ nhất (Qwen3-0.6B), nhưng vẫn tăng $+0.40$ trên Qwen3-1.7B và $+0.28$ trên Llama-3.2-1B-Instruct. Trường hợp hòa cực đại sau khi lấy trung bình rất hiếm gặp (14/8,200 vị trí trên Qwen3-1.7B, không có trường hợp nào hòa giữa \textit{First} và \textit{Second}).
+
+\section{Kết luận}
+\label{sec:conclusion}
+
+Chúng tôi đã đề xuất khung huấn luyện có cấu trúc và giải mã đối xứng cho bài toán suy luận sở thích ngầm theo khía cạnh từ hai bài đánh giá riêng rẽ cùng người dùng trên các mô hình ngôn ngữ tự hồi quy cỡ nhỏ. Trên SUDO, phương pháp vượt các mô hình mã hóa--giải mã tinh chỉnh đã công bố và các mô hình ngôn ngữ thương mại zero-shot trên cả ba mô hình nền thuộc hai họ Qwen3 và Llama-3.2. Khi đối chiếu trên cùng mô hình nền qua năm lần chạy, hàm mục tiêu bốn nhãn có trọng số cải thiện Macro-F1 trung bình so với cả entropy chéo toàn bộ từ vựng lẫn CE phẳng bốn nhãn trên cả ba mô hình nền. Giám sát định vị đoạn trích phụ nâng Macro-F1 trung bình và giảm lỗi giữa \textit{Same} và nhãn có hướng, còn giải mã đối xứng đồng bộ bảo đảm tính nhất quán thứ tự từng bước khi cực đại duy nhất với đánh đổi Macro-F1 nhỏ tùy theo mô hình nền. Trên mọi mô hình nền và hàm mục tiêu khảo sát, phân biệt đánh giá tương đương (\textit{Same}) với ưu tiên có hướng vẫn là nguồn lỗi chính.
+
+\textbf{Hạn chế và hướng phát triển.}
+Thực nghiệm hiện giới hạn trong một miền sản phẩm duy nhất (41 người viết kiểm thử trên bộ đánh giá bia SUDO) qua năm seed huấn luyện mỗi cấu hình, nên cần kiểm tra thêm trên các miền khác để đánh giá khả năng khái quát hóa. SUDO cũng không có nhãn đoạn trích chuẩn và độ đồng thuận người gán nhãn trên tập kiểm thử, nên chúng tôi chưa thể đo độ chính xác định vị trên văn bản mới hoặc tách lỗi mô hình khỏi độ chủ quan của nhãn. Các hướng tiếp theo gồm kết hợp tăng cường hoán đổi thứ tự khi huấn luyện với giải mã đối xứng, đối chứng cắt độ dài tương đương baseline và xử lý các khác biệt nhỏ về mức độ ưu tiên.
+
+\appendices
+
+\section{Chi tiết triển khai và siêu tham số}
+\label{app:impl}
+
+Chúng tôi sử dụng ba checkpoint: \texttt{Qwen/Qwen3-1.7B} và \texttt{Qwen/Qwen3-0.6B} (cả hai đều tắt \texttt{enable\_thinking=False}), cùng \texttt{unsloth/Llama-3.2-1B-Instruct} (bản sao mở của Meta Llama-3.2-1B-Instruct, cố định ngày mẫu trong chat template). Các mô hình được huấn luyện bằng QLoRA 4-bit NF4~\cite{qlora} với hai GPU NVIDIA T4 (mỗi GPU 1 cặp, tích lũy gradient 4 bước, cỡ lô hiệu dụng 8 cặp) và gộp bộ điều hợp về trọng số FP16 khi đánh giá. Mỗi lần chạy chọn epoch có Macro-F1 cao nhất trên tập xác thực theo giải mã đối xứng (phá hòa trong khoảng 0.10 điểm theo tỷ lệ khớp trọn vẹn cả bốn khía cạnh). Bảng~\ref{tab:app_hyper} tóm tắt các siêu tham số dùng chung cho cả ba mô hình nền. Độ dài đầu vào huấn luyện lớn nhất là 1,362 token (Qwen3) và 1,369 token (Llama-3.2); toàn bộ các prompt huấn luyện, xác thực và kiểm thử đều nằm dưới ngưỡng 2,048 token và không cắt ngắn văn bản.
+
+\begin{table}[t]
+\centering
+\caption{Thiết lập siêu tham số chi tiết dùng chung cho các mô hình.}
+\label{tab:app_hyper}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.34\columnwidth}p{0.60\columnwidth}@{}}
+\hline
+\textbf{Thiết lập} & \textbf{Giá trị} \\
+\hline
+Bộ điều hợp LoRA & $r=16$, $\alpha_{\mathrm{LoRA}}=32$, dropout $0.05$ trên \texttt{q,k,v,o,gate,up,down} \\
+Bộ tối ưu & PagedAdamW 8-bit, weight decay $0.01$, clip $1.0$ \\
+Lịch học & LR $2\times10^{-4}$ (LoRA), $5\times10^{-4}$ (đầu định vị), giảm tuyến tính, 3\% warmup, 3 epoch \\
+Trọng số quyết định & $w_{\mathrm{pres}}=0.5$, $w_{+}=0.9$ (cài đặt thành $3.0\,\mathcal{L}_{\mathrm{decision}} + 0.8\,\mathcal{L}_{\mathrm{loc}}$) \\
+Đầu định vị phụ & Chiều ẩn $d_{\mathrm{loc}}=128$, $\lambda \approx 0.27$ ($0.8/3.0$), $\rho=0.1$, $\gamma=0.25$ \\
+Tập con đoạn trích & 1,660 cặp cân bằng (50\% tập huấn luyện; $\le 12$ từ/bài/khía cạnh) \\
+Năm seed huấn luyện & $7, 42, 123, 999, 2026$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Chọn tập con và căn chỉnh đoạn trích.}
+Đoạn trích huấn luyện được trích ngoại tuyến bằng \texttt{GPT-6.1 Sol} (mức suy luận \textit{high}) kèm một lượt hậu kiểm tính nhất quán. Mỗi cặp bài đánh giá gồm tám đơn vị bài viết--khía cạnh (2 bài $\times$ 4 khía cạnh). Chúng tôi chọn đúng một nửa tập huấn luyện (1,660 cặp) bằng tối ưu hóa nguyên hỗn hợp (seed chọn mẫu cố định 42), ưu tiên cặp vượt qua hậu kiểm ở cả tám đơn vị và giữ chênh lệch phân bố biên từng cặp khía cạnh--nhãn giữa phần được chọn và phần còn lại không quá 0.05. Khi căn chỉnh về vị trí token, ưu tiên khớp nguyên văn duy nhất theo ranh giới từ (dự phòng một vị trí khớp liên tiếp duy nhất sau chuẩn hóa); bỏ qua các đơn vị thiếu, mơ hồ hoặc có subword cắt ngang biên từ. Trên cả ba mô hình nền, 1,655/1,660 cặp căn chỉnh thành công ít nhất một đơn vị, tạo 9,713 đơn vị hợp lệ. Nếu một đơn vị hợp lệ không có token nền ($R_r = P_{r,a}$), mất mát phụ chỉ tính entropy chéo nhị phân trên các token bằng chứng (không dịch logit).
+
+\section{Thiết lập mặc định của các mô hình cơ sở SUDO}
+\label{app:baselines}
+
+Bảng~\ref{tab:app_sudo} tóm tắt các siêu tham số mặc định được báo cáo trong Phụ lục D và H của bài báo SUDO gốc~\cite{sudo}.
+
+\begin{table}[t]
+\centering
+\caption{Thiết lập mặc định của các mô hình cơ sở báo cáo trong~\cite{sudo}.}
+\label{tab:app_sudo}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.38\columnwidth}p{0.56\columnwidth}@{}}
+\hline
+\textbf{Thiết lập} & \textbf{Giá trị công bố trong~\cite{sudo}} \\
+\hline
+Mô hình BART / T5 & \texttt{facebook/bart-large}, \texttt{google-t5/t5-large} (full fine-tuning) \\
+Tối ưu & AdamW, LR $2\times10^{-4}$, weight decay $0.01$ \\
+Cỡ lô và lịch học & Batch $4$, tích lũy $4$ (hiệu dụng $16$), 500 bước warmup, linear decay \\
+Số epoch và độ dài & Tối đa 15 epoch (early stopping patience 5), \texttt{max\_length} 880 \\
+Prompting LLM & Zero-shot (Gemini-2.5-Flash, ChatGPT-5.1) và 3-shot (Qwen3-4B), đầu ra JSON \\
+FastText + SVM & Giai đoạn 1: \texttt{bert-base-uncased} (max 128); Giai đoạn 2: FastText 300d + SVM tối ưu lưới theo khía cạnh \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Kết quả chi tiết theo từng lần chạy (seed)}
+\label{app:seeds}
+
+Bảng~\ref{tab:app_seeds} liệt kê điểm Macro-F1 trên tập kiểm thử cho từng seed ($42, 123, 2026, 7, 999$) tương ứng với Bảng~\ref{tab:ablation}.
+
+\begin{table*}[t]
+\centering
+\caption{Macro-F1 (\%) trên tập kiểm thử theo từng seed huấn luyện. Trung bình và độ lệch chuẩn mẫu (SD) được tính trước khi làm tròn điểm từng seed.}
+\label{tab:app_seeds}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{ll|rrrrr|c}
+\hline
+\textbf{Mô hình} & \textbf{Biến thể} & \textbf{s42} & \textbf{s123} & \textbf{s2026} & \textbf{s7} & \textbf{s999} & \textbf{TB $\pm$ SD} \\
+\hline
+\multirow{5}{*}{Qwen3-1.7B}
+ & Đầy đủ & 70.49 & 68.62 & 69.85 & 69.77 & 69.13 & $69.57\pm0.72$ \\
+ & CE toàn bộ từ vựng & 68.37 & 66.94 & 68.75 & 69.03 & 66.72 & $67.96\pm1.06$ \\
+ & CE phẳng 4 nhãn & 69.17 & 67.54 & 70.10 & 68.02 & 69.10 & $68.79\pm1.01$ \\
+ & Bỏ định vị đoạn trích & 68.59 & 67.26 & 69.70 & 71.13 & 67.88 & $68.91\pm1.54$ \\
+ & Giải mã theo thứ tự gốc & 69.50 & 68.58 & 69.51 & 69.60 & 68.67 & $69.17\pm0.50$ \\
+\hline
+\multirow{5}{*}{Llama-3.2-1B}
+ & Đầy đủ & 66.84 & 68.75 & 66.48 & 67.10 & 68.13 & $67.46\pm0.95$ \\
+ & CE toàn bộ từ vựng & 68.37 & 66.96 & 66.50 & 66.04 & 65.63 & $66.70\pm1.06$ \\
+ & CE phẳng 4 nhãn & 66.76 & 66.86 & 65.21 & 65.69 & 67.16 & $66.33\pm0.84$ \\
+ & Bỏ định vị đoạn trích & 66.41 & 66.65 & 65.41 & 66.12 & 66.93 & $66.31\pm0.58$ \\
+ & Giải mã theo thứ tự gốc & 66.17 & 68.29 & 66.51 & 67.50 & 67.40 & $67.17\pm0.84$ \\
+\hline
+\multirow{5}{*}{Qwen3-0.6B}
+ & Đầy đủ & 66.69 & 65.84 & 66.50 & 66.19 & 66.56 & $66.36\pm0.34$ \\
+ & CE toàn bộ từ vựng & 64.34 & 66.42 & 65.30 & 63.18 & 64.76 & $64.80\pm1.19$ \\
+ & CE phẳng 4 nhãn & 65.34 & 65.62 & 65.49 & 65.88 & 63.29 & $65.12\pm1.04$ \\
+ & Bỏ định vị đoạn trích & 67.33 & 64.72 & 66.19 & 65.92 & 67.09 & $66.25\pm1.04$ \\
+ & Giải mã theo thứ tự gốc & 66.90 & 66.17 & 67.46 & 65.97 & 67.07 & $66.71\pm0.63$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Mẫu prompt đầu vào chính xác}
+\label{app:prompt}
+
+Toàn bộ các mô hình nền và biến thể dùng chung khuôn dạng hội thoại tiếng Anh gồm một \textit{system prompt} và một \textit{user prompt} (hai dòng trong ngoặc nhọn biểu thị vị trí chèn nội dung bài đánh giá):
+
+\textbf{System prompt:}
+\begin{quote}
+\scriptsize\ttfamily
+You are an expert beer-review analyst comparing two reviews written by the same person.\\
+\#\#\# ASPECTS\\
+appearance: color, clarity, head/foam, lacing\\
+aroma: smell, nose, and aroma notes\\
+palate: mouthfeel, body, carbonation, smoothness, texture\\
+taste: flavor, sweetness, bitterness, aftertaste, finish\\
+\#\#\# LABELS\\
+First = Review 1 is better (preferred) for the aspect.\\
+Second = Review 2 is better (preferred) for the aspect.\\
+Same = both reviews contain evidence and are equal without clear preference.\\
+Missing = not mentioned in both reviews (at least one review lacks sufficient evidence).\\
+\#\#\# RULES\\
+Use only explicit, aspect-specific evidence. If either review lacks sufficient aspect evidence, choose Missing. Do not infer details or use external beer knowledge.\\
+Return the first line exactly as: appearance= First aroma= Second palate= Same taste= Missing\\
+The words above illustrate the format; choose the correct label (First, Second, Same, or Missing) for each aspect. Include one space after each equals sign. If evidence follows, write <EVIDENCE> on its own line, then four lines in aspect order, each formatted as aspect: Review 1: <source chunks or NONE> | Review 2: <source chunks or NONE>. Separate chunks with semicolons. Use source words and preserve meaning; at most 14 words per review/aspect.
+\end{quote}
+Mệnh đề điều kiện về phần bằng chứng ở cuối được giữ nguyên văn từ mẫu prompt dùng chung và không bao giờ kích hoạt do mục tiêu huấn luyện cùng bước giải mã ràng buộc chỉ xuất bốn nhãn khía cạnh.
+
+\textbf{User prompt:}
+\begin{quote}
+\scriptsize\ttfamily
+Review 1:\\
+<verbatim text of Review 1>\\[3pt]
+Review 2:\\
+<verbatim text of Review 2>\\[3pt]
+Return appearance, aroma, palate, and taste labels first.
+\end{quote}
+
+\begin{thebibliography}{99}
+\bibitem{sudo}
+T.-L. T. Nguyen, N.-Q. Le, Q.-T. Phu, T.-P. Le, N.-H. Pham, P.-N. Nguyen, and H.-Q. Le, ``Comparing Without Saying: A Dataset and Benchmark for Implicit Comparative Opinion Mining from Same-User Reviews,'' arXiv preprint arXiv:2601.13575v1, 2026.
+\bibitem{absa}
+M. Pontiki et al., ``SemEval-2014 Task 4: Aspect Based Sentiment Analysis,'' in \emph{Proc. 8th Int. Workshop on Semantic Evaluation (SemEval)}, Dublin, Ireland, 2014, pp. 27--35.
+\bibitem{com}
+N. Jindal and B. Liu, ``Mining Comparative Sentences and Relations,'' in \emph{Proc. 21st AAAI Conf. Artificial Intelligence (AAAI)}, Boston, MA, USA, 2006, pp. 1331--1336.
+\bibitem{ganapathi}
+M. Ganapathibhotla and B. Liu, ``Mining Opinions in Comparative Sentences,'' in \emph{Proc. 22nd Int. Conf. Computational Linguistics (COLING)}, Manchester, U.K., 2008, pp. 241--248.
+\bibitem{panchenko}
+A. Panchenko, A. Bondarenko, M. Franzek, M. Hagen, and C. Biemann, ``Categorizing Comparative Sentences,'' in \emph{Proc. 6th Workshop on Argument Mining}, Florence, Italy, 2019, pp. 136--145.
+\bibitem{coqe}
+Z. Liu, R. Xia, and J. Yu, ``Comparative Opinion Quintuple Extraction from Product Reviews,'' in \emph{Proc. 2021 Conf. Empirical Methods in Natural Language Processing (EMNLP)}, Online and Punta Cana, Dominican Republic, 2021, pp. 3955--3965.
+\bibitem{unicoqe}
+Z. Yang, F. Xu, J. Yu, and R. Xia, ``UniCOQE: Unified Comparative Opinion Quintuple Extraction As A Set,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}, Toronto, Canada, 2023, pp. 12229--12240.
+\bibitem{labelwords}
+T. Schick, H. Schmid, and H. Sch\"utze, ``Automatically Identifying Words That Can Serve as Labels for Few-Shot Text Classification,'' in \emph{Proc. 28th Int. Conf. Computational Linguistics (COLING)}, Barcelona, Spain (Online), 2020, pp. 5569--5578.
+\bibitem{hxe}
+L. Bertinetto, R. Mueller, K. Tertikas, S. Samangooei, and N. A. Lord, ``Making Better Mistakes: Leveraging Class Hierarchies with Deep Networks,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, Seattle, WA, USA, 2020, pp. 12506--12515.
+\bibitem{lei}
+T. Lei, R. Barzilay, and T. Jaakkola, ``Rationalizing Neural Predictions,'' in \emph{Proc. 2016 Conf. Empirical Methods in Natural Language Processing (EMNLP)}, Austin, TX, USA, 2016, pp. 107--117.
+\bibitem{hsieh}
+C.-Y. Hsieh et al., ``Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes,'' in \emph{Findings of the Association for Computational Linguistics: ACL 2023}, Toronto, Canada, 2023, pp. 8003--8017.
+\bibitem{zheng}
+L. Zheng et al., ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 36, 2023, pp. 46595--46623.
+\bibitem{qin}
+Z. Qin et al., ``Large Language Models are Effective Text Rankers with Pairwise Ranking Prompting,'' in \emph{Findings of the Association for Computational Linguistics: NAACL 2024}, Mexico City, Mexico, 2024, pp. 1504--1518.
+\bibitem{balanced}
+P. Wang et al., ``Large Language Models are not Fair Evaluators,'' in \emph{Proc. 62nd Annual Meeting of the Association for Computational Linguistics (ACL)}, vol. 1, Bangkok, Thailand, 2024, pp. 9440--9450.
+\bibitem{lora}
+E. J. Hu et al., ``LoRA: Low-Rank Adaptation of Large Language Models,'' in \emph{Proc. 10th Int. Conf. Learning Representations (ICLR)}, 2022.
+\bibitem{qwen3}
+A. Yang et al., ``Qwen3 Technical Report,'' arXiv preprint arXiv:2505.09388, 2025.
+\bibitem{fasttext}
+A. Joulin, E. Grave, P. Bojanowski, and T. Mikolov, ``Bag of Tricks for Efficient Text Classification,'' in \emph{Proc. 15th Conf. European Chapter of the Association for Computational Linguistics (EACL)}, Valencia, Spain, 2017, pp. 427--431.
+\bibitem{svm}
+C. Cortes and V. Vapnik, ``Support-Vector Networks,'' \emph{Machine Learning}, vol. 20, no. 3, pp. 273--297, 1995.
+\bibitem{bart}
+M. Lewis et al., ``BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension,'' in \emph{Proc. 58th Annual Meeting of the Association for Computational Linguistics (ACL)}, 2020, pp. 7871--7880.
+\bibitem{t5}
+C. Raffel et al., ``Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,'' \emph{J. Mach. Learn. Res.}, vol. 21, no. 140, pp. 1--67, 2020.
+\bibitem{llama3}
+A. Grattafiori et al., ``The Llama 3 Herd of Models,'' arXiv preprint arXiv:2407.21783, 2024.
+\bibitem{qlora}
+T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient Finetuning of Quantized LLMs,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 36, 2023, pp. 10088--10115.
+\end{thebibliography}
+
+\end{document}

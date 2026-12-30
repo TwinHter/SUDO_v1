@@ -7,7 +7,9 @@ Gửi **hai file trong folder này** cho người nhận:
 - File README này: bản đồ source/dữ liệu/kết quả trong repo và cách bắt đầu.
 
 Tài liệu tập trung vào kiến thức phương pháp và hợp đồng dữ liệu; trạng thái thực
-nghiệm cụ thể tra từ artifact/báo cáo của nhiệm vụ được giao.
+nghiệm cụ thể tra từ artifact/báo cáo của nhiệm vụ được giao. Đã đồng bộ session
+Gemini SUDO: Main trong paper là **Loc08** (span localization, EW0/FTW0, NoSwap),
+khác Main sinh evidence trong handoff cũ. Xem CONTEXT trước khi dùng notebook mẫu.
 
 ## Prompt copy
 
@@ -39,15 +41,25 @@ thực hiện thay đổi hoặc tái lập model. Các đường dẫn bên dư
 | `distillation/results/teacher/` | Teacher JSONL và sidecar manifest: counts, priority/reject, policy, source/output hashes. JSONL không mặc định có trong Git; đối chiếu đúng corpus/hash. |
 | `distillation/results/RESULT_INDEX.json` | Danh mục artifact máy đọc; có thể chậm hơn summary/manifests của các kết quả mới. |
 | `distillation/experiments/training/teacher/` | Notebook sinh Teacher Qwen; settings/prompt/validator trong notebook xác định contract thực tế. |
-| `distillation/experiments/training/best_student/SUDO_V3_9_BestStudent_Full_Kaggle.ipynb` | Mẫu Main theo phương pháp đã chốt; settings ở đầu và runtime standalone để import Kaggle. |
-| `distillation/experiments/training/best_student/SUDO_V3_9_Sem1Tok_GoldOnly_Colab_s2026.ipynb` | Mẫu GoldOnly, cùng Gold task nhưng không evidence auxiliary. |
+| `distillation/experiments/training/best_student/wave15_6_loc_runs/` | Main paper: Loc08 Run65/66/67; Loc03 là đối chứng cường độ. Notebook chứa runtime standalone và settings. |
+| `distillation/experiments/training/best_student/wave17_6_06b_loc_runs/` | Run74–76 Full0.6B và77–79 Vocab CE, đủ ba seed mỗi nhóm. |
+| `distillation/experiments/training/best_student/wave18_6_17b_abl_runs/`, `distillation/experiments/resources/build_wave18_6_17b_abl_runs.py` | Run80–82 Qwen1.7B Vocab CE;83–85 Llama1B Full. Đề xuất GoldOnly83–85 cũ đã bị thay thế. |
+| `distillation/experiments/resources/build_wave15_6_loc_runs.py` | Builder của các notebook localization đã đo; giữ parent/helper dependencies. |
+| `distillation/experiments/training/best_student/wave14_6_06b_bplus_runs/` | 0.6B MainB+ content-token evidence CE và GoldOnly Clean, mỗi nhóm ba seed. Khác objective Loc08. |
+| `distillation/experiments/training/best_student/wave13_6_clean_runs/` | 1.7B Main/GoldOnly Clean NoFormat NoSwap, pw1.0; GoldOnly là đối chứng paper nhưng khác pw0.9 của Loc08. |
+| `distillation/experiments/training/best_student/SUDO_V3_9_BestStudent_Full_Kaggle.ipynb` | Template Main sinh trailing evidence cũ; không phải Main localization trong paper hiện tại. |
+| `distillation/experiments/training/best_student/SUDO_V3_9_Sem1Tok_GoldOnly_Colab_s2026.ipynb` | Template GoldOnly lịch sử; tra settings thực trước khi ghép đối chứng. |
 | `distillation/experiments/training/best_student/` | Baseline V3.1 và các notebook thí nghiệm lịch sử; không mặc định mọi file dùng cùng recipe Main. |
-| `distillation/experiments/resources/student_label_first_clean.py` | Logic Main: prompt/encode, token contract, loss, train/eval, Sym-TTA và selection. |
-| `distillation/experiments/resources/build_best_student.py` | Builder đồng bộ shared code/settings vào notebook Main/GoldOnly. Giữ các parent/helpers mà builder đọc. |
+| `distillation/experiments/resources/student_label_first_clean.py` | Runtime chung: prompt/encode, token contract, decision/evidence/localization loss, train/eval, Sym-TTA và selection. |
+| `distillation/experiments/resources/build_best_student.py` | Builder template Main/GoldOnly cũ; không tự regenerate các notebook đã chạy. Giữ các parent/helpers mà builder đọc. |
 | `distillation/experiments/resources/rationale_localization.py`, `evidence_source_spans.py` | Shared helpers/alignment/audit; một số chức năng được trích vào notebook Main. Có nhánh lịch sử không có nghĩa được xoá module dùng chung. |
 | `distillation/docs/SPEC_IMPLEMENTATION_REFERENCE.md`, `GUIDE_TRAINING.md` | Chi tiết prompt/validator/hợp đồng và hướng dẫn nhiều phiên bản. Khi khác nhau, đối chiếu source/settings và quyết định phương pháp đang áp dụng. |
 | `distillation/docs/DRIVE_COLAB_INDEX.md` | Link Drive/Colab, archive checkpoint và hướng dẫn khôi phục. |
 | `distillation/results/reports/runs/2026-12-12_checkpoint_offload.json` | Receipt xác minh archive checkpoint: file paths, SHA-256, Drive IDs; dùng kiểm integrity khi tải lại. |
+| `distillation/results/reports/runs/2026-12-17_checkpoint_offload.json`, `2026-12-17_wave14_wave15_checkpoint_offload.json` | Receipts các đợt offload Run35–41/46–67, gồm 0.6B B+ và localization. Tra archive tương ứng trong Drive index, không giả định binary còn local. |
+| `distillation/results/reports/runs/2026-12-18_wave16_wave17_checkpoint_offload.json`, `2026-12-18_wave18_checkpoint_offload.json` | Receipts checkpoint68–85 đã lên cùng folder Drive cũ; weights đã xoá local. Wave18 chỉ dùng upload thành công/Drive ID, không tải ngược hay kiểm chứng sau upload theo yêu cầu. |
+| `research/manuscripts/overleaf_draft.tex` | Bản thảo paper hiện tại: method localization, setup, bảng kết quả và ablations. Dùng artifacts để kiểm số và confounds, không lấy văn xuôi draft làm bằng chứng thực nghiệm. |
+| `research/manuscripts/paper1_wup_qa.tex` | Paper1/WordNet QA để tham khảo baseline và cách trình bày; không kích hoạt lại implementation đã retired. |
 | `distillation/results/reports/runs/2026-12-12_retired_implementations_manifest.json` | File/commit/blob/checksum khôi phục source aspect-wise/WUP/baseline ngoài/RAG đã bỏ tracking nhưng giữ local. |
 | `AGENTS.md`, `.agents/skills/`, `.agents/agents/` | Quy tắc repo, workflow download/settings/cleanup và vai trò hỗ trợ. Không cần sao chép lại vào gói context. |
 
@@ -71,7 +83,8 @@ giải comparison; không thay thế lẫn nhau.
 ## Các lưu ý về tài liệu local và secret
 
 Handoff Gemini cũ `distillation/docs/SUDO_MAIN_HANDOFF.md` và các guide nhiều phiên
-bản có giá trị lịch sử, không tự xác định default Main. Hồ sơ local
+bản, cũng như hàng đợi `TODO_NEXT_RUNS.md`, có thể chậm hơn quyết định trong session
+và artifacts; không tự xác định default Main hay yêu cầu chạy lại. Hồ sơ local
 `distillation/results/reports/stuffs/gpt-teacher-review/REVIEW_BRIEF.md` có full prompt
 Phase1/2 nhưng bị ignore; clone mới không tự có file này. CONTEXT đã mô tả quy trình
 để người nhận hiểu mà không cần truy cập bộ nhớ riêng của người gửi.

@@ -1,11 +1,11 @@
-# Tổng hợp kết quả thí nghiệm SUDO (Main Summary) — cập nhật 12/12/2026
+# Tổng hợp kết quả thí nghiệm SUDO (Main Summary) — cập nhật 18/12/2026
 
 > **Cấu trúc 2 tầng**: File này là nguồn tra cứu chính (Leaderboard + Ma trận kiến trúc/hyperparams/ưu-nhược + bảng 1 dòng/run hoàn tất). Phân tích sâu, audit và trạng thái run lỗi/partial nằm trong [runs/](runs/).
 > **Quy ước chung**: Student `Qwen/Qwen3-1.7B` (NF4 4-bit QLoRA `r=16, α=32, dropout=0.05`, 2×T4 DDP, eff. batch `8`, `3` epochs, seed `42`, trừ khi ghi khác). Evaluator chuẩn: `Macro-Class F1` trên 3 lớp `R1/R2/SAME` (`410` test pairs; `MISSING/MISSING` excluded, gold/pred mismatch tính FP/FN; Pair Exact tính cả 4 nhãn).
 
-> **Cấu hình chốt cho các run tiếp theo (12/12/2026):** pw0.90/p_w0.5, semantic 1-token First/Second/Same/Missing, Train Swap OFF, Sym-TTA ON. Wave9 chưa chạy: Run35–37 NoFormat s42/123/2026; Main Run38 s2026 và Run40 s42; Run39 thử EW1.0 s2026. Giữ LR2e-4, ưu tiên ablation/seed còn thiếu thay slot giảm LR. Chưa đủ ablation1.7B ba seed ở recipe NoSwap; chưa ưu tiên scaling0.6B. Main Run20/26/34 và Gold-Only Run33/31/32 lịch sử đều Swap ON, không dùng lấp đối chứng NoSwap. EW1.0 chưa được chốt thay EW0.5 của Main.
+> **Cấu hình chốt cho các run tiếp theo (12/12/2026):** pw0.90/p_w0.5, semantic 1-token First/Second/Same/Missing, Train Swap OFF, Sym-TTA ON. Wave9 đã thu Run35/36 NoFormat s42/123 và Run39 EW1.0 s2026; Đã thu thêm Main Run38 s2026/Run40 s42; Run37 NoFormat s2026 chưa có kết quả. Giữ LR2e-4, ưu tiên ablation/seed còn thiếu thay slot giảm LR. Main/NoFormat/LDW3.5 NoSwap chưa đủ ba seed; bộ Wave12 khép ba nhóm này trước, Run49 scaling0.6B chỉ chạy sau đó. Main Run20/26/34 và Gold-Only Run33/31/32 lịch sử đều Swap ON, không dùng lấp đối chứng NoSwap. EW1.0 chưa được chốt thay EW0.5 của Main.
 >
-> **Phạm vi NoFormat sau review:** Wave9 bỏ riêng standalone format-token CE nhóm -1; prompt/target/template, constrained4-label decoding và evidence-line CE giữ nguyên. Không dùng ablation này để kết luận model tự sinh format hoặc loại hết mọi supervision cấu trúc. [Review GPT-6.1-sol Max](../../experiments/training/best_student/wave9_6_ablation_runs/README.md#review-độc-lập--12122026) không phát hiện lỗi runtime mới qua kiểm tra tĩnh; đã sửa phạm vi mô tả/metadata, chưa chạy GPU/tests.
+> **Phạm vi NoFormat sau review:** Wave9 bỏ riêng standalone format-token CE nhóm -1; prompt/target/template, constrained4-label decoding và evidence-line CE giữ nguyên. Không dùng ablation này để kết luận model tự sinh format hoặc loại hết mọi supervision cấu trúc. [Review GPT-6.1-sol Max](../../experiments/training/best_student/wave9_6_ablation_runs/README.md#review-độc-lập--12122026) không phát hiện lỗi runtime mới qua kiểm tra tĩnh; đã sửa phạm vi mô tả/metadata trước khi chạy; Run35/36/39 đã có kết quả Kaggle bên dưới, không chạy lại model/tests local.
 >
 > **Lịch sử lựa chọn sau Wave6 (11/12/2026):** Đã đủ hai seed `42/123` cho `pw=0.50/0.70/0.90/1.00`. `pw=0.50` dẫn đầu Val F1 ở cả hai seed (mean `0.7006 ± 0.0043`); `pw=0.70` dẫn đầu Val Exact trung bình (`0.4036`); `pw=0.90` có Val F1 ít dao động nhất trong hai seed (`std=0.0010`). Đề xuất pw0.70 trước Wave6 là tạm thời; bảng grid được giữ làm lịch sử. Main pw0.90 đã đủ ba seed sau Wave8; các notebook/config đã chạy không thay đổi và không chọn cấu hình từ Test cao nhất.
 >
@@ -25,7 +25,7 @@
 | **V3.1** | Label-First `k900/w1` (08/11) | GPT0611 | 0.6889 | **0.6965** | 0.3415 | 0.7087 | 0.7217 | 0.6711 | 0.6843 | [2026-11_v3_v6_1](runs/2026-11_v3_v6_1_gpt_details.md) |
 | **V7.1** | Evidence-First `k1200/w1` (29/10) | Teacher8B P6 | 0.6583 | **0.6936** | 0.3610 | 0.7307 | 0.6983 | 0.6063 | 0.7017 | [2026-10_v1_to_v7_1](runs/2026-10_v1_to_v7_1_details.md) |
 | **V3.3** | Run D `4-ch, λ_loc=0.1` (22/11) | GPT0611 | 0.6890 | **0.6929** | 0.3732 | 0.6907 | 0.7306 | 0.6516 | 0.6877 | [2026-11_v3_2_to_v3_4](runs/2026-11_v3_2_to_v3_4_details.md) |
-| **V3.9** | Sem1Tok Run 26 `pw=0.90, p_w=0.5`, e2 + Sym-TTA (11/12; seed 123) | GPT0611, No K5 | 0.6928 | **0.7128** | 0.4049 | 0.7166 | 0.7323 | 0.6125 | 0.7412 | [2026-12_v3_9_best_student](runs/2026-12_v3_9_best_student_ablations.md) |
+| **Proposed method (V3.9)** | Sem1Tok Run 26 `pw=0.90, p_w=0.5`, e2 + Sym-TTA (11/12; seed 123) | GPT0611, No K5 | 0.6928 | **0.7128** | 0.4049 | 0.7166 | 0.7323 | 0.6125 | 0.7412 | [2026-12_v3_9_best_student](runs/2026-12_v3_9_best_student_ablations.md) |
 | **V3.7** | Rationale + 4-ch localization + Swap/Soup (24/11) | GPT0611 K5-gated | 0.6955 | **0.6883** | 0.3415 | 0.6868 | 0.7447 | 0.6612 | 0.6638 | [2026-11_v3_7_v3_8](runs/2026-11_v3_7_v3_8_swapsoup.md) |
 | **V3.8** | Label-First + Swap/Soup (24/11) | GPT0611 K5-gated | 0.6975 | **0.6895** | 0.3488 | 0.6994 | 0.7240 | 0.6565 | 0.6727 | [2026-11_v3_7_v3_8](runs/2026-11_v3_7_v3_8_swapsoup.md) |
 | **V3.4** | RAG-2 `k1660/w1` (20/11) | GPT0611 | 0.6804 | **0.6897** | 0.3634 | 0.6911 | 0.7085 | 0.6355 | 0.6986 | [2026-11_v3_2_to_v3_4](runs/2026-11_v3_2_to_v3_4_details.md) |
@@ -42,10 +42,55 @@
 
 ---
 
+## 1.1. Proposed method — gộp các biến thể presence weight vào cùng họ
+
+Theo quyết định báo cáo, các cấu hình `pw=0.5/0.7/0.9/1.0` thuộc **cùng họ Proposed method (V3.9)**,
+không phải bốn phương pháp/kiến trúc khác nhau. `pw` là hyperparameter trong họ;
+không yêu cầu chạy thêm ba seed cho từng giá trị `pw`. Các bảng grid phía dưới
+được giữ làm phân tích độ nhạy và provenance, không tách thành method mới.
+
+| Nhóm trong báo cáo | Runs đã hoàn tất | Seed duy nhất | Phạm vi Val F1 | Phạm vi Test F1 | Trạng thái |
+|---|---|---|---|---|---|
+| Proposed method — presence grid lịch sử, Swap ON, p_w0.5, LDW3/FTW0.05/EW0.5 | 20/21/23/25/26/27/29/30/34 | 42/123/2026 | 0.6865–0.7036 | 0.6861–0.7128 | Đủ coverage3 seed trong cùng họ, không chạy lại grid pw |
+| Proposed method — Main NoSwap, p_w0.5, LDW3/FTW0.05/EW0.5 | 40/41/38 | 42/123/2026 | 0.6840–0.6958 | 0.6858–0.7052 | Đủ 3 seed (mean Val `0.6917 ± 0.0067`, Test `0.6985 ± 0.0109`) |
+| Proposed method — NoFormat NoSwap, LDW3/EW0.5 | 35/36/37 | 42/123/2026 | 0.6869–0.7035 | 0.6818–0.7110 | Đủ 3 seed (mean Val `0.6943 ± 0.0084`, Test `0.7003 ± 0.0161`) |
+| Proposed method — LDW3.5 NoFormat NoSwap, EW0.5 | 46/47/48 | 42/123/2026 | 0.6822–0.6940 | 0.6733–0.7012 | Đủ 3 seed (mean Test `0.6911 ± 0.0155`) |
+| Proposed method — Main NoSwap, `Qwen3-0.6B` (3ep) | 49 | 42 | 0.6561 | 0.6506 | 1 seed scaling cùng recipe 3ep với Run 40 |
+| Ablation Loc08 + **Vocab CE**, K1660/EW0/FTW0/NoSwap, Qwen3-0.6B | 77/78/79/113/124 | 42/123/2026/7/999 | 0.6458–0.6711 | 0.6318–0.6642 | Đủ 5 seed (mean Val `0.6591 ± 0.0103`, Test `0.6480 ± 0.0119`) |
+| Ablation Loc08 Flat 4-Logit CE, Qwen3-0.6B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 126/127/128/129/130 | 42/123/2026/7/999 | 0.6510–0.6762 | 0.6329–0.6588 | 5/5 seed (mean Val `0.6597 ± 0.0097`, Test `0.6512 ± 0.0104`) |
+| Proposed method — Loc08 Two-Stage Four-Logit, K1660/EW0/FTW0/NoSwap, **Qwen3-0.6B** | 74/75/76/112/123 | 42/123/2026/7/999 | 0.6485–0.6678 | 0.6584–0.6669 | Đủ 5 seed (mean Val `0.6602 ± 0.0074`, Test `0.6636 ± 0.0034`) |
+| Proposed method — MainB+ (`content_token_mean`) NoFormat NoSwap, `Qwen3-0.6B` (3ep, `pw0.9/p_w0.5`) | 56/57/58 | 42/123/2026 | 0.6619–0.6793 | 0.6533–0.6652 | Đủ 3 seed (mean Val `0.6692 ± 0.0090`, Test `0.6576 ± 0.0066`) |
+| Ablation Gold-Only Clean NoFormat NoSwap, `Qwen3-0.6B` (3ep, `pw0.9/p_w0.5`, `EW=0.0`) | 59/60/61/114/125 | 42/123/2026/7/999 | 0.6480–0.6703 | 0.6472–0.6733 | Đủ 5 seed (mean Val `0.6587 ± 0.0086`, Test `0.6625 ± 0.0104`) |
+| Proposed method — Loc03 (`λ_loc=0.3`, `EW=0.0`, `drop_trailing_text=True`) NoFormat NoSwap, `Qwen3-1.7B` (3ep, `pw0.9/p_w0.5`) | 62/63/64 | 42/123/2026 | 0.6782–0.6984 | 0.6743–0.6993 | Đủ 3 seed (mean Val `0.6883 ± 0.0101`, Test `0.6892 ± 0.0132`) |
+| Proposed method — Loc08 (`λ_loc=0.8`, `EW=0.0`, `drop_trailing_text=True`) NoFormat NoSwap, `Qwen3-1.7B` (3ep, `pw0.9/p_w0.5`) | 65/66/67/104/115 | 42/123/2026/7/999 | 0.6768–0.7146 | 0.6862–0.7049 | Đủ 5 seed (mean Val `0.6949 ± 0.0184`, Test `0.6957 ± 0.0072`) |
+| Ablation Loc08 Vocab CE, Qwen3-1.7B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 80/81/82/105/116 | 42/123/2026/7/999 | 0.6749–0.6931 | 0.6672–0.6903 | Đủ 5 seed (mean Val `0.6821 ± 0.0070`, Test `0.6796 ± 0.0106`) |
+| Proposed method — Loc15 (`λ_loc=1.5`, K1660, EW0/FTW0, NoSwap), Qwen3-1.7B | 71/72/73 | 42/123/2026 | 0.6836–0.7063 | 0.6863–0.7097 | Đủ3 seed; mean Val `0.6927 ± 0.0120`, Test `0.6979 ± 0.0117` |
+| Proposed method — Loc08 K1200 (`λ_loc=0.8`, K1200, EW0/FTW0, NoSwap), Qwen3-1.7B | 68/69/70 | 42/123/2026 | 0.6755–0.7060 | 0.6878–0.7057 | Đủ3 seed; mean Val `0.6894 ± 0.0155`, Test `0.6944 ± 0.0099` |
+| Proposed method — EW1.0 NoSwap, LDW3/FTW0.05 | 39 | 2026 | 0.6891 | 0.6989 | Thăm dò một seed, tạm không mở rộng trong Wave12; không đổi Main EW0.5 |
+| Ablation Gold-Only, Swap ON, pw0.9/p_w0.5 | 33/31/32 | 42/123/2026 | 0.6879–0.6969 | 0.6819–0.6904 | Đã đủ3 seed, không chạy lại |
+| Proposed method — Main Clean NoFormat NoSwap, pw1.0/p_w0.5, LDW3/EW0.5 | 50/51/52 | 42/123/2026 | 0.6765–0.7081 | 0.6789–0.6876 | Đủ 3 seed (mean Val `0.6945 ± 0.0163`, Test `0.6837 ± 0.0044`) |
+| Ablation Gold-Only Clean NoFormat NoSwap, pw1.0/p_w0.5, LDW3/EW0.0 | 53/54/55 | 42/123/2026 | 0.6864–0.6963 | 0.6852–0.7080 | Đủ 3 seed (mean Val `0.6921 ± 0.0051`, Test `0.6929 ± 0.0131`) |
+| Ablation Loc08 Flat 4-Logit CE, Qwen3-1.7B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 86/87/88/106/117 | 42/123/2026/7/999 | 0.6756–0.6910 | 0.6754–0.7010 | Đủ 5 seed (mean Val `0.6844 ± 0.0067`, Test `0.6879 ± 0.0101`) |
+| Ablation Gold-Only Clean, Qwen3-1.7B (K0/λ_loc0/pw0.9/p_w0.5/EW0/FTW0/NoSwap) | 89/90/91/107/118 | 42/123/2026/7/999 | 0.6729–0.7024 | 0.6726–0.7113 | Đủ 5 seed (mean Val `0.6923 ± 0.0114`, Test `0.6891 ± 0.0154`) |
+| Proposed method — Loc08 Main, Llama-3.2-1B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 83/84/85/108/119 | 42/123/2026/7/999 | 0.6698–0.6855 | 0.6648–0.6875 | Đủ 5 seed (mean Val `0.6769 ± 0.0066`, Test `0.6746 ± 0.0095`) |
+| Ablation Loc08 Vocab CE, Llama-3.2-1B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 92/93/94/109/120 | 42/123/2026/7/999 | 0.6615–0.6826 | 0.6563–0.6837 | Đủ 5 seed (mean Val `0.6728 ± 0.0082`, Test `0.6670 ± 0.0106`) |
+| Ablation Gold-Only Clean, Llama-3.2-1B (K0/λ_loc0/pw0.9/p_w0.5/EW0/FTW0/NoSwap) | 95/96/97/111/122 | 42/123/2026/7/999 | 0.6583–0.6889 | 0.6541–0.6693 | Đủ 5 seed (mean Val `0.6704 ± 0.0114`, Test `0.6631 ± 0.0058`) |
+| Ablation Loc08 Flat 4-Logit CE, Llama-3.2-1B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 98/99/100/110/121 | 42/123/2026/7/999 | 0.6571–0.6765 | 0.6521–0.6716 | Đủ 5 seed (mean Val `0.6680 ± 0.0080`, Test `0.6633 ± 0.0084`) |
+| Proposed method — presence weight sensitivity Loc08 pw1.0/p_w0.5, Qwen3-1.7B (K1660/λ_loc0.8/EW0/FTW0/NoSwap) | 101/102/103 | 42/123/2026 | 0.6831–0.7022 | 0.6844–0.6933 | Đủ 3 seed (mean Val `0.6907 ± 0.0101`, Test `0.6874 ± 0.0051`) |
+
+Phạm vi min–max là mô tả các runs đã có, không phải confidence interval hay
+mean±std ba seed. Nhiều cấu hình ở cùng seed không tạo thêm seed độc lập.
+Các số mean±std hiện có vẫn ghi đúng tập runs/cấu hình: ví dụ Main lịch sử
+`pw0.9/p_w0.5`, Swap ON, Run20/26/34 có Test F1 `0.7009 ± 0.0111` (n=3).
+Không lấy run Test tốt nhất của mỗi seed giữa các pw để tạo một hàng Proposed
+method, và không gộp Swap ON/OFF hoặc các ablations format/EW/LDW vào một phép
+đo lặp seed của cùng recipe. Không chỉnh manifest hay kết quả gốc để đổi nhãn họ.
+
 ## 2. Kiến trúc, Hyperparameters chính, Ưu / Nhược & Vấn đề theo từng họ
 
 | Họ | Cơ chế chính | Hyperparams đặc trưng | Ưu điểm (Pros) | Nhược điểm & Vấn đề (Cons / Problems) |
 |---|---|---|---|---|
+| **Proposed method (V3.9)** | Label-First, semantic one-token, Presence BCE + hard-active CE, evidence auxiliary, Lockstep Sym-TTA | pw là hyperparameter cùng họ; Main p_w0.5/K1660/LDW3/FTW0.05/EW0.5, TrainSwap OFF | Đã có ba seed ở nhánh lịch sử Swap ON; Main NoSwap đạt Test0.7044/0.7052 ở s42/2026 | Main NoSwap còn s123; NoFormat/LDW3.5 là ablations, không gộp thành seed lặp của Main |
 | **V1** | Explanation distillation (sinh giải thích dài) | `lr=2e-4`, 2–3 ep | Bước thử đầu tiên | Giải thích tự do dài/nhiễu, F1 thấp (`0.6183`); Hard Stage-2 trên partial target bị lệch `SAME` (50.6%) làm sập F1 (`0.4505`). |
 | **V2 / V3** | Grounded evidence (`Rationale` 2 task tách / `Label-First` 1 target); V3 siết contract & priority mix | `lr=2e-4`, `label_fraction≈0.70` (~1.423 aux), 3 ep (`0.6B`: 5 ep) | Đơn giản, giữ kỷ lục `0.7053` (14B V3) & `0.6974` (ChatGPT LF); `0.6B` LF đạt `0.6839` | `Rationale` không ép dùng evidence khi dự đoán nhãn; `Label-First` sinh nhãn trước nên không thấy evidence phía sau; số updates tăng theo aux (không tách được compute confound). |
 | **V3.0.0 / V3.1 / V3.1.0** | Giữ cố định `3.320` Gold pair records/epoch (`1.245` updates), kiểm soát quota `K` & `evidence_weight` | `lr=2e-4`, `K∈{900,1200,1275,1328,1660,2213}`, `w=1.0` | Khử confound số updates; chứng minh GPT0611 vượt Teacher8B P6 `+2.0–2.9 pts` (14/11); ổn định `0.693–0.697` | Vẫn tốn thêm token compute cho aux; tăng `K` không tăng F1 đơn điệu (`k1328`/`k1660` có lúc giảm so `k900`). |
@@ -87,6 +132,613 @@
 ---
 
 ## 4. Bảng tổng hợp các run hoàn tất (mới nhất → cũ hơn)
+
+### Tải 30/12/2026 — Wave24 Run128, Qwen3-0.6B Flat CE
+
+Run128 hoàn tất với seed 2026 trên Qwen3-0.6B, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. Flat 4-Logit CE không dùng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run128: Qwen3-0.6B Loc08 Flat 4-Logit CE | 2026 | epoch_3.0 | 0.6762 | **0.6549** | 0.3220 | 0.6796 | 0.7086 | 0.5633 | 0.6459 | `student-qwen3-0.6b-v3.9-beststudent-r128-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-30-seed2026` |
+
+Flat CE (Run126/127/128/129/130, seed 42/123/2026/7/999) đạt Val **0.6597 ± 0.0097**, Test **0.6512 ± 0.0104** (mean ± sample SD, n=5). Main cùng năm seed (Run74/75/76/112/123) đạt Test 0.6636 ± 0.0034. Main cao hơn Flat CE trên cả năm seed, trung bình **1.23** điểm phần trăm. Riêng seed 2026, Main đạt 0.6650, cao hơn 1.01 điểm. Wave24 hoàn tất 5/5 run. Đã đủ 60/60 run cho 3 backbone × 4 cấu hình × 5 seed.
+
+### Tải 30/12/2026 — Wave24 Run129, Qwen3-0.6B Flat CE
+
+Run129 hoàn tất với seed 7 trên Qwen3-0.6B, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. Flat 4-Logit CE không dùng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run129: Qwen3-0.6B Loc08 Flat 4-Logit CE | 7 | epoch_3.0 | 0.6568 | **0.6588** | 0.3537 | 0.6723 | 0.7172 | 0.5963 | 0.6399 | `student-qwen3-0.6b-v3.9-beststudent-r129-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-30-seed7` |
+
+Flat CE (Run126/127/129/130, seed 42/123/7/999) đạt Val **0.6556 ± 0.0033**, Test **0.6503 ± 0.0118** (mean ± sample SD, n=4). Main cùng bốn seed (Run74/75/112/123) đạt Test 0.6632 ± 0.0038. Main cao hơn Flat CE trên cả bốn seed, trung bình **1.29** điểm phần trăm. Riêng seed 7, Main đạt 0.6619, cao hơn 0.31 điểm. Wave24 có 4/5 run.
+
+### Tải 30/12/2026 — Wave24 Run130, Qwen3-0.6B Flat CE
+
+Run130 hoàn tất với seed 999 trên Qwen3-0.6B, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. Flat 4-Logit CE không dùng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run130: Qwen3-0.6B Loc08 Flat 4-Logit CE | 999 | epoch_3.0 | 0.6588 | **0.6329** | 0.3073 | 0.6393 | 0.6709 | 0.6040 | 0.6178 | `student-qwen3-0.6b-v3.9-beststudent-r130-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-30-seed999` |
+
+Flat CE (Run126/127/130, seed 42/123/999) đạt Val **0.6552 ± 0.0039**, Test **0.6475 ± 0.0127** (mean ± sample SD, n=3). Main cùng ba seed (Run74/75/123) đạt Test 0.6636 ± 0.0046. Main cao hơn Flat CE trên cả ba seed, trung bình **1.61** điểm phần trăm. Riêng seed 999, Main đạt 0.6656, cao hơn 3.26 điểm. Wave24 có 3/5 run.
+
+### Tải 30/12/2026 — Wave24 Run126/127, Qwen3-0.6B Flat CE
+
+Hai run hoàn tất trên Qwen3-0.6B, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. Flat 4-Logit CE không dùng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run126: Qwen3-0.6B Loc08 Flat 4-Logit CE | 42 | epoch_3.0 | 0.6510 | **0.6534** | 0.3244 | 0.6739 | 0.7209 | 0.5682 | 0.6360 | `student-qwen3-0.6b-v3.9-beststudent-r126-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-30-seed42` |
+| Run127: Qwen3-0.6B Loc08 Flat 4-Logit CE | 123 | epoch_3.0 | 0.6557 | **0.6562** | 0.3415 | 0.6688 | 0.7052 | 0.5998 | 0.6421 | `student-qwen3-0.6b-v3.9-beststudent-r127-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-30-seed123` |
+
+Flat CE (Run126/127, seed 42/123) đạt Val **0.6533 ± 0.0033**, Test **0.6548 ± 0.0020** (mean ± sample SD, n=2). Main cùng hai seed (Run74/75) đạt Test 0.6626 ± 0.0060. Main cao hơn Flat CE lần lượt 1.35 và 0.22 điểm phần trăm, trung bình **0.79**. Wave24 có 2/5 run.
+
+### Tải 25/12/2026 — Wave23 Run123/124, hoàn tất seed 999
+
+Hai run hoàn tất với seed 999 trên Qwen3-0.6B, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. R123 dùng loss phân cấp pw0.9/p_w0.5, R124 dùng Vocab CE.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run123: Qwen3-0.6B Main Loc08 | 999 | epoch_3.0 | 0.6678 | **0.6656** | 0.3561 | 0.6664 | 0.6955 | 0.6091 | 0.6709 | `student-qwen3-0.6b-v3.9-beststudent-r123-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-25-seed999` |
+| Run124: Qwen3-0.6B Loc08 Vocab CE | 999 | epoch_3.0 | 0.6512 | **0.6476** | 0.3415 | 0.6557 | 0.7014 | 0.6061 | 0.6259 | `student-qwen3-0.6b-v3.9-beststudent-r124-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-25-seed999` |
+
+Trung bình ± độ lệch chuẩn mẫu trên 5 seed 42/123/2026/7/999.
+
+| Cấu hình | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) | Main cao hơn |
+|---|---|---:|---:|---:|---:|
+| Main Loc08 | 74/75/76/112/123 | 0.6602 ± 0.0074 | 0.6636 ± 0.0034 | — | — |
+| Loc08 Vocab CE | 77/78/79/113/124 | 0.6591 ± 0.0103 | 0.6480 ± 0.0119 | +1.56 | 4/5 |
+| Gold-Only Clean | 59/60/61/114/125 | 0.6587 ± 0.0086 | 0.6625 ± 0.0104 | +0.11 | 3/5 |
+
+Wave23 hoàn tất 11/11 run. Cả 11 cấu hình đã đủ 5 seed. Xem mục 54 về khác biệt runtime giữa các seed Gold-Only.
+
+### Tải 25/12/2026 — Wave23 Run125, seed 999
+
+Run125 hoàn tất với seed 999, Qwen3-0.6B Gold-Only Clean K0/λ_loc0, pw0.9/p_w0.5, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run125: Qwen3-0.6B Gold-Only Clean | 999 | epoch_3.0 | 0.6541 | **0.6709** | 0.3732 | 0.6536 | 0.6989 | 0.6226 | 0.6854 | `student-qwen3-0.6b-v3.9-beststudent-r125-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-25-seed999` |
+
+Epoch 2 và 3 nằm trong khoảng 0.001 của Val F1 cao nhất. Chọn epoch 3 theo Val Pair Exact cao hơn. Gold-Only Qwen3-0.6B (Run59/60/61/114/125, seed42/123/2026/7/999) đạt Val **0.6587 ± 0.0086**, Test **0.6625 ± 0.0104** (mean ± sample SD, n=5). Run114/125 dùng runtime mới, Teacher không được nạp. Run59–61 có Teacher nhưng K0, xem mục 48.
+
+### Tải 24/12/2026 — Wave23 Run122, seed 999
+
+Run122 hoàn tất với seed 999, Llama-3.2-1B K0/λ_loc0, pw0.9/p_w0.5, Gold-Only Clean, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run122: Llama-3.2-1B Gold-Only Clean | 999 | epoch_3.0 | 0.6707 | **0.6693** | 0.3537 | 0.6908 | 0.7158 | 0.5984 | 0.6603 | `student-llama32-1b-v3.9-beststudent-r122-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-24-seed999` |
+
+Trung bình ± độ lệch chuẩn mẫu trên 5 seed 42/123/2026/7/999.
+
+| Cấu hình | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) | Main cao hơn |
+|---|---|---:|---:|---:|---:|
+| Llama-3.2-1B Main | 83/84/85/108/119 | 0.6769 ± 0.0066 | 0.6746 ± 0.0095 | — | — |
+| Llama-3.2-1B Vocab CE | 92/93/94/109/120 | 0.6728 ± 0.0082 | 0.6670 ± 0.0106 | +0.76 | 3/5 |
+| Llama-3.2-1B Flat 4-Logit CE | 98/99/100/110/121 | 0.6680 ± 0.0080 | 0.6633 ± 0.0084 | +1.12 | 5/5 |
+| Llama-3.2-1B Gold-Only Clean | 95/96/97/111/122 | 0.6704 ± 0.0114 | 0.6631 ± 0.0058 | +1.15 | 5/5 |
+
+Llama-3.2-1B đã đủ 5 seed cho cả bốn cấu hình.
+
+### Tải 24/12/2026 — Wave23 Run121, seed 999
+
+Run121 hoàn tất với seed 999, Llama-3.2-1B Loc08 K1660/λ_loc0.8, Flat 4-Logit CE, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run121: Llama-3.2-1B Loc08 Flat 4-Logit CE | 999 | epoch_3.0 | 0.6633 | **0.6716** | 0.3634 | 0.6511 | 0.7324 | 0.6132 | 0.6774 | `student-llama32-1b-v3.9-beststudent-r121-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999` |
+
+Trung bình ± độ lệch chuẩn mẫu trên 5 seed 42/123/2026/7/999.
+
+| Cấu hình | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) | Main cao hơn |
+|---|---|---:|---:|---:|---:|
+| Llama-3.2-1B Main | 83/84/85/108/119 | 0.6769 ± 0.0066 | 0.6746 ± 0.0095 | — | — |
+| Llama-3.2-1B Flat 4-Logit CE | 98/99/100/110/121 | 0.6680 ± 0.0080 | 0.6633 ± 0.0084 | +1.12 | 5/5 |
+
+Llama-3.2-1B đã đủ 5 seed cho Main và Flat 4-Logit CE.
+
+### Tải 24/12/2026 — Wave23 Run120, seed 999
+
+Run120 hoàn tất với seed 999, Llama-3.2-1B Loc08 K1660/λ_loc0.8, Vocab CE, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run120: Llama-3.2-1B Loc08 Vocab CE | 999 | epoch_3.0 | 0.6615 | **0.6563** | 0.3317 | 0.6277 | 0.7272 | 0.6144 | 0.6532 | `student-llama32-1b-v3.9-beststudent-r120-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999` |
+
+Trung bình ± độ lệch chuẩn mẫu trên 5 seed 42/123/2026/7/999.
+
+| Cấu hình | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) | Main cao hơn |
+|---|---|---:|---:|---:|---:|
+| Llama-3.2-1B Main | 83/84/85/108/119 | 0.6769 ± 0.0066 | 0.6746 ± 0.0095 | — | — |
+| Llama-3.2-1B Vocab CE | 92/93/94/109/120 | 0.6728 ± 0.0082 | 0.6670 ± 0.0106 | +0.76 | 3/5 |
+
+Llama-3.2-1B đã đủ 5 seed cho Main và Vocab CE.
+
+### Tải 24/12/2026 — Wave23 Run116/117, seed 999
+
+Hai run hoàn tất với seed 999, Qwen3-1.7B Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. R116 dùng Vocab CE, R117 dùng Flat 4-Logit CE. Hai loss này không dùng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run116: Qwen3-1.7B Loc08 Vocab CE | 999 | epoch_2.0 | 0.6812 | **0.6672** | 0.3293 | 0.6711 | 0.7144 | 0.5744 | 0.6766 | `student-qwen3-1.7b-v3.9-beststudent-r116-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999` |
+| Run117: Qwen3-1.7B Loc08 Flat 4-Logit CE | 999 | epoch_2.0 | 0.6910 | **0.6910** | 0.3488 | 0.7159 | 0.7505 | 0.6127 | 0.6722 | `student-qwen3-1.7b-v3.9-beststudent-r117-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999` |
+
+Trung bình ± độ lệch chuẩn mẫu trên 5 seed 42/123/2026/7/999.
+
+| Cấu hình | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) | Main cao hơn |
+|---|---|---:|---:|---:|---:|
+| Qwen3-1.7B Main | 65/66/67/104/115 | 0.6949 ± 0.0184 | 0.6957 ± 0.0072 | — | — |
+| Qwen3-1.7B Gold-Only | 89/90/91/107/118 | 0.6923 ± 0.0114 | 0.6891 ± 0.0154 | +0.66 | 4/5 |
+| Qwen3-1.7B Vocab CE | 80/81/82/105/116 | 0.6821 ± 0.0070 | 0.6796 ± 0.0106 | +1.61 | 5/5 |
+| Qwen3-1.7B Flat 4-Logit CE | 86/87/88/106/117 | 0.6844 ± 0.0067 | 0.6879 ± 0.0101 | +0.79 | 4/5 |
+
+Qwen3-1.7B đã đủ 5 seed cho cả bốn cấu hình. Run116 khớp runtime Run105, khác hash clean_runtime của Run80–82 ở nhánh fallback prompt dành cho model ngoài Qwen (xem mục 44).
+
+### Tải 24/12/2026 — Wave23 Run118/119, seed 999
+
+Hai run hoàn tất với seed 999, loss phân cấp pw0.9/p_w0.5, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3 epoch LR2e-4. R118 Gold-Only K0/λ_loc0, R119 Loc08 K1660/λ_loc0.8.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run118: Qwen3-1.7B Gold-Only Clean | 999 | epoch_2.0 | 0.6928 | **0.6788** | 0.3415 | 0.6984 | 0.7033 | 0.5640 | 0.7030 | `student-qwen3-1.7b-v3.9-beststudent-r118-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-24-seed999` |
+| Run119: Llama-3.2-1B Loc08 Main | 999 | epoch_3.0 | 0.6855 | **0.6813** | 0.3780 | 0.6721 | 0.7314 | 0.6379 | 0.6772 | `student-llama32-1b-v3.9-beststudent-r119-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999` |
+
+Trung bình ± độ lệch chuẩn mẫu trên 5 seed 42/123/2026/7/999.
+
+| Cấu hình | Runs | Val Macro-F1 | Test Macro-F1 |
+|---|---|---:|---:|
+| Qwen3-1.7B Main | 65/66/67/104/115 | 0.6949 ± 0.0184 | 0.6957 ± 0.0072 |
+| Qwen3-1.7B Gold-Only | 89/90/91/107/118 | 0.6923 ± 0.0114 | 0.6891 ± 0.0154 |
+| Llama-3.2-1B Main | 83/84/85/108/119 | 0.6769 ± 0.0066 | 0.6746 ± 0.0095 |
+
+Qwen3-1.7B Main hơn Gold-Only trung bình 0.66 điểm phần trăm Test F1, cao hơn ở 4/5 seed. Riêng seed 999, Main hơn 1.25 điểm.
+
+### Tải 24/12/2026 — Run114/115, hoàn tất Wave22 và mở Wave23
+
+Hai run COMPLETE. R114 Qwen3-0.6B Gold-Only Clean seed7 (K0/λ_loc0), R115 Qwen3-1.7B Loc08 Main seed999 (K1660/λ_loc0.8). Cả hai semantic one-token, loss phân cấp pw0.9/p_w0.5, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, 3ep LR2e-4.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run114: Qwen3-0.6B Gold-Only Clean | 7 | epoch_3.0 | 0.6703 | **0.6592** | 0.3561 | 0.6542 | 0.6959 | 0.6190 | 0.6558 | `student-qwen3-0.6b-v3.9-beststudent-r114-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-24-seed7` |
+| Run115: Qwen3-1.7B Loc08 Main | 999 | epoch_2.0 | 0.7137 | **0.6913** | 0.3561 | 0.7102 | 0.7111 | 0.6160 | 0.7009 | `student-qwen3-1.7b-v3.9-beststudent-r115-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed999` |
+
+Qwen3-0.6B đủ bốn seed42/123/2026/7 (mean ± sample SD).
+
+| Recipe | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) |
+|---|---|---:|---:|---:|
+| Main Loc08 | 74/75/76/112 | 0.6583 ± 0.0070 | 0.6630 ± 0.0037 | +0.00 |
+| Loc08 Vocab CE | 77/78/79/113 | 0.6611 ± 0.0108 | 0.6481 ± 0.0138 | +1.50 |
+| Gold-Only Clean | 59/60/61/114 | 0.6598 ± 0.0095 | 0.6604 ± 0.0107 | +0.27 |
+
+Qwen3-1.7B Main (Run65/66/67/104/115, seed42/123/2026/7/999): Val **0.6949 ± 0.0184**, Test **0.6957 ± 0.0072** (n=5). Đối chiếu Gold-Only đủ năm seed ở mục Run118/119. Wave22 hoàn tất 11/11.
+
+R114 khác clean_runtime và teacher_sha256 so với Run59–61: runtime mới hỗ trợ localization nhưng λ_loc0, K0, no loc head; Teacher không được nạp, các run cũ có Teacher nhưng K0. Diff notebook cho thấy nhánh không có loc head giữ optimizer/LM forward; encoded/swapped hashes cùng objective, train, Gold hashes khớp. Ghi rõ khác biệt provenance khi gộp bốn seed.
+
+### Tải 24/12/2026 — Wave22 Run110/111, đủ bốn seed Llama-3.2-1B
+
+Hai run COMPLETE, Llama-3.2-1B-Instruct seed7, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. R110 Loc08 K1660/λ_loc0.8 và Flat 4-Logit CE; R111 Gold-Only Clean K0/λ_loc0, loss phân cấp pw0.9/p_w0.5.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run110: Llama-3.2-1B Loc08 Flat 4-Logit CE | 7 | epoch_3.0 | 0.6681 | **0.6569** | 0.3488 | 0.6278 | 0.7488 | 0.6172 | 0.6399 | `student-llama32-1b-v3.9-beststudent-r110-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed7` |
+| Run111: Llama-3.2-1B Gold-Only Clean | 7 | epoch_3.0 | 0.6694 | **0.6612** | 0.3463 | 0.6300 | 0.7103 | 0.6202 | 0.6732 | `student-llama32-1b-v3.9-beststudent-r111-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-24-seed7` |
+
+Llama-3.2-1B đủ bốn seed42/123/2026/7 cho Main và ba ablations (mean ± sample SD).
+
+| Recipe | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) |
+|---|---|---:|---:|---:|
+| Main Loc08 | 83/84/85/108 | 0.6747 ± 0.0052 | 0.6729 ± 0.0100 | +0.00 |
+| Loc08 Vocab CE | 92/93/94/109 | 0.6756 ± 0.0060 | 0.6697 ± 0.0101 | +0.32 |
+| Loc08 Flat 4-Logit CE | 98/99/100/110 | 0.6691 ± 0.0088 | 0.6613 ± 0.0081 | +1.16 |
+| Gold-Only Clean | 95/96/97/111 | 0.6704 ± 0.0132 | 0.6615 ± 0.0054 | +1.14 |
+
+Main có mean Test F1 cao nhất và hơn cả Flat CE/Gold-Only trên bốn seed. Chênh lệch so Vocab CE có dấu khác nhau giữa seed. Chưa kết luận ý nghĩa thống kê từ mean/SD.
+
+### Tải 24/12/2026 — Wave22 Run112/113, Qwen3-0.6B seed7
+
+Hai run COMPLETE, Qwen3-0.6B seed7, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. R112 loss phân cấp pw0.9/p_w0.5; R113 Vocab CE.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run112: Qwen3-0.6B Loc08 Main | 7 | epoch_3.0 | 0.6620 | **0.6619** | 0.3220 | 0.6502 | 0.7359 | 0.6188 | 0.6436 | `student-qwen3-0.6b-v3.9-beststudent-r112-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed7` |
+| Run113: Qwen3-0.6B Loc08 Vocab CE | 7 | epoch_3.0 | 0.6458 | **0.6318** | 0.3146 | 0.6415 | 0.7049 | 0.5339 | 0.6206 | `student-qwen3-0.6b-v3.9-beststudent-r113-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-24-seed7` |
+
+Qwen3-0.6B đủ bốn seed42/123/2026/7 cho Main và Vocab CE (mean ± sample SD).
+
+| Recipe | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) |
+|---|---|---:|---:|---:|
+| Main Loc08 | 74/75/76/112 | 0.6583 ± 0.0070 | 0.6630 ± 0.0037 | +0.00 |
+| Loc08 Vocab CE | 77/78/79/113 | 0.6611 ± 0.0108 | 0.6481 ± 0.0138 | +1.50 |
+
+Seed7 Main − Vocab CE Test +3.02 điểm %, Val +1.61 điểm %. Run114 đã có; xem bảng bốn seed Qwen3-0.6B ở đợt mới.
+
+### Tải 23/12/2026 — Wave22 Run108/109, Llama seed7
+
+Hai run COMPLETE, Llama-3.2-1B-Instruct seed7, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. R108 loss phân cấp pw0.9/p_w0.5; R109 Vocab CE.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run108: Llama-3.2-1B Loc08 Main | 7 | epoch_3.0 | 0.6698 | **0.6710** | 0.3561 | 0.6523 | 0.7210 | 0.5932 | 0.6905 | `student-llama32-1b-v3.9-beststudent-r108-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed7` |
+| Run109: Llama-3.2-1B Loc08 Vocab CE | 7 | epoch_2.0 | 0.6766 | **0.6604** | 0.3561 | 0.6591 | 0.7231 | 0.5956 | 0.6462 | `student-llama32-1b-v3.9-beststudent-r109-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed7` |
+
+Llama-3.2-1B đủ bốn seed42/123/2026/7 cho Main và Vocab CE (mean ± sample SD).
+
+| Recipe | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) |
+|---|---|---:|---:|---:|
+| Main Loc08 | 83/84/85/108 | 0.6747 ± 0.0052 | 0.6729 ± 0.0100 | +0.00 |
+| Loc08 Vocab CE | 92/93/94/109 | 0.6756 ± 0.0060 | 0.6697 ± 0.0101 | +0.32 |
+
+Seed7 Main − Vocab CE Test +1.06 điểm %, Val -0.67 điểm %. Run110/111 đã có, xem bảng đủ bốn seed Llama ở đợt mới.
+
+### Tải 23/12/2026 — Wave22 Run104/105, đủ bốn seed Qwen3-1.7B
+
+Hai run COMPLETE, Qwen3-1.7B seed7, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. R104 loss phân cấp pw0.9/p_w0.5; R105 Vocab CE.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run104: Qwen3-1.7B Loc08 Main | 7 | epoch_3.0 | 0.6782 | **0.6977** | 0.3707 | 0.7029 | 0.7344 | 0.6380 | 0.6989 | `student-qwen3-1.7b-v3.9-beststudent-r104-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed7` |
+| Run105: Qwen3-1.7B Loc08 Vocab CE | 7 | epoch_3.0 | 0.6838 | **0.6903** | 0.3390 | 0.6943 | 0.7318 | 0.6100 | 0.7000 | `student-qwen3-1.7b-v3.9-beststudent-r105-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed7` |
+
+Qwen3-1.7B đủ bốn seed42/123/2026/7 cho Main và 3 ablations (mean ± sample SD).
+
+| Recipe | Runs | Val Macro-F1 | Test Macro-F1 | Δ Test Main − Ablation (điểm %) |
+|---|---|---:|---:|---:|
+| Main Loc08 | 65/66/67/104 | 0.6903 ± 0.0175 | 0.6968 ± 0.0078 | +0.00 |
+| Loc08 Vocab CE | 80/81/82/105 | 0.6824 ± 0.0081 | 0.6827 ± 0.0093 | +1.41 |
+| Loc08 Flat 4-Logit CE | 86/87/88/106 | 0.6827 ± 0.0064 | 0.6871 ± 0.0115 | +0.97 |
+| Gold-Only Clean | 89/90/91/107 | 0.6922 ± 0.0132 | 0.6917 ± 0.0165 | +0.51 |
+
+Seed7 Main đạt Test 0.6977; Gold-Only 0.7113 (+1.36 điểm so Main), Vocab CE 0.6903 và Flat CE 0.6802. Không suy diễn ý nghĩa thống kê từ mean/SD. R105 khác clean_runtime hash so với R80–82; diff notebook local chỉ bỏ nhánh prompt fallback dành cho non-Qwen, đường Qwen giữ nguyên; encoded/data hashes khớp.
+
+### Tải 23/12/2026 — Wave22 Run106/107 (seed7)
+
+Hai run COMPLETE, Qwen3-1.7B seed7, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. R106 dùng Loc08 K1660/λ_loc0.8 và Flat 4-Logit CE; R107 dùng Gold-Only Clean K0/λ_loc0, loss phân cấp pw0.9/p_w0.5.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run106: Qwen3-1.7B Loc08 Flat 4-Logit CE | 7 | epoch_3.0 | 0.6756 | **0.6802** | 0.3463 | 0.7208 | 0.7022 | 0.5949 | 0.6773 | `student-qwen3-1.7b-v3.9-beststudent-r106-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed7` |
+| Run107: Qwen3-1.7B Gold-Only Clean | 7 | epoch_3.0 | 0.6978 | **0.7113** | 0.3805 | 0.7296 | 0.7387 | 0.6575 | 0.7056 | `student-qwen3-1.7b-v3.9-beststudent-r107-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-23-seed7` |
+
+- Loc08 Flat 4-Logit CE (Run86/87/88/106, seed42/123/2026/7): Val **0.6827 ± 0.0064**, Test **0.6871 ± 0.0115** (n=4, mean ± sample SD).
+- Gold-Only Clean (Run89/90/91/107, seed42/123/2026/7): Val **0.6922 ± 0.0132**, Test **0.6917 ± 0.0165** (n=4, mean ± sample SD).
+
+Main seed7 đã có (Run104); xem bảng bốn seed ở đợt Wave22 Run104/105.
+
+### Tải 23/12/2026 — Wave21 Run98/99, đủ ba seed Llama Flat CE và 6/6 Wave21
+
+Hai run COMPLETE, Llama-3.2-1B-Instruct revision `5a8abab4a5d6f164389b1079fb721cfab8d7126c`, Loc08 K1660/λ_loc0.8, decision loss `4logit_flat`, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. pw/p_w không tham gia CE.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run98: Llama-3.2-1B Loc08 Flat 4-Logit CE | 42 | epoch_3.0 | 0.6748 | **0.6676** | 0.3341 | 0.6543 | 0.7096 | 0.6155 | 0.6771 | `student-llama32-1b-v3.9-beststudent-r98-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed42` |
+| Run99: Llama-3.2-1B Loc08 Flat 4-Logit CE | 123 | epoch_3.0 | 0.6571 | **0.6686** | 0.3390 | 0.6632 | 0.7269 | 0.6042 | 0.6651 | `student-llama32-1b-v3.9-beststudent-r99-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed123` |
+
+Llama-3.2-1B Loc08 Flat 4-Logit CE (Run98/99/100, seed42/123/2026): Val **0.6695 ± 0.0107**, Test **0.6627 ± 0.0092**, Exact 0.3358 ± 0.0028, original-only Test Macro F1 0.6618 ± 0.0066 (mean ± sample SD). Main Run83/84/85: Val 0.6764 ± 0.0050, Test 0.6735 ± 0.0122. Main − Flat: Val +0.69, Test +1.08 điểm %. Main cao hơn cả ba seed Test (+0.08, +1.89, +1.27 điểm %). Vocab CE Run92–94 Test 0.6728 ± 0.0098, Flat − Vocab CE -1.00 điểm %. Wave21 đủ 6/6 runs.
+
+### Tải 23/12/2026 — Wave21 Run102/103, đủ ba seed Loc08 pw1.0
+
+Hai run COMPLETE, Qwen3-1.7B revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, Loc08 K1660/λ_loc0.8, loss phân cấp pw1.0/p_w0.5, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run102: Qwen3-1.7B Loc08 pw1.0/p_w0.5 | 123 | epoch_3.0 | 0.6868 | **0.6847** | 0.3415 | 0.7321 | 0.7382 | 0.5666 | 0.6724 | `student-qwen3-1.7b-v3.9-beststudent-r102-sem1tok-loc08-noformatnoswap-pw10-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed123` |
+| Run103: Qwen3-1.7B Loc08 pw1.0/p_w0.5 | 2026 | epoch_2.0 | 0.7022 | **0.6844** | 0.3488 | 0.7041 | 0.7412 | 0.5822 | 0.6808 | `student-qwen3-1.7b-v3.9-beststudent-r103-sem1tok-loc08-noformatnoswap-pw10-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed2026` |
+
+Qwen3-1.7B Loc08 pw1.0 (Run101/102/103, seed42/123/2026): Val **0.6907 ± 0.0101**, Test **0.6874 ± 0.0051**, Exact 0.3463 ± 0.0042, original-only Test Macro F1 0.6956 ± 0.0080 (mean ± sample SD). Đối chứng pw0.9 Run65/66/67: Val 0.6943 ± 0.0191, Test 0.6965 ± 0.0095. Chênh lệch pw0.9 − pw1.0: Val +0.36, Test +0.91 điểm %. pw0.9 cao hơn trên cả ba seed Test (+1.17, +0.15, +1.41 điểm %). Cùng họ proposed method, đây là phân tích độ nhạy presence weight.
+
+### Tải 23/12/2026 — Wave21 Run100/101
+
+Hai run COMPLETE, Loc08 K1660/λ_loc0.8, LDW3/EW0/FTW0, TrainSwap OFF, Sym-TTA ON, semantic one-token, 3ep LR2e-4. R100 dùng `4logit_flat` trên Llama, pw/p_w không được dùng trong CE. R101 giữ loss phân cấp trên Qwen3-1.7B với pw=1.0, p_w=0.5, cùng họ proposed method.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run100: Llama-3.2-1B Loc08 Flat 4-Logit CE | 2026 | epoch_3.0 | 0.6765 | **0.6521** | 0.3341 | 0.6380 | 0.7152 | 0.5998 | 0.6470 | `student-llama32-1b-v3.9-beststudent-r100-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed2026` |
+| Run101: Qwen3-1.7B Loc08 pw1.0/p_w0.5 | 42 | epoch_2.0 | 0.6831 | **0.6933** | 0.3488 | 0.7156 | 0.7115 | 0.6123 | 0.7038 | `student-qwen3-1.7b-v3.9-beststudent-r101-sem1tok-loc08-noformatnoswap-pw10-p05-3ep-lr2e4-gpt0611-semantic-2026-12-23-seed42` |
+
+R100 so với Main R85 cùng seed, Δ Val +0.04, Δ Test -1.27 điểm %. R101 so với Main R65 cùng seed, Δ Val +0.64, Δ Test -1.17 điểm %. Mỗi nhóm hiện có một seed.
+
+### Tải 20/12/2026 — Wave20 Run96/97, đủ ba seed Llama Gold-Only Clean và đủ 6/6 Wave20
+
+Cả hai COMPLETE, `unsloth/Llama-3.2-1B-Instruct` revision `5a8abab4a5d6f164389b1079fb721cfab8d7126c`, Gold-Only Clean `4logit`, pw0.9/p_w0.5, K0/λ_loc0, EW0/FTW0, LDW3, NoSwap/Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run96: Llama-3.2-1B Gold-Only Clean | 123 | epoch_3.0 | 0.6583 | **0.6665** | 0.3561 | 0.6406 | 0.6939 | 0.6212 | 0.6868 | `student-llama32-1b-v3.9-beststudent-r96-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-20-seed123` |
+| Run97: Llama-3.2-1B Gold-Only Clean | 2026 | epoch_2.0 | 0.6648 | **0.6541** | 0.3317 | 0.6581 | 0.7330 | 0.6293 | 0.6126 | `student-llama32-1b-v3.9-beststudent-r97-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-20-seed2026` |
+
+Llama-3.2-1B Gold-Only Clean (Run95/96/97, seed42/123/2026): Val **0.6707 ± 0.0161**, Test **0.6616 ± 0.0066**, Exact **0.3472 ± 0.0134**, original-only Test Macro F1 0.6653 ± 0.0058 (mean ± sample SD). Main Run83/84/85: Val 0.6764 ± 0.0050, Test 0.6735 ± 0.0122. Chênh lệch trung bình Main − Gold-Only: Val +0.57, Test +1.19 điểm %. Main hơn Gold-Only trên cả ba seed Test (+0.42, +2.09, +1.07 điểm %). Wave20 đủ 6/6 runs.
+
+### Tải 20/12/2026 — Wave20 Run92/93, đủ ba seed Llama-3.2-1B Vocab CE
+
+Cả hai COMPLETE, `unsloth/Llama-3.2-1B-Instruct` revision `5a8abab4a5d6f164389b1079fb721cfab8d7126c`, `vocab_ce`, K1660/λ_loc0.8, EW0/FTW0, LDW3, NoSwap/Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing. Vocab CE tính tại bốn vị trí nhãn, không dùng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run92: Llama-3.2-1B Loc08 Vocab CE | 42 | epoch_3.0 | 0.6681 | **0.6837** | 0.3659 | 0.6442 | 0.7639 | 0.6406 | 0.6836 | `student-llama32-1b-v3.9-beststudent-r92-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-20-seed42` |
+| Run93: Llama-3.2-1B Loc08 Vocab CE | 123 | epoch_3.0 | 0.6752 | **0.6696** | 0.3634 | 0.6540 | 0.7122 | 0.6096 | 0.6793 | `student-llama32-1b-v3.9-beststudent-r93-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-20-seed123` |
+
+Llama-3.2-1B Loc08 Vocab CE (Run92/93/94, seed42/123/2026): Val **0.6753 ± 0.0073**, Test **0.6728 ± 0.0098**, Exact **0.3561 ± 0.0148**, original-only Test Macro F1 0.6688 ± 0.0085 (mean ± sample SD). Main Run83/84/85: Val 0.6764 ± 0.0050, Test 0.6735 ± 0.0122. Chênh lệch trung bình Main − Vocab CE: Val +0.11, Test +0.08 điểm %. Chênh lệch Test từng seed có dấu khác nhau, chưa có cơ sở kết luận lợi ích ổn định của loss phân cấp trên Llama.
+
+### Tải 20/12/2026 — Wave20 Run94/95, ablation matched Llama-3.2-1B
+
+Cả hai COMPLETE, `unsloth/Llama-3.2-1B-Instruct` revision `5a8abab4a5d6f164389b1079fb721cfab8d7126c`, semantic one-token First/Second/Same/Missing, LDW3/EW0/FTW0, TrainSwap OFF / Sym-TTA ON, 3ep LR2e-4. R94 dùng `vocab_ce`, K1660/λ_loc0.8; R95 dùng loss phân cấp pw0.9/p_w0.5, K0/λ_loc0, không đọc Teacher.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run94: Llama-3.2-1B Loc08 Vocab CE | 2026 | epoch_3.0 | 0.6826 | **0.6650** | 0.3390 | 0.6485 | 0.7502 | 0.6017 | 0.6551 | `student-llama32-1b-v3.9-beststudent-r94-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-20-seed2026` |
+| Run95: Llama-3.2-1B Gold-Only Clean | 42 | epoch_3.0 | 0.6889 | **0.6641** | 0.3537 | 0.6407 | 0.7419 | 0.6100 | 0.6587 | `student-llama32-1b-v3.9-beststudent-r95-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-20-seed42` |
+
+R94 so Main R85 cùng seed, Δ Test +0.02 và Δ Val +0.65 điểm %. R95 so Main R83 cùng seed, Δ Test -0.42 và Δ Val +0.74 điểm %. Tại thời điểm tải R94/95, mỗi ablation có một seed. R92/93 và R96/97 đã hoàn tất cả hai nhóm ở các mục trên.
+
+### Tải 20/12/2026 — Wave19 Run86/87, đủ ba seed Flat 4-Logit CE và đủ 6/6 Wave19
+
+Cả hai COMPLETE, Qwen3-1.7B revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, `4logit_flat`, K1660/λ_loc0.8, EW0/FTW0, LDW3, NoSwap/Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing. CE tính trên bốn logits nhãn và không sử dụng pw/p_w.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run86: Qwen3-1.7B Loc08 Flat 4-Logit CE | 42 | epoch_3.0 | 0.6789 | **0.6917** | 0.3488 | 0.7228 | 0.7442 | 0.6220 | 0.6685 | `student-qwen3-1.7b-v3.9-beststudent-r86-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-20-seed42` |
+| Run87: Qwen3-1.7B Loc08 Flat 4-Logit CE | 123 | epoch_2.0 | 0.6886 | **0.6754** | 0.3293 | 0.6766 | 0.7301 | 0.5857 | 0.6758 | `student-qwen3-1.7b-v3.9-beststudent-r87-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-20-seed123` |
+
+Flat 4-Logit CE 1.7B (Run86/87/88, đủ seed42/123/2026): Val **0.6851 ± 0.0054**, Test **0.6894 ± 0.0130**, Exact **0.3488 ± 0.0195**, original-only Test Macro-F1 0.6875 ± 0.0042 (mean ± sample SD). Main Loc08 Run65/66/67: Val 0.6943 ± 0.0191, Test 0.6965 ± 0.0095. Chênh lệch trung bình Main − Flat: Val +0.92, Test +0.72 điểm %. Vocab CE Run80/81/82: Test 0.6802 ± 0.0095, Flat − Vocab CE +0.92 điểm %. Chênh lệch theo seed có dấu khác nhau khi so Main với Flat, chưa kết luận ý nghĩa thống kê.
+
+### Tải 20/12/2026 — Wave19 Run90/91, đủ ba seed Gold-Only Clean Qwen3-1.7B
+
+Cả hai COMPLETE, Qwen3-1.7B revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, Gold-Only Clean loss phân cấp `4logit`, pw0.9/p_w0.5, K0/λ_loc0, EW0/FTW0, LDW3, NoSwap/Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run90: Qwen3-1.7B Gold-Only Clean | 123 | epoch_3.0 | 0.7024 | **0.6726** | 0.3366 | 0.7288 | 0.6856 | 0.5794 | 0.6681 | `student-qwen3-1.7b-v3.9-beststudent-r90-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-20-seed123` |
+| Run91: Qwen3-1.7B Gold-Only Clean | 2026 | epoch_3.0 | 0.6957 | **0.6970** | 0.3537 | 0.7010 | 0.7324 | 0.6150 | 0.7089 | `student-qwen3-1.7b-v3.9-beststudent-r91-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-20-seed2026` |
+
+Gold-Only Clean 1.7B (Run89/90/91, đủ seed42/123/2026): Val **0.6903 ± 0.0155**, Test **0.6852 ± 0.0122**, Exact **0.3398 ± 0.0125**, original-only Test Macro F1 0.6822 ± 0.0056 (mean ± sample SD). Main Loc08 Run65/66/67: Val 0.6943 ± 0.0191, Test 0.6965 ± 0.0095. Chênh lệch trung bình Main − Gold-Only: Val +0.39, Test +1.14 điểm %. Main hơn Gold-Only trên cả ba seed Test (+1.91, +1.36, +0.15 điểm %).
+
+### Tải 20/12/2026 — Wave19 Run88/89, ablation matched Qwen3-1.7B
+
+Cả hai COMPLETE, Qwen3-1.7B revision `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, semantic one-token First/Second/Same/Missing, LDW3/EW0/FTW0, TrainSwap OFF / Sym-TTA ON, 3ep LR2e-4. R88 dùng `4logit_flat` với K1660, λ_loc0.8; pw/p_w không tham gia CE. R89 dùng loss phân cấp pw0.9/p_w0.5, K0, λ_loc0, không đọc Teacher.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run88: Qwen3-1.7B Loc08 Flat 4-Logit CE | 2026 | epoch_3.0 | 0.6877 | **0.7010** | 0.3683 | 0.7164 | 0.7056 | 0.6212 | 0.7243 | `student-qwen3-1.7b-v3.9-beststudent-r88-sem1tok-loc08flat4ce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-20-seed2026` |
+| Run89: Qwen3-1.7B Gold-Only Clean | 42 | epoch_3.0 | 0.6729 | **0.6859** | 0.3293 | 0.7154 | 0.7189 | 0.6050 | 0.6823 | `student-qwen3-1.7b-v3.9-beststudent-r89-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-20-seed42` |
+
+R88 hơn Main R67 cùng seed 0.25 điểm Test F1 (Δ Val -2.69 điểm %); R89 thấp hơn Main R65 cùng seed 1.91 điểm Test F1 (Δ Val -0.38 điểm %). Tại thời điểm tải R88/89, mỗi ablation có một seed. R86/87 và R90/91 đã hoàn tất cả hai nhóm ở các mục trên.
+
+### Tải18/12/2026 — Wave18 Run80/81, đủ ba seed Qwen3-1.7B Loc08 Vocab CE
+
+Cả hai COMPLETE, K1660, λ_loc0.8, LDW3/EW0/FTW0, full-vocabulary decision CE, NoSwap / Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing. pw0.9/p_w0.5 còn trong settings nhưng không dùng trong nhánh Vocab CE.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run80: Qwen3-1.7B Loc08 Vocab CE | 42 | epoch_2.0 | 0.6777 | **0.6837** | 0.3439 | 0.6954 | 0.7186 | 0.6299 | 0.6787 | `student-qwen3-1.7b-v3.9-beststudent-r80-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42` |
+| Run81: Qwen3-1.7B Loc08 Vocab CE | 123 | epoch_2.0 | 0.6749 | **0.6694** | 0.3415 | 0.7088 | 0.7015 | 0.5760 | 0.6626 | `student-qwen3-1.7b-v3.9-beststudent-r81-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123` |
+
+Qwen3-1.7B Loc08 Vocab CE đủ ba seed42/123/2026 (Run80/81/82): Val **0.6819 ± 0.0098**, Test **0.6802 ± 0.0095**, Exact **0.3407 ± 0.0037** (mean ± sample SD, n=3). Không chọn hyperparams bằng Test.
+
+
+### Tải18/12/2026 — Wave18 Run83/84, đủ ba seed Llama-3.2-1B Loc08
+
+Cả hai COMPLETE, K1660, λ_loc0.8, LDW3/EW0/FTW0, pw0.9/p_w0.5 Two-Stage Four-Logit, NoSwap / Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run83: Llama-3.2-1B Loc08 | 42 | epoch_3.0 | 0.6815 | **0.6684** | 0.3537 | 0.6615 | 0.7089 | 0.5961 | 0.6806 | `student-llama32-1b-v3.9-beststudent-r83-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42` |
+| Run84: Llama-3.2-1B Loc08 | 123 | epoch_3.0 | 0.6716 | **0.6875** | 0.3610 | 0.6719 | 0.7535 | 0.6339 | 0.6807 | `student-llama32-1b-v3.9-beststudent-r84-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123` |
+
+Llama-3.2-1B Loc08 đủ ba seed42/123/2026 (Run83/84/85): Val **0.6764 ± 0.0050**, Test **0.6735 ± 0.0122**, Exact **0.3561 ± 0.0042** (mean ± sample SD, n=3). Không chọn hyperparams bằng Test.
+
+
+### Tải18/12/2026 — Wave18 Run82/85, seed2026
+
+Cả hai `COMPLETE`, K1660, λ_loc0.8, LDW3/EW0/FTW0, NoSwap / Sym-TTA ON, 3ep LR2e-4, semantic First/Second/Same/Missing. Run82 dùng full-vocabulary decision CE (pw/p_w không dùng trong nhánh này); Run85 dùng Two-Stage pw0.9/p_w0.5. Không gộp hai model/objective làm seed replicates.
+
+| Run | Seed | Best epoch | Val Macro-F1 | Test Macro-F1 | Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Run82: Qwen3-1.7B Loc08 Vocab CE | 2026 | epoch_2.0 | 0.6931 | **0.6875** | 0.3366 | 0.7020 | 0.7182 | 0.6004 | 0.6948 | `student-qwen3-1.7b-v3.9-beststudent-r82-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026` |
+| Run85: Llama-3.2-1B Loc08 Two-Stage | 2026 | epoch_2.0 | 0.6760 | **0.6648** | 0.3537 | 0.6116 | 0.7489 | 0.6380 | 0.6616 | `student-llama32-1b-v3.9-beststudent-r85-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026` |
+
+
+### Tải18/12/2026 — Wave17 Run76/77, hoàn tất sáu run0.6B Loc08 và Vocab CE
+
+Hai run `COMPLETE`, Qwen3-0.6B, semantic First/Second/Same/Missing, K1660, λ_loc0.8, LDW3/FTW0/EW0, TrainSwap OFF / Sym-TTA ON, 3epochs/LR2e-4. Localization dim128/head LR5e-4/rho0.1/mass_weight0.25, calibrate_prior/drop_trailing_text=True, aspect_weights=None. R76 là Two-Stage Four-Logit (`pw0.9/p_w0.5`); R77 là `vocab_ce` (không dùng presence weights dù còn trong settings).
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run76: Loc08 4logit (`0.6B`)** | `nguynnguynhung/run76-v39-sem1tok-loc08-noformatnoswap-pw09-pweigh` | 2026 | 3.0 | 0.6643 | **0.6650** *(orig: 0.6746; Micro: 0.6598)* | 0.3512 | 0.6655 | 0.6928 | 0.5920 | 0.6804 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r76-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026` |
+| **Run77: Loc08 vocab_ce (`0.6B`)** | `nguynnguynhung/run77-v39-sem1tok-loc08vocabce-noformatnoswap-pw09` | 42 | 3.0 | 0.6627 | **0.6434** *(orig: 0.6343; Micro: 0.6378)* | 0.3293 | 0.6707 | 0.7299 | 0.5710 | 0.6034 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r77-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42` |
+| **0.6B Loc08 Two-Stage 4-Logit ba seed (mean±sample std)** | 74/75/76 | 42/123/2026 | e3.0/e2.0/e3.0 | **0.6571 ± 0.0080** | **0.6634 ± 0.0044** | **0.3382 ± 0.0115** | 0.6704 | 0.7122 | 0.5844 | 0.6625 | 0 | — |
+| **0.6B Loc08 Vocab CE ba seed (mean±sample std)** | 77/78/79 | 42/123/2026 | e3.0/e3.0/e2.0 | **0.6662 ± 0.0044** | **0.6535 ± 0.0104** | **0.3260 ± 0.0028** | 0.6676 | 0.7119 | 0.5737 | 0.6426 | 0 | — |
+
+Cả hai nhóm đủ ba seed42/123/2026, n=3/ddof=1; Wave17 đủ6/6 artifacts. Vocab CE có mean Val cao hơn, Two-Stage Four-Logit có mean Test cao hơn; không chọn objective từ Test hoặc coi xu hướng Val/Test là giống nhau. Không gộp hai objective thành một phép đo lặp seed.
+
+
+### Tải18/12/2026 — Wave17 Run78/79, Qwen3-0.6B Loc08 + Vocab CE (seed123/2026)
+
+Hai run `COMPLETE`, Qwen/Qwen3-0.6B revision `c1899de289a04d12100db370d81485cdf75e47ca`, **decision_loss_mode=vocab_ce**, semantic First/Second/Same/Missing, K1660, λ_loc0.8, LDW3/FTW0/EW0, TrainSwap OFF / Sym-TTA ON, 3epochs/LR2e-4. Giữ localization dim128/head LR5e-4/rho0.1/mass_weight0.25/prior calibration ON, drop_trailing_text=True, aspect_weights=None. pw0.9/p_w0.5 còn trong settings nhưng không được dùng bởi nhánh decision Vocab CE; đây là ablation bỏ two-stage four-logit loss, không phải flat4-logit CE.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run78: Loc08 Vocab CE (`0.6B`, K1660, λ_loc0.8)** | `twinhter/run78-v39-sem1tok-loc08vocabce-noformatnoswap-pw09` | 123 | 3.0 | 0.6649 | **0.6642** *(orig: 0.6545; Micro: 0.6606)* | 0.3244 | 0.6737 | 0.7156 | 0.5669 | 0.6686 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r78-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123` |
+| **Run79: Loc08 Vocab CE (`0.6B`, K1660, λ_loc0.8)** | `twinhter/run79-v39-sem1tok-loc08vocabce-noformatnoswap-pw09` | 2026 | 2.0 | 0.6711 | **0.6530** *(orig: 0.6634; Micro: 0.6461)* | 0.3244 | 0.6584 | 0.6902 | 0.5831 | 0.6557 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r79-sem1tok-loc08vocabce-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026` |
+
+Cập nhật18/12/2026: đã thu Run77, nhóm Vocab CE đủ ba seed42/123/2026. Run79 chọn epoch2 bằng Exact tie-break trong band F1 tolerance0.001, dù epoch3 F1 cao hơn0.000615. Không dùng Test chọn checkpoint.
+
+
+### Tải18/12/2026 — Wave17 Run74/75, Qwen3-0.6B Loc08 (seed42/123)
+
+Hai run `COMPLETE`, **Qwen/Qwen3-0.6B** revision `c1899de289a04d12100db370d81485cdf75e47ca`, semantic First/Second/Same/Missing, K1660, λ_loc0.8, LDW3/FTW0/EW0, pw0.9/p_w0.5, TrainSwap OFF / Sym-TTA ON, 3epochs/LR2e-4. Localization dim128/head LR5e-4/rho0.1/mass_weight0.25, calibrate_prior/drop_trailing_text=True, aspect_weights=None; target chỉ có bốn nhãn.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run74: Loc08 (`0.6B`, K1660, λ_loc0.8)** | `nguyentwinhter/run74-v39-sem1tok-loc08-noformatnoswap-pw09-pweigh` | 42 | 3.0 | 0.6584 | **0.6669** *(orig: 0.6690; Micro: 0.6608)* | 0.3341 | 0.6795 | 0.7281 | 0.5989 | 0.6480 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r74-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42` |
+| **Run75: Loc08 (`0.6B`, K1660, λ_loc0.8)** | `nguyentwinhter/run75-v39-sem1tok-loc08-noformatnoswap-pw09-pweigh` | 123 | 2.0 | 0.6485 | **0.6584** *(orig: 0.6617; Micro: 0.6535)* | 0.3293 | 0.6661 | 0.7157 | 0.5624 | 0.6590 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r75-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123` |
+
+Cập nhật18/12/2026: đã thu Run76, nhóm0.6B Loc08 đủ ba seed42/123/2026. Không trộn với MainB+ sinh evidence (Run56–58) hoặc Loc08 backbone1.7B (Run65–67).
+
+
+### Tải18/12/2026 — Run69, khép ba seed Loc08/K1200; bỏ qua Run68 đã có
+
+Run69 `COMPLETE`, Qwen3-1.7B, seed123, K1200, λ_loc0.8, LDW3/FTW0/EW0, pw0.9/p_w0.5, semantic First/Second/Same/Missing, TrainSwap OFF / Sym-TTA ON, 3epochs/LR2e-4. Cùng cấu hình/data/selection với Run68/70. Run68 đã có đúng source và artifact curated nên không tải lại.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run69: Loc08 K1200 (`λ_loc=0.8`, EW0/FTW0, NoSwap)** | `nguyentwinhter/run69-v39-sem1tok-loc08k1200-noformatnoswap-pw09-p` | 123 | 2.0 | 0.6866 | **0.6878** *(orig: 0.6919; Micro: 0.6802)* | 0.3585 | 0.7057 | 0.7206 | 0.5933 | 0.6980 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r69-sem1tok-loc08k1200-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed123` |
+| **Loc08 K1200 ba seed42/123/2026 (mean±sample std)** | Run68/69/70 | 3 seeds | e2/e2/e3 | **0.6894 ± 0.0155** | **0.6944 ± 0.0099** | **0.3520 ± 0.0227** | 0.7005 | 0.7401 | 0.6026 | 0.7038 | 0 | — |
+
+Loc08/K1200 đã đủ3 seed (n=3, ddof=1). Val `0.6894 ± 0.0155` so với Loc08/K1660 `0.6943 ± 0.0191`; không dùng Test để đổi cấu hình Main/paper.
+
+
+### Tải 18/12/2026 — Wave16 Run70 (Loc08 K1200) và Run71 (Loc15), khép ba seed Loc15
+
+Hai run `COMPLETE`, Qwen3-1.7B, 3epochs/LR2e-4, LDW3/FTW0/EW0, pw0.9/p_w0.5, semantic First/Second/Same/Missing, TrainSwap OFF / Sym-TTA ON. Localization dim128, head LR5e-4, rho0.1, mass_weight0.25, calibrate_prior/drop_trailing_text=True, aspect_weights=None. Run70: λ_loc0.8/K1200/s2026; Run71: λ_loc1.5/K1660/s42.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 70: loc08k1200 (`λ_loc=0.8, K=1200`)** | `nguynnguynhung/run70-v39-sem1tok-loc08k1200-noformatnoswap-pw09-p` | 2026 | 3.0 | 0.7060 | **0.7057** *(orig: 0.7008; Micro: 0.6993)* | 0.3707 | 0.7014 | 0.7476 | 0.6252 | 0.7181 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r70-sem1tok-loc08k1200-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed2026` |
+| **Run 71: loc15 (`λ_loc=1.5, K=1660`)** | `nguynnguynhung/run71-v39-sem1tok-loc15-noformatnoswap-pw09-pweigh` | 42 | 2.0 | 0.6836 | **0.6977** *(orig: 0.7019; Micro: 0.6911)* | 0.3463 | 0.7153 | 0.7337 | 0.6236 | 0.6959 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r71-sem1tok-loc15-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-18-seed42` |
+| **Loc15 ba seed42/123/2026 (mean±sample std)** | Run71/72/73 | 3 seeds | e2/e3/e3 | **0.6927 ± 0.0120** | **0.6979 ± 0.0117** | **0.3585 ± 0.0136** | 0.7244 | 0.7214 | 0.6141 | 0.7027 | 0 | — |
+
+Loc15 đã đủ ba seed, Val `0.6927 ± 0.0120`, Test `0.6979 ± 0.0117` (n=3, ddof=1). Cập nhật18/12/2026: đã thu Run69, Loc08/K1200 đủ ba seed42/123/2026. Không đổi Main paper từ Test: Val trung bình Loc15 vẫn thấp hơn Loc08/K1660 (`0.6943`).
+
+
+### Wave 16 — Run72/73 Loc15 (`λ_loc=1.5`, K1660, EW0/FTW0, NoSwap)
+
+Cả hai run `COMPLETE`, Qwen3-1.7B, semantic First/Second/Same/Missing, pw0.9/p_w0.5, LDW3, localization dim128/head LR5e-4/rho0.1/mass_weight0.25/prior calibration ON, `aspect_weights=None`, `drop_trailing_text=True`, TrainSwap OFF / Sym-TTA ON, 3epochs/LR2e-4. Giữ best checkpoint theo Val, đều epoch3.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 72: Loc15 (`1.7B`, λ_loc1.5, EW0)** | `twinhter/run72-v39-sem1tok-loc15-noformatnoswap-pw09-pweigh` | 123 | 3.0 | 0.6881 | **0.6863** *(orig: 0.6951; Micro: 0.6792)* | 0.3561 | 0.7389 | 0.6902 | 0.5876 | 0.6917 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r72-sem1tok-loc15-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-seed123` |
+| **Run 73: Loc15 (`1.7B`, λ_loc1.5, EW0)** | `twinhter/run73-v39-sem1tok-loc15-noformatnoswap-pw09-pweigh` | 2026 | 3.0 | 0.7063 | **0.7097** *(orig: 0.7050; Micro: 0.7038)* | 0.3732 | 0.7191 | 0.7401 | 0.6312 | 0.7205 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r73-sem1tok-loc15-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-seed2026` |
+
+Cập nhật18/12/2026: đã thu Run71, Loc15 đủ ba seed; mean/std nằm ở bảng mới phía trên. Không chọn cấu hình bằng Test.
+
+
+### Tải ngày 17/12/2026 — Wave 16 Run 68 (`Loc08 K=1,200`, `λ_loc=0.8`, `s42`, `Qwen3-1.7B`, `EW=0.0`, `drop_trailing_text=True`, NoFormat NoSwap `pw=0.90, p_w=0.5`, 3ep)
+
+Run `COMPLETE`; `Qwen/Qwen3-1.7B` (`70d244cc...`), `LDW=3.0, FTW=0.0, EW=0.0`, `λ_loc=0.8` (`dim=128, head_lr=5e-4, ρ=0.1, mass_w=0.25, calibrate_prior=True, drop_trailing_text=True, aspect_weights=None`), `pw=0.90, p_w=0.5`, semantic 1-token `First/Second/Same/Missing`, **Train Swap OFF / Lockstep Sym-TTA ON**, **`K=1,200`** (`1,198` guided pairs/epoch; khác duy nhất so với `Loc08` R65/66/67 `K=1,660`), selection seed `42`, LR `2e-4`, 3 epochs.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 68: V3.9 Sem1Tok Loc08 K1200 NoFormat NoSwap (`1.7B`, `λ_loc=0.8, K=1200, EW=0.0`)** | `nguyentwinhter/run68-v39-sem1tok-loc08k1200-noformatnoswap-pw09-p` (`sv384184510`) | 42 | 2.0 | 0.6755 *(orig: 0.6718; Ex: 0.3667)* | **0.6896** *(orig: 0.6960; Micro: 0.6826; SAME: 0.6319)* | 0.3268 | 0.6943 | 0.7520 | 0.5894 | 0.6953 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r68-sem1tok-loc08k1200-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42` |
+
+### Tải ngày 17/12/2026 — Wave 15 Đủ 6/6 Runs: Run 62–64 (`Loc03`, `λ_loc=0.3`) & Run 65–67 (`Loc08`, `λ_loc=0.8`), `Qwen3-1.7B`, `EW=0.0`, `drop_trailing_text=True`, NoFormat NoSwap `pw=0.90, p_w=0.5`, 3ep
+
+Tất cả 6 run `COMPLETE`; `Qwen/Qwen3-1.7B`, `LDW=3.0, FTW=0.0, EW=0.0`, localization (`dim=128, head_lr=5e-4, ρ=0.1, mass_w=0.25, calibrate_prior=True, drop_trailing_text=True, aspect_weights=None`), `pw=0.90, p_w=0.5`, semantic 1-token `First/Second/Same/Missing`, **Train Swap OFF / Lockstep Sym-TTA ON**, `K=1,660`, selection seed `42`, LR `2e-4`, 3 epochs. Run 62–64 dùng `λ_loc=0.3` và Run 65–67 dùng `λ_loc=0.8`, cả hai nhóm đủ 3 seed `42/123/2026`.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 62: V3.9 Sem1Tok Loc03 NoFormat NoSwap (`1.7B`, `λ_loc=0.3, EW=0.0`)** | `nguyentwinhter/run62-v39-sem1tok-loc03-noformatnoswap-pw09-pweigh` | 42 | 2.0 | 0.6782 *(orig: 0.6730; Ex: 0.3548)* | **0.6940** *(orig: 0.7034; Micro: 0.6882; SAME: 0.6497)* | 0.3268 | 0.7151 | 0.7588 | 0.6106 | 0.6802 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r62-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42` |
+| **Run 63: V3.9 Sem1Tok Loc03 NoFormat NoSwap (`1.7B`, `λ_loc=0.3, EW=0.0`)** | `nguyentwinhter/run63-v39-sem1tok-loc03-noformatnoswap-pw09-pweigh` | 123 | 2.0 | 0.6884 *(orig: 0.6764; Ex: 0.3810)* | **0.6743** *(orig: 0.6681; Micro: 0.6667; SAME: 0.5988)* | 0.3366 | 0.6788 | 0.7281 | 0.6151 | 0.6634 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r63-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123` |
+| **Run 64: V3.9 Sem1Tok Loc03 NoFormat NoSwap (`1.7B`, `λ_loc=0.3, EW=0.0`)** | `nguynnguynhung/run64-v39-sem1tok-loc03-noformatnoswap-pw09-pweigh` | 2026 | 3.0 | 0.6984 *(orig: 0.6968; Ex: 0.4000)* | **0.6993** *(orig: 0.6989; Micro: 0.6926; SAME: 0.6521)* | 0.3732 | 0.7241 | 0.7514 | 0.5899 | 0.7007 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r64-sem1tok-loc03-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026` |
+| **Trung bình 3-Seed `1.7B Loc03 (s42/s123/s2026)`** | `Run 62 / 63 / 64` | 3 seeds | e2 / e2 / e3 | **0.6883 ± 0.0101** *(orig: 0.6821 ± 0.0129; Ex: 0.3786)* | **0.6892 ± 0.0132** *(orig: 0.6902 ± 0.0192; Micro: 0.6825 ± 0.0139)* | **0.3455 ± 0.0244** | 0.7060 | 0.7461 | 0.6052 | 0.6814 | 0 | — |
+| **Run 65: V3.9 Sem1Tok Loc08 NoFormat NoSwap (`1.7B`, `λ_loc=0.8, EW=0.0`)** | `nguynnguynhung/run65-v39-sem1tok-loc08-noformatnoswap-pw09-pweigh` | 42 | 3.0 | 0.6768 *(orig: 0.6751; Ex: 0.3476)* | **0.7049** *(orig: 0.6950; Micro: 0.6973; SAME: 0.6543)* | 0.3488 | 0.7041 | 0.7543 | 0.6350 | 0.7057 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r65-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42` |
+| **Run 66: V3.9 Sem1Tok Loc08 NoFormat NoSwap (`1.7B`, `λ_loc=0.8, EW=0.0`)** | `twinhter/run66-v39-sem1tok-loc08-noformatnoswap-pw09-pweigh` | 123 | 3.0 | 0.6914 *(orig: 0.6762; Ex: 0.3810)* | **0.6862** *(orig: 0.6858; Micro: 0.6780; SAME: 0.6226)* | 0.3341 | 0.7328 | 0.7153 | 0.5726 | 0.6872 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r66-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123` |
+| **Run 67: V3.9 Sem1Tok Loc08 NoFormat NoSwap (`1.7B`, `λ_loc=0.8, EW=0.0`)** | `twinhter/run67-v39-sem1tok-loc08-noformatnoswap-pw09-pweigh` | 2026 | 2.0 | **0.7146** *(orig: 0.6889; Ex: 0.4143)* | **0.6985** *(orig: 0.6951; Micro: 0.6922; SAME: 0.6365)* | 0.3634 | 0.6914 | 0.7306 | 0.6191 | 0.7167 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r67-sem1tok-loc08-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026` |
+| **Trung bình 3-Seed `1.7B Loc08 (s42/s123/s2026)`** | `Run 65 / 66 / 67` | 3 seeds | e3 / e3 / e2 | **0.6943 ± 0.0191** *(orig: 0.6801 ± 0.0077; Ex: 0.3810)* | **0.6965 ± 0.0095** *(orig: 0.6920 ± 0.0053; Micro: 0.6892 ± 0.0100)* | **0.3488 ± 0.0146** | 0.7094 | 0.7334 | 0.6089 | 0.7032 | 0 | — |
+
+### Tải ngày 17/12/2026 — Wave 14 Đủ 6/6 Runs: Run 56–58 (`Qwen3-0.6B` MainB+ `content_token_mean`) & Run 59–61 (`Qwen3-0.6B` Gold-Only Clean), NoFormat NoSwap `pw=0.90, p_w=0.5`, 3ep
+
+Tất cả 6 run `COMPLETE`; `Qwen/Qwen3-0.6B` (`rev c1899de2...`), `LDW=3.0, FTW=0.0`, `pw=0.90, p_w=0.5`, semantic 1-token `First/Second/Same/Missing`, **Train Swap OFF / Lockstep Sym-TTA ON**, LR `2e-4`, 3 epochs, No K5/Soup/SAME margin. Run 56–58 dùng `evidence_loss_mode="content_token_mean"`, `aspect_aux_weights=None`, `K=1,660`, `EW=0.5`; Run 59–61 là Gold-Only (`K=0`, `EW=0.0`), cả hai nhóm đủ 3 seed `42/123/2026`.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 56: V3.9 Sem1Tok MainB+ NoFormat NoSwap (`0.6B`, `content_token_mean`)** | `nguyentwinhter/run56-v39-sem1tok-mainbplus-noformatnoswap-pw09-pw` | 42 | 2.0 | 0.6619 *(orig: 0.6438; Ex: 0.3595)* | **0.6652** *(orig: 0.6544; Micro: 0.6590; SAME: 0.6055)* | 0.3488 | 0.6878 | 0.7057 | 0.6183 | 0.6447 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r56-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed42` |
+| **Run 57: V3.9 Sem1Tok MainB+ NoFormat NoSwap (`0.6B`, `content_token_mean`)** | `nguyentwinhter/run57-v39-sem1tok-mainbplus-noformatnoswap-pw09-pw` | 123 | 3.0 | **0.6793** *(orig: 0.6573; Ex: 0.3619)* | **0.6542** *(orig: 0.6360; Micro: 0.6471; SAME: 0.5993)* | 0.3146 | 0.6605 | 0.6958 | 0.5631 | 0.6646 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r57-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed123` |
+| **Run 58: V3.9 Sem1Tok MainB+ NoFormat NoSwap (`0.6B`, `content_token_mean`)** | `twinhter/run58-v39-sem1tok-mainbplus-noformatnoswap-pw09-pw` | 2026 | 2.0 | 0.6664 *(orig: 0.6599; Ex: 0.3595)* | **0.6533** *(orig: 0.6509; Micro: 0.6473; SAME: 0.5986)* | 0.3463 | 0.6738 | 0.6985 | 0.5699 | 0.6463 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r58-sem1tok-mainbplus-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-17-seed2026` |
+| **Trung bình 3-Seed `0.6B MainB+ (pw=0.90, p_w=0.5, EW=0.5)`** | `Run 56 / 57 / 58` | 3 seeds | e2 / e3 / e2 | **0.6692 ± 0.0090** *(Ex: 0.3603)* | **0.6576 ± 0.0066** *(orig: 0.6471 ± 0.0098)* | **0.3366 ± 0.0191** | 0.6740 | 0.7000 | 0.5838 | 0.6519 | 0 | — |
+| **Run 59: V3.9 Sem1Tok Gold-Only Clean NoFormat NoSwap (`0.6B`, `pw=0.90, EW=0.0`)** | `twinhter/run59-v39-sem1tok-goldonlyclean-noformatnoswap-pw0` | 42 | 3.0 | 0.6480 *(orig: 0.6295; Ex: 0.3238)* | **0.6733** *(orig: 0.6469; Micro: 0.6667; SAME: 0.6318)* | 0.3512 | 0.6831 | 0.7380 | 0.5781 | 0.6675 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r59-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed42` |
+| **Run 60: V3.9 Sem1Tok Gold-Only Clean NoFormat NoSwap (`0.6B`, `pw=0.90, EW=0.0`)** | `nguynnguynhung/run60-v39-sem1tok-goldonlyclean-noformatnoswap-pw0` | 123 | 3.0 | 0.6574 *(orig: 0.6509; Ex: 0.3548)* | **0.6472** *(orig: 0.6494; Micro: 0.6385; SAME: 0.5877)* | 0.3244 | 0.6586 | 0.7149 | 0.5596 | 0.6364 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r60-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed123` |
+| **Run 61: V3.9 Sem1Tok Gold-Only Clean NoFormat NoSwap (`0.6B`, `pw=0.90, EW=0.0`)** | `nguynnguynhung/run61-v39-sem1tok-goldonlyclean-noformatnoswap-pw0` | 2026 | 2.0 | 0.6636 *(orig: 0.6495; Ex: 0.3762)* | **0.6619** *(orig: 0.6630; Micro: 0.6548; SAME: 0.6089)* | 0.3659 | 0.6516 | 0.7193 | 0.6230 | 0.6488 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r61-sem1tok-goldonlyclean-noformatnoswap-pw09-p05-3ep-lr2e4-semantic-2026-12-17-seed2026` |
+| **Trung bình 3-Seed `0.6B Gold-Only Clean (pw=0.90, p_w=0.5, EW=0.0)`** | `Run 59 / 60 / 61` | 3 seeds | e3 / e3 / e2 | **0.6563 ± 0.0078** *(Ex: 0.3516)* | **0.6608 ± 0.0131** *(orig: 0.6531 ± 0.0087)* | **0.3472 ± 0.0210** | 0.6644 | 0.7241 | 0.5869 | 0.6509 | 0 | — |
+
+- **So với Run 49 (`0.6B Main NoSwap`, `FTW=0.05`, `seed=42`):** Run 56 tăng trên cả Val (`0.6619` vs `0.6561`, `+0.58` pts; Val Exact `+2.38` pts), Test Macro F1 (`0.6652` vs `0.6506`, **`+1.46` pts**), Test Exact (`0.3488` vs `0.3268`, `+2.20` pts), nổi bật ở `palate` (`0.6183` vs `0.5580`, `+6.03` pts) và `taste` (`0.6447` vs `0.6131`, `+3.16` pts). Sym-TTA cải thiện mạnh cả hai seed trên Test (`+1.08` pts ở R56 và `+1.82` pts ở R57).
+
+### Tải ngày 16/12/2026 — Wave 13 Đủ 6/6 Runs: Run 50/51/52 (`Main Clean NoFormat NoSwap pw1.0`) & Run 53/54/55 (`Gold-Only Clean NoFormat NoSwap pw1.0`)
+
+Tất cả 6 run `COMPLETE`; `Qwen3-1.7B` (`70d244cc...`), `pw=1.0, p_w=0.5`, semantic 1-token `First/Second/Same/Missing`, **Train Swap OFF / Lockstep Sym-TTA ON**, `LDW=3.0, FTW=0.0`, LR `2e-4`, 3 epochs, No K5/Soup/SAME margin. Run 50/51/52 dùng `GPT0611` (`K=1,660`, `EW=0.5`); Run 53/54/55 là **Gold-Only clean** (`K=0`, `EW=0.0`, `3,320` label-only pairs/epoch), cả hai nhóm đủ 3 seed `42/123/2026`.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 50: V3.9 Sem1Tok Main Clean NoFormat NoSwap (`pw=1.0, EW=0.5`)** | `nguyentwinhter/run50-v39-sem1tok-mainclean-noformatnoswap-pw10-pw` (v3) | 42 | 2.0 | 0.6765 *(Ex: 0.3690)* | **0.6844** *(orig: 0.6730; SAME: 0.6382)* | 0.3390 | 0.7034 | 0.7177 | 0.6308 | 0.6745 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r50-sem1tok-noformatnoswap-pw10-p05-3ep-lr2e4-gpt0611-semantic-2026-12-16-seed42` |
+| **Run 51: V3.9 Sem1Tok Main Clean NoFormat NoSwap (`pw=1.0, EW=0.5`)** | `nguyentwinhter/run51-v39-sem1tok-mainclean-noformatnoswap-pw10-pw` (v6) | 123 | 2.0 | 0.6991 *(Ex: 0.3857)* | **0.6789** *(orig: 0.6821; SAME: 0.6233)* | 0.3171 | 0.7159 | 0.6984 | 0.6051 | 0.6729 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r51-sem1tok-noformatnoswap-pw10-p05-3ep-lr2e4-gpt0611-semantic-2026-12-16-seed123` |
+| **Run 52: V3.9 Sem1Tok Main Clean NoFormat NoSwap (`pw=1.0, EW=0.5`)** | `twinhter/run52-v39-sem1tok-mainclean-noformatnoswap-pw10-pw` (v14) | 2026 | 2.0 | **0.7081** *(Ex: 0.4214)* | **0.6876** *(orig: 0.6883; SAME: 0.6225)* | 0.3488 | 0.7244 | 0.7177 | 0.5905 | 0.6824 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r52-sem1tok-noformatnoswap-pw10-p05-3ep-lr2e4-gpt0611-semantic-2026-12-16-seed2026` |
+| **Trung bình 3-Seed `Main Clean NoFormat NoSwap (pw=1.0, EW=0.5)`** | `Run 50 / 51 / 52` | 3 seeds | e2 / e2 / e2 | **0.6945 ± 0.0163** *(Ex: 0.3921)* | **0.6837 ± 0.0044** *(orig: 0.6811 ± 0.0077)* | **0.3350 ± 0.0162** | 0.7146 | 0.7113 | 0.6088 | 0.6766 | 0 | — |
+| **Run 53: V3.9 Sem1Tok Gold-Only Clean NoFormat NoSwap (`pw=1.0, EW=0.0`)** | `twinhter/run53-v39-sem1tok-goldonlyclean-noformatnoswap-pw1` (`sv383274577`) | 42 | 2.0 | 0.6864 *(Ex: 0.3643)* | **0.7080** *(orig: 0.7011; SAME: 0.6622)* | 0.3512 | 0.7247 | 0.7435 | 0.6398 | 0.7060 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r53-sem1tok-goldonlyclean-noformatnoswap-pw10-p05-3ep-lr2e4-semantic-2026-12-15-seed42` |
+| **Run 54: V3.9 Sem1Tok Gold-Only Clean NoFormat NoSwap (`pw=1.0, EW=0.0`)** | `nguynnguynhung/run54-v39-sem1tok-goldonlyclean-noformatnoswap-pw1` (`sv383277529`) | 123 | 3.0 | 0.6937 *(Ex: 0.3857)* | **0.6855** *(orig: 0.6860; SAME: 0.6393)* | 0.3439 | 0.7413 | 0.6938 | 0.5854 | 0.6881 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r54-sem1tok-goldonlyclean-noformatnoswap-pw10-p05-3ep-lr2e4-semantic-2026-12-15-seed123` |
+| **Run 55: V3.9 Sem1Tok Gold-Only Clean NoFormat NoSwap (`pw=1.0, EW=0.0`)** | `nguynnguynhung/run55-v39-sem1tok-goldonlyclean-noformatnoswap-pw1` (`sv383275110`) | 2026 | 2.0 | **0.6963** *(Ex: 0.3881)* | **0.6852** *(orig: 0.6833; SAME: 0.6253)* | 0.3634 | 0.6955 | 0.7414 | 0.6054 | 0.6787 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r55-sem1tok-goldonlyclean-noformatnoswap-pw10-p05-3ep-lr2e4-semantic-2026-12-13-seed2026` |
+| **Trung bình 3-Seed `Gold-Only Clean NoFormat NoSwap (pw=1.0, EW=0.0)`** | `Run 53 / 54 / 55` | 3 seeds | e2 / e3 / e2 | **0.6921 ± 0.0051** *(Ex: 0.3794)* | **0.6929 ± 0.0131** *(orig: 0.6901 ± 0.0096)* | **0.3528 ± 0.0099** | 0.7205 | 0.7262 | 0.6102 | 0.6909 | 0 | — |
+
+### Tải ngày 15/12/2026 — Wave 12 Run 41 (`Main NoSwap s123`) & Run 37 (`NoFormat NoSwap s2026`) — Khép đủ 3 seed cho cả 3 nhóm NoSwap
+
+Cả hai run `COMPLETE`; `Qwen3-1.7B`, `pw=0.90, p_w=0.5`, semantic 1-token `First/Second/Same/Missing`, **Train Swap OFF / Lockstep Sym-TTA ON**, `K=1,660`, selection seed `42`, LR `2e-4`, 3 epochs, No K5/Soup/SAME margin/localization/label smoothing.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 41: V3.9 Sem1Tok Main NoSwap (`LDW3/FTW0.05/EW0.5`)** | `nguyentwinhter/run41-v39-sem1tok-mainnoswap-pw09-pweight05-17b-s1` | 123 | 2.0 | 0.6958 *(Ex: 0.3833)* | **0.6858** *(orig: 0.6852; SAME: 0.6267)* | 0.3415 | 0.7253 | 0.7310 | 0.6035 | 0.6670 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r41-sem1tok-mainnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-15-seed123` |
+| **Run 37: V3.9 Sem1Tok NoFormat NoSwap (`LDW3/FTW0.0/EW0.5`)** | `nguyentwinhter/run37-v39-sem1tok-noformatnoswap-pw09-pweight05-17` | 2026 | 2.0 | **0.7035** *(Ex: 0.3881)* | **0.7110** *(orig: 0.6891; SAME: 0.6557)* | 0.3780 | 0.7134 | 0.7269 | 0.6372 | 0.7306 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r37-sem1tok-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-15-seed2026` |
+
+Đối chứng đầy đủ **3 seed khớp 1–1 (`42 / 123 / 2026`)** giữa 3 nhóm `Train Swap OFF` tại `pw=0.90, p_w=0.5` (mean ± sample std, `ddof=1`, `n=3`, checkpoint chọn bằng Val):
+
+| Nhóm (`Train Swap OFF`, `pw=0.90, p_w=0.5`) | Runs (`42/123/2026`) | Val F1 (Sym-TTA) | Val F1 (Orig) | Val Exact | Test F1 (Sym-TTA) | Test Exact | App / Aro / Pal / Tas |
+|---|---|---:|---:|---:|---:|---:|---|
+| **NoFormat NoSwap (`LDW3/FTW0.0/EW0.5`)** | `35 / 36 / 37` | **0.6943 ± 0.0084** | **0.6872 ± 0.0016** | 0.3817 ± 0.0060 | **0.7003 ± 0.0161** | 0.3512 ± 0.0268 | `0.7109 / 0.7303 / 0.6227 / 0.7094` |
+| **Main NoSwap (`LDW3/FTW0.05/EW0.5`)** | `40 / 41 / 38` | 0.6917 ± 0.0067 | 0.6782 ± 0.0019 | **0.3825 ± 0.0155** | 0.6985 ± 0.0109 | **0.3724 ± 0.0294** | `0.7240 / 0.7390 / 0.5974 / 0.7010` |
+| **LDW3.5 NoFormat NoSwap (`LDW3.5/FTW0.0/EW0.5`)** | `46 / 47 / 48` | 0.6887 ± 0.0060 | 0.6822 ± 0.0069 | 0.3786 ± 0.0048 | 0.6911 ± 0.0155 | 0.3602 ± 0.0125 | `0.7025 / 0.7266 / 0.6126 / 0.6958` |
+
+- **Kết luận đối chứng 3 seed về `L_format`:** Khi khép đủ 3 seed `42/123/2026`, **bỏ standalone `L_format` (`FTW=0.0`) đạt cả Val F1 (`0.6943` vs `0.6917`, `+0.26` pts; Val Orig `+0.90` pts trên 3/3 seeds) lẫn Test F1 (`0.7003` vs `0.6985`, `+0.18` pts) cao hơn `FTW=0.05`**, đồng thời vượt `LDW=3.5` trên cả Val (`+0.56` pts) và Test (`+0.92` pts). Chỉ riêng `Test Exact` ở `FTW=0.05` cao hơn (`0.3724` vs `0.3512`) và `std` Test thấp hơn (`0.0109` vs `0.0161`).
+- **Hiệu quả Sym-TTA trên 3 seed `NoFormat` (`35/36/37`):** Val `0.6872 → 0.6943` (`+0.71` pts, thắng 3/3 seeds), Test `0.6899 → 0.7003` (`+1.04` pts; riêng Run 37 tăng `+2.19` pts lên `0.7110`, chỉ `359` lỗi).
+
+### Tải ngày 14/12/2026 — Wave 11–12 Run 46/47/48 (đủ 3 seed LDW3.5 + NoFormat + NoSwap) & Run 49 (`Qwen3-0.6B` Main NoSwap, 3ep)
+
+Cả bốn run `COMPLETE`; semantic 1-token `First/Second/Same/Missing`, `pw=0.90, p_w=0.5`, **Train Swap OFF / Lockstep Sym-TTA ON**, `K=1,660`, selection seed `42`, LR `2e-4`, 3 epochs, No K5/Soup/SAME margin/localization/label smoothing. Run 46/47/48 dùng `Qwen3-1.7B`, `LDW/FTW/EW=3.5/0.0/0.5`; Run 49 dùng `Qwen3-0.6B` (`rev c1899de2...`), recipe Main `LDW/FTW/EW=3.0/0.05/0.5`.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 46: V3.9 Sem1Tok LDW3.5 + NoFormat + NoSwap, `pw=0.90, p_w=0.5`** | `twinhter/run46-v39-sem1tok-ldw35-noformatnoswap-pw09-pweigh` | 42 | 3.0 | 0.6822 *(Ex: 0.3738)* | **0.6987** *(orig: 0.6884; SAME: 0.6466)* | 0.3707 | 0.7093 | 0.7283 | 0.6598 | 0.6910 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r46-sem1tok-ldw35-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-14-seed42` |
+| **Run 47: V3.9 Sem1Tok LDW3.5 + NoFormat + NoSwap, `pw=0.90, p_w=0.5`** | `twinhter/run47-v39-sem1tok-ldw35-noformatnoswap-pw09-pweigh` | 123 | 2.0 | 0.6898 *(Ex: 0.3786)* | **0.6733** *(orig: 0.6831; SAME: 0.6105)* | 0.3463 | 0.6851 | 0.7176 | 0.5427 | 0.6928 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r47-sem1tok-ldw35-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-14-seed123` |
+| **Run 48: V3.9 Sem1Tok LDW3.5 + NoFormat + NoSwap, `pw=0.90, p_w=0.5`** | `nguynnguynhung/run48-v39-sem1tok-ldw35-noformatnoswap-pw09-pweigh` | 2026 | 3.0 | 0.6940 *(Ex: 0.3833)* | **0.7012** *(orig: 0.6912; SAME: 0.6543)* | 0.3634 | 0.7131 | 0.7338 | 0.6352 | 0.7037 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r48-sem1tok-ldw35-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-14-seed2026` |
+| **Trung bình 3-Seed `LDW3.5 + NoFormat + NoSwap`** | `Run 46 / 47 / 48` | 3 seeds | e3 / e2 / e3 | **0.6887 ± 0.0060** *(Ex: 0.3786)* | **0.6911 ± 0.0155** | **0.3602 ± 0.0125** | 0.7025 | 0.7266 | 0.6126 | 0.6958 | 0 | — |
+| **Run 49: V3.9 Sem1Tok Main NoSwap (`Qwen3-0.6B`, 3ep, `pw=0.90, p_w=0.5`)** | `nguynnguynhung/run49-v39-sem1tok-mainnoswap-pw09-pweight05-06b-s4` | 42 | 2.0 | 0.6561 *(Ex: 0.3357)* | **0.6506** *(orig: 0.6499; SAME: 0.6011)* | 0.3268 | 0.7163 | 0.6994 | 0.5580 | 0.6131 | 0 | `student-qwen3-0.6b-v3.9-beststudent-r49-sem1tok-mainnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-14-seed42` |
+
+- **LDW3.5 + NoFormat + NoSwap (đủ 3 seed `42/123/2026`, `ddof=1`):** Val `0.6887 ± 0.0060`, Test **`0.6911 ± 0.0155`**, Exact `0.3602 ± 0.0125`. Thấp hơn Main NoSwap `LDW=3.0/FTW=0.05` trên cả 2 seed đã có đối chứng (`s42`: `0.6987` vs `0.7044`, `-0.57` pts; `s2026`: `0.7012` vs `0.7052`, `-0.40` pts).
+- **Scaling `Qwen3-0.6B` (Run 49 vs Run 40 `1.7B`, cùng recipe Main NoSwap 3ep, `seed=42`):** Val `0.6561` vs `0.6840` (`-2.79` pts), Test **`0.6506`** vs `0.7044` (`-5.38` pts), Exact `0.3268` vs `0.3756` (`-4.88` pts); chủ yếu hụt `taste` (`0.6131` vs `0.7138`) và `palate` (`0.5580` vs `0.5973`). *(Lưu ý: các run `0.6B` lịch sử chạy 5 epochs.)*
+
+> Cập nhật: Run38/40 đã bổ sung đối chứng cho Run39/35. Các ghi chú thiếu đối chứng trong mục tải cũ là trạng thái trước lần tải này.
+
+### Tải 12/12/2026 — Wave9 Run38/40 Main NoSwap
+
+| Run | Seed | Best ep | Val F1 | Val Exact | Test F1 | Test Exact | App | Aro | Pal | Tas | Artifact |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Run38 Main NoSwap EW0.5 | 2026 | epoch_2.0 | 0.6955 | 0.3976 | **0.7052** | 0.4000 | 0.7216 | 0.7423 | 0.5914 | 0.7221 | `student-qwen3-1.7b-v3.9-beststudent-r38-sem1tok-noswapreference-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-12-seed2026` |
+| Run40 Main NoSwap EW0.5 | 42 | epoch_3.0 | 0.6840 | 0.3667 | **0.7044** | 0.3756 | 0.7250 | 0.7436 | 0.5973 | 0.7138 | `student-qwen3-1.7b-v3.9-beststudent-r40-sem1tok-noswapreference-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-12-seed42` |
+
+Run35 − Main Run40 cùng seed42: Δ Val F1 +0.30 điểm %, Δ Test F1 -2.25 điểm %, Δ Test Exact -5.12 điểm %.
+Run39 − Main Run38 cùng seed2026: Δ Val F1 -0.64 điểm %, Δ Test F1 -0.62 điểm %, Δ Test Exact -3.41 điểm %.
+Đây là mỗi biến thể một cặp seed; chưa đủ kết luận ổn định qua seed. Main giữ EW0.5/FTW0.05, pw0.9/p_w0.5, semantic labels, TrainSwap OFF/Sym-TTA ON.
+
+### Tải ngày 12/12/2026 — Wave 9 Run39, NoSwap + EW1.0
+
+Run `COMPLETE`; Qwen3-1.7B, seed **2026** (slug nguồn bị rút gọn thành `s20`), semantic 1-token `First/Second/Same/Missing`, `pw=0.90, p_w=0.5`, **Train Swap OFF / Lockstep Sym-TTA ON**, K1660/selection seed42, `LDW/FTW/EW=3/0.05/1.0`, LR2e-4, 3epochs. No K5/Soup/SAME margin/localization/label smoothing.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 39: V3.9 Sem1Tok NoSwap, EW1.0, `pw=0.90, p_w=0.5`** | `nguynnguynhung/run39-v39-sem1tok-noswapew1-pw09-pweight05-17b-s20` | 2026 | 2.0 | 0.6891 *(Ex: 0.3786)* | **0.6989** *(orig: 0.6966; SAME: 0.6310)* | 0.3659 | 0.7047 | 0.7481 | 0.6257 | 0.6956 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r39-sem1tok-noswapew1-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-12-seed2026` |
+
+**Chưa kết luận EW1.0 tốt hơn EW0.5:** đối chứng Main NoSwap Run38 cùng seed2026 chưa có kết quả. Main Run34 lịch sử có Train Swap ON nên không phải cặp chỉ khác EW. Giữ EW0.5 là recipe Main đã chốt; Run39 là biến thể thăm dò một seed, không gộp với NoFormat Run35/36 hoặc Main Swap ON.
+
+### Tải ngày 12/12/2026 — Wave 9 Run35/36, NoFormat + NoSwap
+
+Cả hai run `COMPLETE`; Qwen3-1.7B, seed42/123, semantic 1-token `First/Second/Same/Missing`, `pw=0.90, p_w=0.5`, **Train Swap OFF / Lockstep Sym-TTA ON**, `K=1660`, selection seed42, `LDW/FTW/EW=3/0/0.5`, LR2e-4, 3epochs. No K5/Soup/SAME margin/localization/label smoothing.
+
+| Run / Phiên bản | Kernel nguồn | Seed | Best ep | Val Macro F1 | Test Macro F1 | Exact | App | Aro | Pal | Tas | Invalid | Artifact |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **Run 35: V3.9 Sem1Tok NoFormat + NoSwap, `pw=0.90, p_w=0.5`** | `twinhter/run35-v39-sem1tok-noformatnoswap-pw09-pweight05-17` | 42 | 2.0 | 0.6869 *(Ex: 0.3810)* | **0.6818** *(orig: 0.6897; SAME: 0.6398)* | 0.3244 | 0.6888 | 0.7202 | 0.6235 | 0.6799 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r35-sem1tok-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-12-seed42` |
+| **Run 36: V3.9 Sem1Tok NoFormat + NoSwap, `pw=0.90, p_w=0.5`** | `twinhter/run36-v39-sem1tok-noformatnoswap-pw09-pweight05-17` | 123 | 3.0 | 0.6926 *(Ex: 0.3762)* | **0.7081** *(orig: 0.6908; SAME: 0.6623)* | 0.3512 | 0.7304 | 0.7437 | 0.6075 | 0.7179 | 0 | `student-qwen3-1.7b-v3.9-beststudent-r36-sem1tok-noformatnoswap-pw09-p05-3ep-lr2e4-gpt0611-semantic-2026-12-12-seed123` |
+
+NoFormat + NoSwap, hai seed42/123: Val F1 **`0.6898 ± 0.0040`**, Val Exact `0.3786 ± 0.0034`, Test F1 **`0.6950 ± 0.0186`**, Test Exact `0.3378 ± 0.0190` (mean ± sample std, ddof=1, n=2; checkpoint chọn bằng Val). Còn thiếu seed2026 cho nhóm này.
+
+**Chưa tách được ảnh hưởng bỏ format loss:** Run40 Main NoSwap seed42 chưa có kết quả; Main NoSwap seed123 còn thiếu. Run20/26 lịch sử đồng thời bật Train Swap và FTW0.05 nên không phải đối chứng chỉ thay FTW. Không chọn lại cấu hình hay inference bằng Test; giữ Sym-TTA đã định trước, dù original-only của Run35 cao hơn.
 
 ### Tải ngày 12/12/2026 — Wave 8 Run 33/34, hoàn tất đối chứng ba seed `pw=0.90, p_w=0.5`
 

@@ -1,56 +1,42 @@
-# TODO — Hàng Đợi Đóng Paper SUDO (cập nhật 12/12/2026)
+# TODO — Hàng Đợi Thí Nghiệm Đóng Paper SUDO (cập nhật 30/12/2026)
 
-> **Cấu hình chốt cho các run tiếp theo (12/12/2026):** pw0.90/p_w0.5, semantic 1-token First/Second/Same/Missing, Train Swap OFF, Sym-TTA ON. Wave9 giữ LR2e-4: Run35–37 NoFormat ba seed, Run38 Main s2026, Run39 thử EW1.0 s2026, Run40 Main s42 thay run giảm LR. Ưu tiên hoàn thiện ablation1.7B ba seed trước scaling0.6B.
-
-> **Làm rõ sau review GPT-6.1-sol Max:** NoFormat ở Wave9 nghĩa là bỏ riêng standalone format CE nhóm -1, không xoá prompt/target/template và không bỏ boilerplate CE nằm trong evidence lines. Inference vẫn chấm4 nhãn với aspect prefixes được nạp sẵn. Đã sửa markdown/metadata/docs, giữ nguyên executable code; [review chi tiết](../experiments/training/best_student/wave9_6_ablation_runs/README.md#review-độc-lập--12122026). Run36 vẫn cần Main NoSwap seed123 để đủ cặp đối chứng ba seed.
-
-> **Phương pháp chốt:** `V3.9` (`Qwen3-1.7B`, 3ep, `1token_semantic`: `' First'/' Second'/' Same'/' Missing'`, Anti-Dilution `3.0 / 0.05 / 0.5`, `K=1,660` MILP, `Presence BCE + Hard 3-class CE`, `Train Swap OFF + Lockstep Sym-TTA ON`, No K5 / No Soup / No Ordinal / No SAME Margin).
-
-> **Lịch sử grid sau Wave6:** Đã thu hai seed `42/123` cho `pw=0.50/0.70/0.90/1.00`. `pw=0.50` dẫn đầu Val F1 hai seed (`0.7006 ± 0.0043`), `0.70` dẫn đầu Val Exact trung bình (`0.4036`), `0.90` ít dao động Val F1 hơn (`std=0.0010`). Main pw0.90 đã đủ ba seed sau Wave8. Grid còn lại được giữ làm lịch sử; không tiếp tục mở rộng presence weights trong đợt mới. Chi tiết: [bảng tổng hợp](../results/reports/SUMMARY_EXPERIMENT_RESULTS.md).
+> **Trạng thái hiện tại (sau Wave 24):** Đã hoàn tất **60/60 runs chính** (3 mô hình nền × 4 cấu hình huấn luyện × 5 seeds `42, 123, 2026, 7, 999` → kín toàn bộ 15/15 dòng của Bảng VI và Phụ lục C) + **3 runs kiểm chứng `PW1.0`** (`Run101–103`). Không còn thí nghiệm P0 nào thiếu; bản thảo EN/VI đã cập nhật hoàn chỉnh và qua kiểm định văn phong vòng 2. Chi tiết số liệu: [SUMMARY_EXPERIMENT_RESULTS.md](../results/reports/SUMMARY_EXPERIMENT_RESULTS.md).
 
 ---
 
-## 1. Đang chạy / Đã có link sẵn (chờ thu kết quả)
+## P0 — Đã hoàn tất 100%
 
-- [x] **Colab — Test-Only `Run 13` `epoch_3.0`:** Đã xong (`Test F1 = 0.6859`, `Exact = 0.3756`, `R1/R2 = 0.7184/0.7109`).
-- [x] **Colab — Baseline `V3.1 New` `seed=42`:** Đã xong (`Val 0.6760`, `Test 0.6724`, `Swp 0.6437`, `Exact 0.3244`, `pair-incons 54.15%`). **3-seed đồng nhất `V3.1 New` (`42/123/2026`): Val `0.6760 ± 0.0003`, Test `0.6678 ± 0.0056`, Exact `0.3268 ± 0.0065`, pair-incons `54.23% ± 2.56%`.**
-- [x] **Kaggle 2×T4 — Wave 4 (`wave4_4_runs/`, `Run 19–22`):** Đã xong 4/4 (`Run 21 pw=0.70, p_w=0.5` đạt `0.7010`, `Run 20 pw=0.90, p_w=0.5` đạt Val `0.6914` / Test `0.6908`, `Run 22 NoTrainSwap s123` xác nhận lệch `R1>>R2`).
-- [x] **Kaggle 2×T4 — Wave 5 (`wave5_6_runs/`, `Run 23–28`):** Đã thu và curate đủ 6/6 runs, giữ best checkpoint theo Val; metrics và audit đã cập nhật trong báo cáo hai tầng. Run 25/26 bổ sung s123 cho hai cấu hình `pw=0.70/0.90, p_w=0.5`.
-- [x] **Wave 6 — [Run 29: `pw=0.50, p_w=0.5, s123`](../experiments/training/best_student/wave6_2_runs/Run29_V39_Sem1Tok_PW05_PWeight05_17B_s123.ipynb):** Đã thu và curate; best e2, Val `0.7036`, Test `0.6970`, Exact `0.3585`; ghép Run 23 s42 thành đủ hai seed. Settings/runtime/data hashes khớp đối chứng.
-- [x] **Wave 6 — [Run 30: `pw=1.00, p_w=0.5, s123`](../experiments/training/best_student/wave6_2_runs/Run30_V39_Sem1Tok_PW10_PWeight05_17B_s123.ipynb):** Đã thu và curate; best e3, Val `0.6990`, Test `0.6980`, Exact `0.3659`; ghép Run 27 s42 thành đủ hai seed. Hướng dẫn Kaggle và builder: [wave6_2_runs/README.md](../experiments/training/best_student/wave6_2_runs/README.md).
-- [x] **Wave 7 — [Run 31 Gold-Only `pw=0.90, p_w=0.5, s123`](../experiments/training/best_student/wave7_2_goldonly_runs/Run31_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s123.ipynb):** Đã tải và curate 12/12/2026; best e2, Val `0.6879`, Test `0.6819`, Exact `0.3537`; K0/EW0, `0` invalid. Đối chứng cùng seed: Main Run 26; Main hơn 3.08 điểm phần trăm Test F1.
-- [x] **Wave 7 — [Run 32 Gold-Only `pw=0.90, p_w=0.5, s2026`](../experiments/training/best_student/wave7_2_goldonly_runs/Run32_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s2026.ipynb):** Đã tải và curate 12/12/2026; best e2, Val `0.6933`, Test `0.6904`, Exact `0.3390`; K0/EW0, `0` invalid. Manifest xác nhận seed 2026 dù slug s202; Main s2026 chưa có.
-- [x] **Wave 8 — [Run 33 Gold-Only `pw=0.90, p_w=0.5, s42`](../experiments/training/best_student/wave8_2_matched_runs/Run33_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s42.ipynb):** Đã tải và curate 12/12/2026; best epoch_3.0, Val `0.6969`, Test `0.6903`, Exact `0.3488`; đủ predictions, 0 invalid. Đã hoàn tất nhóm ba seed tương ứng.
-- [x] **Wave 8 — [Run 34 Main `pw=0.90, p_w=0.5, s2026`](../experiments/training/best_student/wave8_2_matched_runs/Run34_V39_Sem1Tok_Main_PW09_PWeight05_17B_s2026.ipynb):** Đã tải và curate 12/12/2026; best epoch_3.0, Val `0.6986`, Test `0.6990`, Exact `0.3634`; đủ predictions, 0 invalid. Đã hoàn tất nhóm ba seed tương ứng.
-- [ ] **Wave9 Run35 — [Bỏ format s42](../experiments/training/best_student/wave9_6_ablation_runs/Run35_V39_Sem1Tok_NoFormatNoSwap_PW09_PWeight05_17B_s42.ipynb):** Đã chuẩn bị lại, chưa chạy; Swap OFF/Sym-TTA ON, FTW0.0, EW0.5, LR2e-4, pw0.90/p_w0.5. Đối chứng Run40 cùng seed (đã chuẩn bị, chưa chạy).
-- [ ] **Wave9 Run36 — [Bỏ format s123](../experiments/training/best_student/wave9_6_ablation_runs/Run36_V39_Sem1Tok_NoFormatNoSwap_PW09_PWeight05_17B_s123.ipynb):** Đã chuẩn bị lại, chưa chạy; Swap OFF/Sym-TTA ON, FTW0.0, EW0.5, LR2e-4, pw0.90/p_w0.5. Còn thiếu Main không Swap s123.
-- [ ] **Wave9 Run37 — [Bỏ format s2026](../experiments/training/best_student/wave9_6_ablation_runs/Run37_V39_Sem1Tok_NoFormatNoSwap_PW09_PWeight05_17B_s2026.ipynb):** Đã chuẩn bị lại, chưa chạy; Swap OFF/Sym-TTA ON, FTW0.0, EW0.5, LR2e-4, pw0.90/p_w0.5. Đối chứng Run38 cùng seed (đã chuẩn bị, chưa chạy).
-- [ ] **Wave9 Run38 — [Mốc Main không Swap s2026](../experiments/training/best_student/wave9_6_ablation_runs/Run38_V39_Sem1Tok_NoSwapReference_PW09_PWeight05_17B_s2026.ipynb):** Đã chuẩn bị lại, chưa chạy; Swap OFF/Sym-TTA ON, FTW0.05, EW0.5, LR2e-4, pw0.90/p_w0.5. Mốc Main không Swap cho các ablations cùng seed.
-- [ ] **Wave9 Run39 — [Tăng evidence weight lên 1.0 s2026](../experiments/training/best_student/wave9_6_ablation_runs/Run39_V39_Sem1Tok_NoSwapEW1_PW09_PWeight05_17B_s2026.ipynb):** Đã chuẩn bị lại, chưa chạy; Swap OFF/Sym-TTA ON, FTW0.05, EW1.0, LR2e-4, pw0.90/p_w0.5. Đối chứng Run38 cùng seed (đã chuẩn bị, chưa chạy).
-- [ ] **Wave9 Run40 — [Bổ sung Main không Swap seed42 s42](../experiments/training/best_student/wave9_6_ablation_runs/Run40_V39_Sem1Tok_NoSwapReference_PW09_PWeight05_17B_s42.ipynb):** Đã chuẩn bị lại, chưa chạy; Swap OFF/Sym-TTA ON, FTW0.05, EW0.5, LR2e-4, pw0.90/p_w0.5. Mốc Main không Swap cho các ablations cùng seed.
+- [x] **`Qwen3-0.6B` — `Flat 4-label CE` (`w_pres = w_+ = 1`, `Loc08`, 5 seeds `42, 123, 2026, 7, 999` → `Run126–130`):**
+  - *Kết quả (30/12/2026):* Test Macro-F1 **`65.12 ± 1.04`** (Micro-F1 `64.57`, Acc `74.22`); Full Model (`66.36 ± 0.34`) vượt **`+1.23` điểm** trên **5/5 seeds** (`+1.12` First, `+1.49` Second, `+1.08` Same) và giảm SD >3×. Đã cập nhật vào Bảng VI, Phụ lục C, Mục V-B, VI-A và VII.
 
 ---
 
-## 2. Hoàn thiện ablation 1.7B ba seed trước scaling0.6B
+## P1 — Đối chứng mở rộng theo phản biện reviewer (tùy chọn nếu cần bảo vệ thêm)
 
-| Nhóm tại pw0.90/p_w0.5, semantic 1-token, Swap OFF | Đã có kết quả | Đã chuẩn bị trong Wave9 | Còn thiếu sau khi chạy thành công Wave9 |
-|---|---|---|---|
-| Main, FTW0.05/EW0.5 | 0/3 seed | Run40 s42, Run38 s2026 | s123 |
-| NoFormat, FTW0/EW0.5 | 0/3 seed | Run35/36/37 s42/s123/s2026 | 0 seed, nếu cả3 hoàn tất |
-| Gold-Only, K0/EW0/FTW0.05 | 0/3 seed | Chưa chuẩn bị trong đợt6 runs | s42/s123/s2026 |
-| EW1.0 thăm dò, K1660/FTW0.05 | 0/3 seed | Run39 s2026 | s42/s123 nếu đưa EW1.0 vào bảng so sánh ba seed |
-
-- [ ] **Ưu tiên đợt kế:** Main NoSwap s123, FTW0.05/EW0.5/LR2e-4, để ghép Run38/40 thành ba seed.
-- [ ] **Ưu tiên đợt kế:** Gold-Only NoSwap s42/s123/s2026, K0/EW0/FTW0.05/LR2e-4, giữ các thiết lập khác của Main mới.
-- [ ] **EW1.0:** Run39 là thăm dò s2026; chỉ bổ sung s42/s123 nếu đưa cấu hình này vào bảng ba seed. Không gọi toàn bộ ablations1.7B hoàn tất chỉ vì wave cũ đủ6/6.
-
-
-- [x] **Đối chứng Main / Gold-Only lịch sử, Swap ON, ba seed tại `pw=0.90, p_w=0.5`:** Đã thu đủ Main `20/26/34` và Gold-Only `33/31/32`, cùng seed `42/123/2026`. Mean/std và chênh lệch theo từng seed đã cập nhật trong báo cáo tổng hợp Wave 8. Không thay thế các nhóm NoSwap mới.
-- [x] **`V3.9 Sem1Tok Gold-Only` cấu hình cũ (`pw=0.90, p_w=1.0`, `seed=2026`, `K=0, EW=0.0`)** — Đã xong (`Test 0.6667`, `Exact 0.3146`, overfit sau `e2.0` cả 3/3 seed). **3-seed `Gold-Only` cấu hình cũ: Test `0.6766 ± 0.0118`, Exact `0.3276 ± 0.0226`.** Không thay thế Run 31/32 cấu hình mới `pw=0.90, p_w=0.5`.
+- [ ] **Đánh giá 2 lượt giải mã độc lập vs. đồng bộ từng bước (*lockstep*) *(0 GPU train — chỉ chạy eval từ checkpoint đã lưu)*:**
+  - So sánh gộp logits sau 2 lượt tự hồi quy độc lập (không đồng bộ lịch sử) với *lockstep* trên cùng checkpoint Full Model để tách riêng lợi ích của bước đồng bộ lịch sử, kèm thống kê số trường hợp vi phạm đối xứng thực tế sau khi đảo đầu vào.
+- [ ] **`Vanilla LoRA SFT` (`Vocab CE` + `w/o Span Loc` + `Original-order decoding`, 5 seeds trên `Qwen3-1.7B`):**
+  - *Mục đích:* Tách rạch ròi mức tăng tổng của toàn bộ khung 3 thành phần so với tinh chỉnh LoRA chuẩn trên cùng mô hình nền.
+- [ ] **Kiểm chứng Order-Swap Training Augmentation (`ENABLE_TRAIN_SWAP = True`, `Loc08`, `Qwen3-0.6B` hoặc `Qwen3-1.7B`):**
+  - *Mục đích:* Kiểm tra xem việc thêm cặp đảo thứ tự lúc huấn luyện có thu hẹp khoảng sụt của nhánh đảo (`0.85–2.28` điểm dưới lịch sử đồng bộ, lớn nhất ở `0.6B` dẫn tới `-0.36` khi giải mã đối xứng) hay không.
+- [ ] **Đối chứng đoạn trích ngẫu nhiên / lệch khía cạnh (`Random-span control`, 5 seeds trên `Qwen3-1.7B` hoặc `Llama-3.2-1B`):**
+  - *Mục đích:* Xác minh mức cải thiện `+0.66 / +1.15` của đầu định vị đến từ đúng nội dung đoạn trích theo khía cạnh thay vì hiệu ứng điều chuẩn tổng quát.
 
 ---
 
-## 3. Tùy chọn mở rộng quy mô (chỉ chạy nếu muốn thêm bảng Scaling trong paper)
+## P2 — Kiểm định phụ không tốn GPU (nếu nộp hội nghị lớn)
 
-- [ ] **`Qwen3-0.6B` scaling — CHỜ:** Chỉ ưu tiên sau khi hoàn thiện ablation1.7B theo recipe chốt không Swap và đủ ba seed cho các nhóm cần báo cáo. Chưa chuẩn bị hoặc launch0.6B trong đợt này; không dùng các runs0.6B lịch sử khác recipe để lấp bảng mới.
-- [ ] **`Qwen3-8B` (`V3.9 Sem1Tok` chốt — chỉ khi có Colab L4/A100):** khảo sát trần hiệu năng 8B so với `1.7B` và trần Teacher (`~0.70–0.72`).
+- [ ] **Kiểm định thủ công 50–100 cặp đoạn trích huấn luyện & 50–100 lỗi `Same ↔ Directional`:** Định lượng chất lượng trích xuất của `GPT-6.1 Sol` và phân tách lỗi mô hình với độ mơ hồ chủ quan của nhãn.
+- [ ] **Cập nhật citation chính thức của SUDO `[1]`** (nếu bản KDD '26 đã có thông tin trang/DOI chính thức thay cho `arXiv:2601.13575v1`).
+- [ ] **Hoàn thiện Hình 1** (`fig_method_overview.pdf` / `fig_method_overview_vi.pdf`) khi tác giả vẽ lại bản cuối.
+- [ ] **Đối chứng cắt độ dài `max_length = 880`:** Đo tỷ lệ cặp bị cắt ở `880` token (hoặc chạy đối chứng `Qwen3-1.7B` ở `max_length = 880`) để tách ảnh hưởng độ dài ngữ cảnh so với BART/T5 trong [1].
+
+---
+
+## Lịch sử đã hoàn tất
+- **Wave 1–16:** Chốt công thức `V3.9` (`1token_semantic`, `4-logit hierarchical`, `Loc08`, `NoFormat`, `NoSwap`, `Lockstep Sym-TTA`), hoàn tất 3 seed `Qwen3-1.7B Full` (`r65–67`) và `Qwen3-0.6B w/o Loc` (`r59–61`).
+- **Wave 17–20 (`r74–97`, 24/24 COMPLETE):** Hoàn tất 3 seed (`42, 123, 2026`) cho `Qwen3-0.6B Full / Vocab CE`, `Qwen3-1.7B Vocab CE / Flat 4-label CE / w/o Loc`, và `Llama-3.2-1B Full / Vocab CE / w/o Loc`.
+- **Wave 21 (`r98–103`, 6/6 COMPLETE):** Hoàn tất 3 seed `Llama-3.2-1B Flat 4-label CE` (`r98–100`) và 3 seed kiểm chứng `Qwen3-1.7B PW1.0` (`r101–103`: `68.74 ± 0.51` vs `PW0.9` `69.65 ± 0.95`, chốt giữ `PW0.9`).
+- **Wave 22 (`r104–114`, 11/11 COMPLETE):** Mở rộng đủ 11 cấu hình sang `seed 7`.
+- **Wave 23 (`r115–125`, 11/11 COMPLETE):** Mở rộng đủ 11 cấu hình sang `seed 999`.
+- **Wave 24 (`r126–130`, 5/5 COMPLETE):** Hoàn tất 5 seeds (`42, 123, 2026, 7, 999`) cho `Qwen3-0.6B Flat 4-label CE` (`65.12 ± 1.04`, thua Full Model `−1.23` trên 5/5 seeds) → **đủ 60/60 runs huấn luyện (15/15 dòng bảng ablation)**.
