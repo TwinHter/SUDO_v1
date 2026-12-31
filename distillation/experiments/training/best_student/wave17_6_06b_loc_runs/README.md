@@ -1,5 +1,7 @@
 # Wave 17 — 6 Runs Qwen3-0.6B: Paper 2 Finalized Method (`Loc08`) + Missing Ablations (Run 74–79)
 
+> [Khôi phục notebook](../NOTEBOOK_RECOVERY.md) bằng `python3 distillation/experiments/training/best_student/restore_notebook.py all` từ root repo trước khi dùng builder hoặc tải lên Kaggle.
+
 Bộ 6 notebook `Qwen/Qwen3-0.6B` (`rev c1899de289a04d12100db370d81485cdf75e47ca`, 3 epochs, LR `2e-4` LoRA / `5e-4` loc head, effective batch 8 trên 2×T4, `pw=0.9, p_w=0.5, FTW=0.0, EW=0.0, NoSwap, Sym-TTA ON`) khớp 1–1 với 3 run `0.6B Gold-Only Clean` đã có (`Run 59–61`):
 - **Aux weights:** Không còn hardcode `ASPECT_AUX_WEIGHTS`; `LOCALIZATION['aspect_weights'] = None` (trung bình đều theo nhóm `(review, aspect)` hợp lệ, tự động theo tỷ lệ dữ liệu).
 

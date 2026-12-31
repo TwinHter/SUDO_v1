@@ -1,5 +1,7 @@
 # Wave 18 — 6 Runs: 3× `Qwen3-1.7B` w/o Method 2 (`Vocab CE`) + 3× `Llama-3.2-1B-Instruct` Full Model (`Run 80–85`)
 
+> [Khôi phục notebook](../NOTEBOOK_RECOVERY.md) bằng `python3 distillation/experiments/training/best_student/restore_notebook.py all` từ root repo trước khi dùng builder hoặc tải lên Kaggle.
+
 Bộ 6 notebook trên 2×T4 (`3 epochs`, `LR=2e-4` LoRA / `5e-4` loc head, `eff batch=8`, `pw=0.9`, `p_w=0.5`, `FTW=0.0`, `EW=0.0`, `NoSwap`, `Sym-TTA ON`):
 - **Runs 80–82 (`Qwen/Qwen3-1.7B`, rev `70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`):** w/o Method 2 (`Loc08 + Vocab CE`) — khóa chặt bảng Ablation 3-seed trên `1.7B` (xóa Block (b) 1-seed cũ).
 - **Runs 83–85 (`unsloth/Llama-3.2-1B-Instruct`, ungated exact mirror of `meta-llama/Llama-3.2-1B-Instruct`, rev `5a8abab4a5d6f164389b1079fb721cfab8d7126c`):** Full Model (`Loc08`, Two-Stage 4-Logit + Sym-TTA) — kiểm chứng tổng quát hóa sang kiến trúc ngoài Qwen (không cần HF token trên Kaggle).

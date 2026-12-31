@@ -8,7 +8,9 @@ Tra cứu máy đọc tại [`RESULT_INDEX.json`](RESULT_INDEX.json). Mỗi Stud
 
 ## File giữ trên Git và file local
 
-- **Trên Git:** báo cáo Markdown, `metrics.json`, manifest tổng, cấu hình và metadata nguồn tải/checkpoint. Manifest giữ số liệu validation từng epoch để kiểm tra cách chọn checkpoint tốt nhất.
+- **Trên Git:** báo cáo Markdown, `metrics.json`, cấu hình, metadata nguồn tải/checkpoint và manifest đầy đủ của Run62–130. Manifest giữ số liệu validation từng epoch để kiểm tra cách chọn checkpoint tốt nhất.
+- **171 manifest Student cũ:** [Danh mục](reports/runs/historical_student_manifest.json) lưu ID, đường dẫn, SHA-256, cấu hình và điểm có sẵn trong từng bản gốc. Bản đầy đủ nằm trong lịch sử Git tại commit ghi ở `source_commit`. Bản ZIP local nằm trong `results/archive/`.
+- **Khôi phục** từ root repo bằng `python3 distillation/tools/restore_student_manifests.py all` hoặc thay `all` bằng một `artifact_id` trong danh mục. Script dùng ZIP local nếu có, nếu thiếu thì đọc Git và kiểm tra SHA-256 từng file. Clone nông cần lấy lịch sử chứa commit nguồn.
 - **Chỉ local, đã ignore:** worker Python sinh ra, snapshot RAG/selection chi tiết, các file tokenizer/checkpoint và  toàn bộ PNG, HTML, CSV (kể cả báo cáo cuối và `validation_history.csv`); prediction JSON, mẫu prompt/target chi tiết, `train_examples.json`, thứ tự curriculum từng epoch, Teacher JSONL, dataset và checkpoint. Các file này còn phục vụ đọc báo cáo, tính lại metric, phân tích lỗi hoặc tái hiện supervision; không xoá chỉ vì bị ignore.
 - **Đã dọn:** `validation_epoch_*.json` khi toàn bộ metric/loss đã khớp với `manifest.json`; metric GPU lặp lại trong manifest; prediction shards đã ghép đủ vào file chính; bản CSV trùng byte với report chính. Báo cáo cuối và metadata gốc được giữ nguyên.
 
