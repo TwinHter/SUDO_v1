@@ -2,15 +2,15 @@
 
 > **Cập nhật:** 2026-12-30  
 > **Hai file đối chiếu:** `SUDO_Revision.docx` (16 trang) và [Response_to_Reviewers.docx](https://docs.google.com/document/d/1jDF5oRiUZ1luP8ZSCV0tZ3QMDZzv1gtv/edit) (14 trang).  
-> **Đã sửa xong (theo `Nhận xét.docx`):** Giải thích `w/o Structured QA Prompt` (52.39%) < `SUDO T5*` (56.79%) ở §6.2; bổ sung siêu tham số `Qwen2.5-1.5B-Instruct` ở Appendix B; viết lại đóng góp *Structured QA text-to-text* ở §1 & §7; đồng bộ 100% số mục & số bảng sang số Ả Rập (`Section 1–8`, `Table 1–10`) trong phần chữ của `Response_to_Reviewers.docx`.
+> **Đã sửa xong (theo `Nhan_xet_reviewer.docx`):** Giải thích `w/o Structured QA Prompt` (52.39%) < `SUDO T5*` (56.79%) ở §6.2; bổ sung siêu tham số `Qwen2.5-1.5B-Instruct` ở Appendix B; viết lại đóng góp *Structured QA text-to-text* ở §1 & §7; đồng bộ 100% số mục & số bảng sang số Ả Rập (`Section 1–8`, `Table 1–10`) trong phần chữ của `Response_to_Reviewers.docx`.
 
 ---
 
 ## 1. Điểm cần tác giả cân nhắc / chốt
 
-- [ ] **(Từ `Nhận xét.docx`) Ghi rõ số lượt chạy `N` và danh sách random seeds (§5.2 & chú thích Table 5):**
+- [ ] **(Từ `Nhan_xet_reviewer.docx`) Ghi rõ số lượt chạy `N` và danh sách random seeds (§5.2 & chú thích Table 5):**
   - Reviewer #1 (Comment 4) từng nhắc *"averaged over 10 runs"*. Hiện bài chỉ ghi `"across repeated runs"` và chưa ghi rõ các hàng không có `± SD` là chạy 1 lượt, nên vòng sau có thể bị hỏi lại.
-- [ ] **(Từ `Nhận xét.docx`) Tránh hiểu nhầm giữa `Table R1` và `Table 8`:**
+- [ ] **(Từ `Nhan_xet_reviewer.docx`) Tránh hiểu nhầm giữa `Table R1` và `Table 8`:**
   - Thực tế **không lệch số liệu**: `Table R1` (R1 C4) là trung bình của **Table 5** (`60.46% → 61.65%`), còn **Table 8 (§6.4)** là cặp run đơn tách biệt (`60.51% → 62.82%`), khớp với **`Table R2`** (R1 C8).
   - *Cách làm rõ nhanh:* Thêm `(corresponding to Table 5)` ở chú thích `Table R1` và `(corresponding to Table 8)` ở chú thích `Table R2`.
 - [ ] **(Đối chiếu bản thảo) Thứ tự tài liệu tham khảo `[1]–[15]`:**

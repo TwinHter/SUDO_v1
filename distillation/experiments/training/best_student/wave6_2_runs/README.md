@@ -1,11 +1,13 @@
 # Wave 6 — Hai run bổ sung seed 123
 
+> Bản lịch sử. Run29–30 đã được lưu trong Git. Xem [cách khôi phục](../NOTEBOOK_RECOVERY.md).
+
 Hai notebook đã điền sẵn Settings, dùng cho Kaggle GPU T4 ×2 (DDP), Internet ON, Run All.
 
 | Run | Notebook | `pw` | `p_w` | Seed train | Seed chọn Teacher | Đối chứng s42 |
 |---|---|---:|---:|---:|---:|---|
-| 29 | [Run29_V39_Sem1Tok_PW05_PWeight05_17B_s123.ipynb](Run29_V39_Sem1Tok_PW05_PWeight05_17B_s123.ipynb) | 0.50 | 0.5 | 123 | 42 | Run 23 |
-| 30 | [Run30_V39_Sem1Tok_PW10_PWeight05_17B_s123.ipynb](Run30_V39_Sem1Tok_PW10_PWeight05_17B_s123.ipynb) | 1.00 | 0.5 | 123 | 42 | Run 27 |
+| 29 | `Run29_V39_Sem1Tok_PW05_PWeight05_17B_s123.ipynb` | 0.50 | 0.5 | 123 | 42 | Run 23 |
+| 30 | `Run30_V39_Sem1Tok_PW10_PWeight05_17B_s123.ipynb` | 1.00 | 0.5 | 123 | 42 | Run 27 |
 
 Gắn đúng hai dataset như Wave 5:
 

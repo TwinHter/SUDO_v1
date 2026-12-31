@@ -1,5 +1,7 @@
 # Kế Hoạch Wave 2 — 6 Runs Kaggle (`Qwen3-1.7B`, 09/12/2026)
 
+> Bản lịch sử. Run07–10 đã được lưu trong Git. Xem [cách khôi phục](NOTEBOOK_RECOVERY.md).
+
 > **Đã xuất sẵn 6 file `.ipynb` điền sẵn hyperparams (không cần copy-paste) trong thư mục:**
 > `distillation/experiments/training/best_student/wave2_6_runs/`
 > *(Settings ở **Cell 2**, dùng đường dẫn `/kaggle/input` chuẩn kèm tự dò thư mục bên trong `/kaggle/input` — gắn 2 dataset qua **Add Input**, bật **GPU T4 ×2 + Internet ON** rồi bấm **Run All**.)*

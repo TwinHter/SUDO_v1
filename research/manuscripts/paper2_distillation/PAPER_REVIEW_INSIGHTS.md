@@ -184,7 +184,7 @@ Chênh lệch 12,32 điểm so với T5 là so sánh hai hệ thống hoàn ch�
 
 ## Phụ lục nội bộ · Nguồn số liệu và cách tái lập
 
-Các mã run dưới đây giúp tác giả đối chiếu số liệu khi sửa bảng. [Báo cáo tổng hợp](../../distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md) · [Manifest và prediction](../../distillation/results/student/) · [Implementation](../../distillation/experiments/resources/student_label_first_clean.py)
+Các mã run dưới đây giúp tác giả đối chiếu số liệu khi sửa bảng. [Báo cáo tổng hợp](../../../distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md) · [Manifest và prediction](../../../distillation/results/student/) · [Implementation](../../../distillation/experiments/resources/student_label_first_clean.py)
 
 | Hệ thống | Full | CE toàn từ vựng | CE bốn nhãn | Gold-only cùng trọng số |
 |---|---|---|---|---|

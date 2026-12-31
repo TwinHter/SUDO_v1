@@ -15,6 +15,8 @@ pw0.9/p_w0.5, TrainSwap OFF, Lockstep Sym-TTA ON.
 | Kết quả và leaderboard | [Summary](distillation/results/reports/SUMMARY_EXPERIMENT_RESULTS.md) |
 | Checkpoint và cách khôi phục | [Drive index](distillation/docs/DRIVE_COLAB_INDEX.md) |
 | Source, builders và nhánh distillation khác | [Experiments](distillation/experiments/README.md) |
+| Paper 1 · WUP-QA | [Bản thảo và tài liệu phản biện](research/manuscripts/paper1_wup_qa/) · [Notebook Kaggle](research/manuscripts/paper1_wup_qa/kaggle_runs/) |
+| Paper 2 · Distillation | [Bản tiếng Anh](research/manuscripts/paper2_distillation/overleaf_draft.tex) · [Bản tiếng Việt](research/manuscripts/paper2_distillation/overleaf_draft_vi/main.tex) · [Kế hoạch chỉnh sửa](research/manuscripts/paper2_distillation/DISTILLATION_PAPER_ENHANCEMENT_PLAN.md) |
 
 ## Source và artifact
 

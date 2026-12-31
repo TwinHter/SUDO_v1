@@ -181,7 +181,7 @@
 
 ### 1.8. Thí nghiệm ghép cặp có kiểm soát 3 Seeds (`With KE` vs. `Without KE`, `MAX_CUES_PER_REVIEW = 4`, 2026-12-29)
 
-> Chạy trên cùng môi trường Kaggle Python 3.13 (`torch 2.11`, `transformers 5.20.2`, `peft 0.21.2`, `T4 x2`), khớp 100% §4.3 (`MAX_CUES_PER_REVIEW = 4` gộp theo lemma, `WuP = 0.8`) và §5.4 (`Without KE` **giữ nguyên `definition of aspects:`**, chỉ bỏ WordNet cues). Cả 6/6 run hoàn thành sạch (`0/410` output lỗi), lưu đủ 410 test predictions & `best_lora_adapter/` tại [kaggle_ke_6runs/results/](file:///Users/henry/Documents/hehe/NLP-Group/SUDO/research/manuscripts/kaggle_ke_6runs/results/).
+> Chạy trên cùng môi trường Kaggle Python 3.13 (`torch 2.11`, `transformers 5.20.2`, `peft 0.21.2`, `T4 x2`), khớp 100% §4.3 (`MAX_CUES_PER_REVIEW = 4` gộp theo lemma, `WuP = 0.8`) và §5.4 (`Without KE` **giữ nguyên `definition of aspects:`**, chỉ bỏ WordNet cues). Cả 6/6 run hoàn thành sạch (`0/410` output lỗi), lưu đủ 410 test predictions & `best_lora_adapter/` tại [kaggle_ke_6runs/results/](kaggle_runs/kaggle_ke_6runs/results/).
 
 | Run & Link Kaggle | Chế độ | Seed | Thời gian (`s`) | Best Ep | Val Ma-F1 | Test Micro P / R / **F1** | Test Macro-Class P / R / **F1** | Test Per-Aspect Macro-F1 (App / Aro / Pal / Tas) |
 |---|---|---:|---:|---:|---:|---|---|---|
@@ -205,7 +205,7 @@
 
 ### 1.9. Ablation Direct Prompting (`-- w/o Question`, `run7`–`run9`, 3 seeds `41, 43, 44`, 2026-12-29)
 
-> Giữ nguyên 100% mã nguồn, WordNet cues (`MAX_CUES_PER_REVIEW = 4`, `WuP = 0.8`), `definition of aspects:`, quy tắc `score:` (`NULL = 2`), `T5-large` và LoRA của Mục 1.8; chỉ thay 2 dòng khung QA (`Question: ... / Answer:`) bằng lệnh trực tiếp (`Task: Compare Review A and Review B for each aspect. / Output:`). Lưu đủ 3 JSON chuẩn tại [kaggle_direct_3runs/results/](file:///Users/henry/Documents/hehe/NLP-Group/SUDO/research/manuscripts/kaggle_direct_3runs/results/).
+> Giữ nguyên 100% mã nguồn, WordNet cues (`MAX_CUES_PER_REVIEW = 4`, `WuP = 0.8`), `definition of aspects:`, quy tắc `score:` (`NULL = 2`), `T5-large` và LoRA của Mục 1.8; chỉ thay 2 dòng khung QA (`Question: ... / Answer:`) bằng lệnh trực tiếp (`Task: Compare Review A and Review B for each aspect. / Output:`). Lưu đủ 3 JSON chuẩn tại [kaggle_direct_3runs/results/](kaggle_runs/kaggle_direct_3runs/results/).
 
 | Run & Link Kaggle | Chế độ | Seed | Thời gian (`s`) | Best Ep | Val Ma-F1 | Test Micro P / R / **F1** | Test Macro-Class P / R / **F1** | Test Per-Aspect Macro-F1 (App / Aro / Pal / Tas) |
 |---|---|---:|---:|---:|---:|---|---|---|

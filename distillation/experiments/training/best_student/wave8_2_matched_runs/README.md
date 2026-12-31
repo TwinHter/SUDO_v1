@@ -1,10 +1,12 @@
 # Wave 8 — Hoàn tất đối chứng ba seed tại `pw=0.90, p_w=0.5`
 
+> Bản lịch sử. Run33 đã được lưu trong Git. Xem [cách khôi phục](../NOTEBOOK_RECOVERY.md).
+
 Trạng thái: **đã tải đủ hai run hoàn tất ngày 12/12/2026**. Best checkpoint và metrics đã curate; notebook giữ nguyên bản đã chuẩn bị.
 
 | Run | Notebook | Nhóm | Seed | `pw` | `p_w` | `K` | `EW` | Đối chứng cùng seed |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| 33 | [Run33_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s42.ipynb](Run33_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s42.ipynb) | Gold-Only | 42 | 0.90 | 0.5 | 0 | 0.0 | Main Run 20 |
+| 33 | `Run33_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s42.ipynb` | Gold-Only | 42 | 0.90 | 0.5 | 0 | 0.0 | Main Run 20 |
 | 34 | [Run34_V39_Sem1Tok_Main_PW09_PWeight05_17B_s2026.ipynb](Run34_V39_Sem1Tok_Main_PW09_PWeight05_17B_s2026.ipynb) | Main | 2026 | 0.90 | 0.5 | 1660 | 0.5 | Gold-Only Run 32 |
 
 Import riêng từng notebook vào Kaggle, bật **GPU T4 ×2** và **Internet**, attach hai dataset rồi **Run All**:

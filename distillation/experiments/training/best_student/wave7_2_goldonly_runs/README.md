@@ -1,11 +1,13 @@
 # Wave 7 — Gold-Only `pw=0.90, p_w=0.5`, seed 123 và 2026
 
+> Bản lịch sử. Run32 đã được lưu trong Git. Xem [cách khôi phục](../NOTEBOOK_RECOVERY.md).
+
 Hai notebook dùng `pw=0.90` theo yêu cầu mới, giữ seed 123 và 2026. Chưa có Gold-Only s42 cùng `pw=0.90, p_w=0.5`; đã thu đủ hai seed cho cấu hình này ngày 12/12/2026. Không gộp với Run 28 s42 (`pw=0.70, p_w=0.5`) hoặc Gold-Only cũ (`pw=0.90, p_w=1.0`).
 
 | Run | Notebook | Seed | `pw` | `p_w` | `K` | `EW` |
 |---|---|---:|---:|---:|---:|---:|
 | 31 | [Run31_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s123.ipynb](Run31_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s123.ipynb) | 123 | 0.90 | 0.5 | 0 | 0 |
-| 32 | [Run32_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s2026.ipynb](Run32_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s2026.ipynb) | 2026 | 0.90 | 0.5 | 0 | 0 |
+| 32 | `Run32_V39_Sem1Tok_GoldOnly_PW09_PWeight05_17B_s2026.ipynb` | 2026 | 0.90 | 0.5 | 0 | 0 |
 
 Bật GPU **T4 ×2 (DDP)** và **Internet**, gắn hai dataset như Run 28, rồi Run All; Settings đã điền đường dẫn và output riêng:
 

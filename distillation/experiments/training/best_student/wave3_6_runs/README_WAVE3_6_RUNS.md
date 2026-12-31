@@ -1,5 +1,7 @@
 # Wave 3 — 6 Runs Kaggle (`V3.9 Semantic 1-Token`, `Qwen3-1.7B`)
 
+> Bản lịch sử. Run13–18 đã được lưu trong Git. Xem [cách khôi phục](../NOTEBOOK_RECOVERY.md).
+
 > **Đã xuất sẵn 6 file `.ipynb` điền đủ cấu hình (không cần sửa Cell 2) trong thư mục này:**
 > `distillation/experiments/training/best_student/wave3_6_runs/`
 

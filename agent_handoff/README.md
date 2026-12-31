@@ -41,6 +41,8 @@ thực hiện thay đổi hoặc tái lập model. Các đường dẫn bên dư
 | `distillation/results/teacher/` | Teacher JSONL và sidecar manifest: counts, priority/reject, policy, source/output hashes. JSONL không mặc định có trong Git; đối chiếu đúng corpus/hash. |
 | `distillation/results/RESULT_INDEX.json` | Danh mục artifact máy đọc; có thể chậm hơn summary/manifests của các kết quả mới. |
 | `distillation/experiments/training/teacher/` | Notebook sinh Teacher Qwen; settings/prompt/validator trong notebook xác định contract thực tế. |
+| `distillation/experiments/training/best_student/NOTEBOOK_RECOVERY.md` | Git giữ Run65 và Run83 làm mẫu. Chạy `python3 distillation/experiments/training/best_student/restore_notebook.py all` sau khi clone để có đủ notebook Run62–130. |
+| `distillation/results/reports/runs/historical_student_manifest.json` | Danh mục 171 manifest cũ. Xem `distillation/results/README.md` để khôi phục từ Git. |
 | `distillation/experiments/training/best_student/wave15_6_loc_runs/` | Main paper: Loc08 Run65/66/67; Loc03 là đối chứng cường độ. Notebook chứa runtime standalone và settings. |
 | `distillation/experiments/training/best_student/wave17_6_06b_loc_runs/` | Run74–76 Full0.6B và77–79 Vocab CE, đủ ba seed mỗi nhóm. |
 | `distillation/experiments/training/best_student/wave18_6_17b_abl_runs/`, `distillation/experiments/resources/build_wave18_6_17b_abl_runs.py` | Run80–82 Qwen1.7B Vocab CE;83–85 Llama1B Full. Đề xuất GoldOnly83–85 cũ đã bị thay thế. |
@@ -58,8 +60,10 @@ thực hiện thay đổi hoặc tái lập model. Các đường dẫn bên dư
 | `distillation/results/reports/runs/2026-12-12_checkpoint_offload.json` | Receipt xác minh archive checkpoint: file paths, SHA-256, Drive IDs; dùng kiểm integrity khi tải lại. |
 | `distillation/results/reports/runs/2026-12-17_checkpoint_offload.json`, `2026-12-17_wave14_wave15_checkpoint_offload.json` | Receipts các đợt offload Run35–41/46–67, gồm 0.6B B+ và localization. Tra archive tương ứng trong Drive index, không giả định binary còn local. |
 | `distillation/results/reports/runs/2026-12-18_wave16_wave17_checkpoint_offload.json`, `2026-12-18_wave18_checkpoint_offload.json` | Receipts checkpoint68–85 đã lên cùng folder Drive cũ; weights đã xoá local. Wave18 chỉ dùng upload thành công/Drive ID, không tải ngược hay kiểm chứng sau upload theo yêu cầu. |
-| `research/manuscripts/overleaf_draft.tex` | Bản thảo paper hiện tại: method localization, setup, bảng kết quả và ablations. Dùng artifacts để kiểm số và confounds, không lấy văn xuôi draft làm bằng chứng thực nghiệm. |
-| `research/manuscripts/paper1_wup_qa.tex` | Paper1/WordNet QA để tham khảo baseline và cách trình bày; không kích hoạt lại implementation đã retired. |
+| `research/manuscripts/paper2_distillation/overleaf_draft.tex` | Bản thảo paper hiện tại: method localization, setup, bảng kết quả và ablations. Dùng artifacts để kiểm số và confounds, không lấy văn xuôi draft làm bằng chứng thực nghiệm. |
+| `research/manuscripts/paper1_wup_qa/paper1_wup_qa.tex` | Paper1/WordNet QA để tham khảo baseline và cách trình bày; không kích hoạt lại implementation đã retired. |
+| `research/manuscripts/paper1_wup_qa/kaggle_runs/` | Notebook và thư mục chạy Kaggle của Paper 1. Các kết quả JSON trong `results/` chỉ có trên máy local. |
+| `research/manuscripts/paper2_distillation/overleaf_draft_vi/main.tex` | Bản tiếng Việt của Paper 2. Hình minh họa đặt cạnh từng bản TeX. |
 | `distillation/results/reports/runs/2026-12-12_retired_implementations_manifest.json` | File/commit/blob/checksum khôi phục source aspect-wise/WUP/baseline ngoài/RAG đã bỏ tracking nhưng giữ local. |
 | `AGENTS.md`, `.agents/skills/`, `.agents/agents/` | Quy tắc repo, workflow download/settings/cleanup và vai trò hỗ trợ. Không cần sao chép lại vào gói context. |
 

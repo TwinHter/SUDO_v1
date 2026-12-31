@@ -2,7 +2,7 @@
 
 **Khuyến nghị trước khi gửi bài · Sửa lớn về cách trình bày bằng chứng.** Có thể giữ hướng nghiên cứu và cả ba thành phần. Đóng góp rõ nhất là cách duy trì hai lịch sử dự đoán tương ứng khi đảo đầu vào. Phát hiện thực nghiệm đáng nhấn mạnh nhất là mô hình thường nhầm giữa *có ưu tiên* và *không rõ ưu tiên*, còn lỗi đảo hẳn sản phẩm được thích ít gặp hơn. Chưa có cơ sở gọi đây là trần hiệu năng của SUDO.
 
-**Phạm vi.** Hai reviewer nhận ngữ cảnh riêng, chỉ đọc [bản EN](overleaf_draft.tex) và [bản VI](overleaf_draft_vi/main.tex). Vòng 1 đọc độc lập. Vòng 2 phản biện phương án viết lại và các giới hạn diễn giải do người tổng hợp gửi bằng văn bản. Chỉ người tổng hợp đối chiếu [TODO](../../distillation/docs/TODO_NEXT_RUNS.md) khi phân loại công việc ở mục 8. Các số dòng dưới đây trỏ vào hai bản gốc, theo thứ tự EN / VI.
+**Phạm vi.** Hai reviewer nhận ngữ cảnh riêng, chỉ đọc [bản EN](overleaf_draft.tex) và [bản VI](overleaf_draft_vi/main.tex). Vòng 1 đọc độc lập. Vòng 2 phản biện phương án viết lại và các giới hạn diễn giải do người tổng hợp gửi bằng văn bản. Chỉ người tổng hợp đối chiếu [TODO](../../../distillation/docs/TODO_NEXT_RUNS.md) khi phân loại công việc ở mục 8. Các số dòng dưới đây trỏ vào hai bản gốc, theo thứ tự EN / VI.
 
 **Trạng thái.** Đây là tài liệu đề xuất để tác giả duyệt. Hai bản TeX và TODO được giữ nguyên. Chưa đối chiếu bài gốc SUDO, mã nguồn, dự đoán, log, hình, bản PDF hay tài liệu bên ngoài. Các phép tính trong báo cáo là kiểm tra nội bộ từ bảng đã in, không phải kết quả chạy mới.
 

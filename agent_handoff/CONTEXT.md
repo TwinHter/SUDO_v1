@@ -153,7 +153,7 @@ Không thay hai file chỉ vì cùng3320 records hoặc tên gần giống. Lấ
 Người dùng đã chốt **hướng localization cho paper** trong session Gemini. Ba phần
 phương pháp là: Teacher span grounding, two-stage four-logit decision loss kết hợp
 localization loss, và constrained symmetric inference. Cấu hình hiện dùng trong
-`research/manuscripts/overleaf_draft.tex` là **Loc08, runs65/66/67**.
+`research/manuscripts/paper2_distillation/overleaf_draft.tex` là **Loc08, runs65/66/67**.
 
 Input chỉ gồm instructions/định nghĩa nhãn và hai reviews, không có Teacher evidence,
 Gold hoặc few-shot examples. Target chỉ có bốn nhãn, ví dụ format:
@@ -461,8 +461,8 @@ cao hơn. Dùng best/selection_metadata để tổng hợp, không max riêng t�
 
 ### 7.2. Quy ước paper đã yêu cầu
 
-Paper chính ở `research/manuscripts/overleaf_draft.tex`; paper1 để tham khảo ở
-`research/manuscripts/paper1_wup_qa.tex`. Bản preview trong brain Gemini chỉ là bản
+Paper chính ở `research/manuscripts/paper2_distillation/overleaf_draft.tex`; paper1 để tham khảo ở
+`research/manuscripts/paper1_wup_qa/paper1_wup_qa.tex`. Bản preview trong brain Gemini chỉ là bản
 xem tiện, không phải dependency để agent ở máy khác làm việc.
 
 Method trình bày ba phần nêu ở4.1, giải thích lý do chọn span grounding và loss,
